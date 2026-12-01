@@ -1,0 +1,23 @@
+[project]
+name = "atlas-gb10-migration"
+version = "0.1.0"
+description = "PoV: migrate a multi-workload Claude agent (Atlas) to a Dell Pro Max GB10, with evidence"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+# `ruff format` owns line width; E501 would only flag unsplittable prompt/fact strings.
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Pilot kept as-run (evidence for step 2.0): long prompt strings, small lambdas. The step 2.1 generator is lint-clean.
+"scripts/gen_pilot.py" = ["E731"]
