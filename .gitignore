@@ -1,0 +1,18 @@
+# secrets — never committed (keys live in ~/.config/pov/)
+*.env
+.env*
+secrets*
+*TOKEN*
+*_KEY
+*-token
+# generated data, weights, results with raw outputs
+data/generated/
+models/
+*.db
+logs/
+# python
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

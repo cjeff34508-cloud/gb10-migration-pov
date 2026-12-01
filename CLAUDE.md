@@ -1,0 +1,26 @@
+# CLAUDE.md — Atlas: Cloud-to-GB10 Migration PoV
+
+Context for an AI coding agent working in this repository. This repository is self-contained (ADR-001).
+
+## Governance (non-negotiable)
+- The user is the **project manager (PM)** and approves every checkpoint (CP), every GPU run and every paid API call.
+  Stop at each CP and wait. Record approvals in `docs/checkpoints/CP-<n>.md`; tag `cp-<n>` from CP-2 onward.
+- **No paid tokens for tests** (ADR-010). Claude is called only for baseline measurements, after the PM approves a written
+  estimate (calls × tokens × price). Hard cap $50, warning $40. Gemini stays on the free tier (synthetic data only).
+- Never print or commit secrets. Keys live in `~/.config/pov/` (`secrets.env`).
+
+## Where things are
+- Status and next step: `docs/PLAN.md` (top). Charter and measures: `docs/POV-CHARTER.md`. Decisions: `docs/DECISIONS.md`.
+- World spec: `atlas/world.py` → `python scripts/render_world.py` regenerates `docs/HALCYON-WORLD.md` (a test checks drift).
+- Data generator: `python -m atlas.gen plan|build-itsm|run|assemble|validate`. Dataset in `data/halcyon/` (committed).
+- Generation model (GPU, PM approval): `deploy/gen-model/start-nemotron.sh` / `stop-nemotron.sh` (127.0.0.1:8711).
+
+## Box rules (Dell Pro Max GB10, 128 GB unified memory)
+- One model on the GPU at a time; run `one-model-guard` and `mem-guard` before any model start (exit 75 = skip).
+- GPU memory utilisation ≤ 0.6 with a pinned KV cache; watch MemAvailable and stop below 15 GiB.
+- Containers use `restart: "no"`; nothing starts at boot.
+
+## Checks before every commit
+```bash
+ruff check . && ruff format --check . && pytest -q && python -m atlas.gen validate
+```

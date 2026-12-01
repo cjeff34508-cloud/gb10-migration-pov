@@ -1,0 +1,119 @@
+# Architecture Decision Records
+
+Each ADR records the context, the decision and its consequences. New ADRs are appended; superseded ones are marked, never deleted.
+Status: **Proposed** (awaiting PM at the next checkpoint) · **Accepted** · **Superseded**.
+
+---
+
+## ADR-001 — Standalone repository
+**Status:** Accepted (PM, 2026-11-30)
+**Context:** The PoV must be reproducible from a clean clone and shareable on its own.
+**Decision:** No runtime or path dependency on anything outside this repository and the user `pov`'s own home. Every launcher, model and dataset the PoV uses is defined here. Box-level safety tools (`one-model-guard`, `mem-guard`) are **called if present** and skipped with a warning otherwise, so the repo runs on any GB10 / DGX Spark.
+**Consequences:** A clean clone works on its own.
+
+## ADR-002 — Model weights live in the service account's own model folder
+**Status:** Accepted (PM, CP-1, 2026-12-01)
+**Context:** Model weights are large (Qwen3.6-35B-A3B-FP8 ~35 GB; Nemotron 3.5 Lightning NVFP4 ~20 GB) and must never enter git.
+**Decision:** Weights are downloaded into `~/models/hf` of user `pov` (overridable with `MODELS_DIR`) and bind-mounted **read-only** into the serving containers. `models/` is git-ignored. A fresh machine downloads on first start (needs `HF_TOKEN`).
+**Consequences:** One copy per machine, owned by the PoV; portable to any GB10 / DGX Spark.
+**Amended (PM, 2026-12-01):** originally allowed linking an existing download; changed to a PoV-owned copy so nothing outside the PoV is referenced.
+
+## ADR-003 — `pov` service account keeps sudo
+**Status:** Accepted (PM, 2026-11-30)
+**Context:** A least-privilege setup would give `pov` Docker access only. The PM accepts lab-box risk.
+**Decision:** `pov` is in `sudo` and `docker`. Recorded so the readout can recommend least privilege for a real deployment.
+**Consequences:** Convenience over isolation; called out in the security section of the readout.
+**Addendum (PM, 2026-11-30):** `~/.config/pov` set to 750 and `secrets.env` to 640, so group `pov` (which includes the engineer's account) can read the keys and run live tests. Hidden from all other users. Keys are never printed or committed.
+
+## ADR-004 — Docker Compose, not Kubernetes
+**Status:** Accepted (PM, CP-1, 2026-12-01)
+**Context:** The Dell AI Factory reference stacks are Kubernetes-based, but this is a single desk-side node and a 4-week PoV.
+**Decision:** Compose project `pov`, with one service per component, health checks, `restart: "no"` (box boot policy), and pinned images. A k8s path is a readout "next step".
+**Consequences:** Fast to stand up; the architecture maps 1:1 onto k8s Deployments/Services later.
+
+## ADR-005 — Claude API usage rules for the current models (verified 2026-11-30)
+**Status:** Accepted (PM, CP-1, 2026-12-01)
+**Context:** The current Claude models changed several request shapes. Building Atlas on stale patterns would produce a fake "current state".
+**Decision:** Atlas uses the official Anthropic Python SDK and:
+- **Thinking:** `{type: "adaptive"}`. On `claude-opus-5-5` thinking can't be disabled, and **effort defaults to `medium`**, so W4 sets `output_config.effort` explicitly. On `claude-sonnet-5-5` thinking is off only via `{type: "between_tools"}` at effort ≤ high. No `budget_tokens` (rejected).
+- **Tool choice:** forced `tool_choice` (`any` / `tool`) returns 400 on Sonnet/Opus 5.5, so W3 uses `auto` + `strict: true` tools + a prompt instruction.
+- **Structured output (W2):** `output_config: {format: …}` / `messages.parse()`; never the deprecated `output_format`; no assistant prefill (rejected).
+- **Caching (W1):** a stable tools → system prefix with a `cache_control` breakpoint after the system prompt; verified via `usage.cache_read_input_tokens`.
+- **Batch (W2):** Message Batches, with results keyed by `custom_id` (unordered).
+- **Refusal fallback:** server-side `fallbacks: "default"` is enabled for Sonnet/Opus (beta `server-side-fallback-2026-07-01`), and **the model that actually served each request is logged**. Eval items served by a fallback model are flagged and reported separately, so the baseline is never silently mixed.
+- `stop_reason` is checked before content is read, every time (`refusal`, `max_tokens`).
+**Consequences:** The baseline reflects how a well-built 2026 Claude app really behaves. These features are exactly what the migration must map (PLAN §2.3).
+
+## ADR-006 — One local model serves all workloads (one-model rule)
+**Status:** Accepted (PM, CP-1, 2026-12-01)
+**Context:** Halcyon tiers three Claude models; the GB10 runs one model at a time (unified memory, a box rule enforced by `one-model-guard`).
+**Decision:** Target `Qwen3.6-35B-A3B-FP8` on vLLM 0.27.1 for W1–W4, with flags chosen for this hardware (triton MoE backend, `VLLM_USE_DEEP_GEMM=0`, fp8 KV pinned at 8 GiB, MTP speculative decoding n=1, util ≤ 0.6). The gateway routes per workload. Where one model is not enough, the hybrid router sends that workload's hard cases to Claude.
+**Consequences:** The "three tiers → one model" collapse is measured per workload, and it is the central finding of the readout.
+
+## ADR-007 — Cloud budget estimate method
+**Status:** Accepted: caps are hypothetical guard rails (PM, 2026-11-30). Claude spend is still real (no free tier); Full vs Lean option at CP-1
+**Assumptions (tokens per call):**
+- **W1:** 10K input (6K cached system prompt), 600 output, 2 turns.
+- **W2:** 2K in / 200 out, batch.
+- **W3:** 6 steps × (12K in, 8K cached; 500 out).
+- **W4:** 50K in / 8K out (incl. thinking).
+- **Judge (Opus):** 3K in / 300 out per graded item.
+- **Data generation (Sonnet, batch):** KB 150 × 2.5K out; tickets 2,000 × 0.4K out; incidents 30 × 40K out.
+
+**Decision:** Estimate ~$205 → superseded by ADR-010: **$50 hard cap, $40 warning**, ~$40 planned; enforced in the gateway and logged per run.
+**Consequences:** If real token counts exceed the assumptions, the gateway stops spend before the cap and the PM decides.
+
+## ADR-008 — Synthetic data with provenance and a contamination check
+**Status:** Accepted (PM, CP-1, 2026-12-01). **Data-source part superseded by ADR-011.** Labelling, licences, PM 10% review and the contamination check remain in force
+**Context:** No real customer data may be used, and Claude-generated eval data could favour Claude.
+**Decision:** All data is generated from written specs and labelled synthetic in `data/DATASHEET.md`. The PM reviews a 10% sample. A PM-authored subset of eval items (~10%) is scored separately to detect bias. Public stand-in documents use only CC BY / CC BY-SA licences, with attribution.
+**Consequences:** Results are honest about their provenance; the bias check is visible in the report.
+
+## ADR-009 — Second cloud vendor: Gemini API on W2 only (bake-off + failover)
+**Status:** Accepted, **free tier** (PM, 2026-11-30: "keep all at free tiers, this is a PoV test")
+**Context:** Halcyon's risk committee objects to a single external dependency (charter driver 4). The PM wants the PoV
+to show a two-vendor cloud system with real costs. The PM's consumer Gemini plan has no API access; a Google AI Studio API key does.
+**Decision:**
+- Gemini is added **only to W2** (ticket triage), as a quality/cost bake-off and as the failover vendor. W1, W3 and W4 stay Claude ↔ GB10.
+- Models: `gemini-3.8-flash`, `gemini-3.5-flash-lite` (both Stable). The adapter uses Google's official GenAI Python SDK and a response JSON schema.
+- **Free tier allowed for synthetic data only.** Google's pricing page states free-tier content is used to improve their products; paid is not. The readout states that real data would require the paid tier or an enterprise agreement.
+- The cost model uses paid list prices with the date checked; a separate $10 Gemini cap is enforced in the gateway.
+- Failover order: claude mode `claude → gemini`; hybrid mode `gb10 → claude → gemini`. Each hop is logged.
+**Consequences:** A third provider adapter in the gateway, and one more drill (S19). It strengthens the vendor-concentration answer and puts a concrete price comparison in the readout.
+**Verification (2026-11-30):** key present (AI Studio format); models list HTTP 200; `gemini-3.8-flash` and `gemini-3.5-flash-lite` both answered (HTTP 200, 4.42 s / 0.63 s).
+**Finding:** `gemini-3.8-flash` used 67 *thinking* tokens on a 3-token answer (thinking is billed as output). W2 must set Gemini's thinking level explicitly, and the bake-off reports thinking tokens separately in the $/1,000-ticket figure.
+
+## ADR-010 — Zero paid tokens for testing; Claude only for baseline measurements
+**Status:** Accepted (PM, 2026-11-30: "keep the limit at $50 for Claude… I do not want tests using cost tokens")
+**Context:** The Claude API has no free tier, and the PM caps real Claude spend at $50.
+**Decision:**
+- **Tests never call paid APIs.** Unit and contract tests use a mocked Anthropic adapter and **recorded responses** (fixtures captured once from the baseline run and replayed in CI).
+- **Development and debugging** run against the GB10 local model or Gemini free, never Claude.
+- **Data generation and LLM judging** run on Gemini free (also the cross-family judge; validated against PM labels).
+- **Claude is called only to produce baseline measurements** (CP-3), the S12 latency sample, and Phase 5 hybrid escalations.
+- Guard rails: the gateway enforces a $50 hard cap (warning at $40) plus per-run caps. Each baseline run starts with its first 5 items (kept as real results) and halts automatically on an error pattern (≥ 2 consecutive failures, schema errors, or refusals).
+**Update (PM, 2026-12-01):** the Claude baseline runs through the **Message Batches API** (−50%; nothing waits on these answers), with multi-turn W1 and multi-step W3 run as successive batch rounds. Only the S12 latency sample and hybrid escalations call Claude live. **Planned real Claude spend ≈ $30.** Every paid run needs **PM approval of a written estimate** (calls × tokens × price) first.
+**Consequences:** The baseline run is the first live use of the Claude adapter, so adapter bugs surface there. The mitigation is strict mocked contract tests built from the official SDK docs and the halt-on-error rule. W3/W4/W5 baselines get 1 repeat instead of 3; their confidence intervals will be wider, and the readout says so.
+
+## ADR-011 — Synthetic data generated on the GB10 (Nemotron), with Gemini and the PM as co-authors
+**Status:** Accepted (PM, 2026-12-01)
+**Context:** Generating data on Claude costs money and biases the eval toward Claude. Generating it on Qwen3.6 (the migration target) would bias it toward the local model.
+**Decision:**
+- **Nemotron 3.5 Lightning 30B-A3B (NVFP4) on the GB10** generates ~70% of all synthetic data (KB docs, tickets, incident chat, Q&A items and answer keys). It is a third model family, neutral to both systems under test. Cost $0.
+- **Gemini free** authors ~20% (a separate ticket/question slice, the Spanish tickets, the S10 attack prompts). **The PM** writes ~10% of eval items. Every item carries an `author` tag, and **every score is reported per author group**.
+- **Incident alerts and log lines are generated by code** from scripted scenario timelines (exact answer keys); the model writes only the human chat.
+- The generator calls any OpenAI-compatible endpoint (`ATLAS_GEN_URL`, default the PoV's own server `127.0.0.1:8711`, started by [`deploy/gen-model/start-nemotron.sh`](../deploy/gen-model/start-nemotron.sh)). The client recovers answers a reasoning parser returns with `content: null`. **The generated dataset is committed**, so the repo stays standalone (ADR-001) and nobody needs Nemotron to rerun the PoV.
+- GPU use needs PM approval; one model at a time; free memory is watched with an auto-stop below 15 GiB (KV cache pinned at 24 GiB; ~57 GiB measured footprint).
+- Nemotron also grades a sample alongside the Gemini grader, so grader agreement can be reported.
+**Consequences:** Data generation takes hours on the GPU instead of dollars on an API. The 10-minute pilot measures throughput, JSON validity and quality before the full run.
+
+## ADR-012 — W6 knowledge pipeline, identical in both states
+**Status:** Accepted (PM added W6 at CP-1, 2026-12-01)
+**Context:** Halcyon's knowledge owner needs a maintainable, AI-ready pipeline with enforced ACLs. In Atlas, ingest and retrieval were part of W1.
+**Decision:** The knowledge pipeline becomes workload **W6**, with its own measures (S20–S23):
+- Incremental ingest on change (new or edited doc → chunk → embed → upsert); full re-index on demand.
+- ACL metadata synced per document and enforced at query time (S11/S23).
+- Retrieval quality tracked as recall@5 on W1 gold sources.
+
+Embeddings (bge-m3) and the vector store (pgvector) run **locally in both the "Claude" and the "GB10" states**, so W1 parity differences isolate the LLM, not retrieval. Moving cloud embeddings to local is listed in the readout as a follow-on for customers who use a hosted embedding API.
+**Consequences:** +2 days (Phase 2 step 2.2 grows into the W6 build; the drills join Phase 5). $0 (CPU only).
