@@ -1,4 +1,4 @@
-# Status: CP-2 approved (2026-12-02); Phase 3 started
+# Status: CP-2 approved; Phase 3.1 suites built (draft); paused for PM items and review
 
 **Point in time:** 2 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
 
@@ -16,7 +16,8 @@
 > incident summariser in interactive and batch form ([report](RESULTS/steps-2.6-2026-12-02.md)). 126 tests pass.
 > **Live worker check passed ($0.112):** poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini adapter live.
 > **CP-2 approved as is (tag `cp-2`).** S20–S23 confirmed; ADR-013/015/018 accepted. **Phase 3 started:** W2 and W4
-> suites built (draft), priority review sheet for the PM; W1/W3/W5 await a GPU run and PM-authored items ([`EVAL-SUITES.md`](EVAL-SUITES.md)).
+> suites built (draft), priority review sheet for the PM; W1 (158), W3 (36), W5 (36) then authored on the GB10 + Gemini free tier, $0
+> ([report](RESULTS/eval-authoring-2026-12-02.md)). **Paused:** waiting for the 40 PM items and the priority review, then freeze.
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress

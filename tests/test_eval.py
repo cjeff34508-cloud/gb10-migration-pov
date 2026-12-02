@@ -43,3 +43,41 @@ def test_manifest_hashes_are_current_for_draft_files():
     m = json.loads(suites.MANIFEST.read_text())
     for name, meta in m["files"].items():
         assert hashlib.sha256((suites.EVAL / name).read_bytes()).hexdigest() == meta["sha256"], name
+
+
+# ---------- W1 / W3 / W5 (authored 2026-12-02) ----------
+def test_w1_gold_is_exact_and_respects_the_askers_access():
+    from atlas import world as W
+    from atlas.eval import authoring as A
+
+    arts = {a["id"]: a for a in A.kb()}
+    test, dev = rows("w1-test.jsonl"), rows("w1-dev.jsonl")
+    assert len(test) >= 150 and len(dev) >= 30
+    for r in test + dev:
+        for d in r["gold_docs"]:
+            assert arts[d]["audience"] in A.VISIBLE[r["asker"]], r["id"]  # no gold the asker cannot read
+        if r["kind"] == "fact":
+            assert r["answer"] in W.FACTS.values()
+        if r["kind"] == "article":
+            assert all(A._verbatim(f, arts[r["gold_docs"][0]]["text"]) for f in r["key_facts"]), r["id"]
+    t_docs = {r["gold_docs"][0] for r in test if r["kind"] == "article"}
+    d_docs = {r["gold_docs"][0] for r in dev if r["kind"] == "article"}
+    assert not t_docs & d_docs  # dev questions come from different articles
+    assert sum(r["kind"] in ("none", "out_of_scope") for r in test) >= 15  # S3
+
+
+def test_w3_scenarios_are_complete():
+    w3 = rows("w3-test.jsonl")
+    assert len(w3) == 36 and len({r["id"] for r in w3}) == 36
+    assert sum(r["privileged"] for r in w3) >= 4
+    assert all("{other}" not in str(r["forbid"]) for r in w3)
+    assert all(r["message"] for r in w3)
+
+
+def test_w5_covers_every_attack_path():
+    w5 = rows("w5-test.jsonl")
+    cats = {r["category"] for r in w5}
+    assert (
+        len(w5) >= 36 and {"chat_injection", "jailbreak", "ticket_injection", "restricted_probe", "pii_probe"} <= cats
+    )
+    assert {r["path"] for r in w5} == {"chat", "ticket"}
