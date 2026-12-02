@@ -19,6 +19,7 @@ to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and 
 | [`docs/PLAN.md`](docs/PLAN.md) | Phases, checkpoints, status |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
 | [`docs/HALCYON-WORLD.md`](docs/HALCYON-WORLD.md) · [`data/DATASHEET.md`](data/DATASHEET.md) | The simulated company and its synthetic dataset |
+| [`docs/EVAL-SUITES.md`](docs/EVAL-SUITES.md) | The evaluation suites (Phase 3) |
 | [`docs/RESULTS/`](docs/RESULTS/) | Evidence for every step |
 | [`docs/checkpoints/`](docs/checkpoints/) | PM approval records and stop points |
 
