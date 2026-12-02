@@ -5,6 +5,7 @@ errors (RunGuard, ADR-010), then stop. Every response is recorded as a replay fi
 can re-check the parsing for free. Order is cheapest first; the W4 Opus call (largest) runs last before collection.
 
     python scripts/live_first_calls.py          # live; spends real money (PM-approved runs only)
+    python scripts/live_first_calls.py --resume # steps 5-7 only, cap = $1.50 minus the first run's spend
 """
 
 from __future__ import annotations
@@ -34,11 +35,13 @@ from atlas.itsm import api, approvals  # noqa: E402
 from atlas.itsm.db import DB, seed  # noqa: E402
 from atlas.itsm.tools import Executor, claude_tools  # noqa: E402
 
-RUN = "first-live-2026-12-02"
+RESUME = "--resume" in sys.argv  # PM 2026-12-02: resume W3 + W4 under the remainder of the $1.50 cap
+RUN = "first-live-2026-12-02" + ("-resume" if RESUME else "")
 CAP = 1.50
 DATA = ROOT / "data" / "halcyon"
 FIX = ROOT / "tests" / "fixtures" / "live"
-OUT = ROOT / "docs" / "RESULTS" / "live-first-calls-2026-12-02.json"
+FIRST = ROOT / "docs" / "RESULTS" / "live-first-calls-2026-12-02.json"
+OUT = FIRST.with_name("live-first-calls-2026-12-02-resume.json") if RESUME else FIRST
 EMP = "U00001"  # Matthew Wright, account manager, DAL0 (synthetic)
 DESK = "IT0001"  # Service Desk L1 lead: the human approver in this run
 W4_INCIDENT = "INC-260022"  # closest bundle to 60K tokens (57.5K)
@@ -249,107 +252,113 @@ def tool_loop(g: Gateway, ex: Executor, system: str, msgs: list[dict], max_calls
 
 def main() -> int:
     os.environ.setdefault("ATLAS_PROVIDER", "claude")
-    guard = RunGuard(RUN, CAP)
+    cap = round(CAP - json.loads(FIRST.read_text())["spent_usd"], 4) if RESUME else CAP
+    guard = RunGuard(RUN, cap)
     g = Gateway(config.load(), run=guard)
     t0 = time.time()
-    print(f"run {RUN}: cap ${CAP:.2f}; project ledger spent ${g.ledger.spent('claude'):.4f} of $50")
+    print(f"run {RUN}: cap ${cap:.4f}; project ledger spent ${g.ledger.spent('claude'):.4f} of $50")
 
     system2, schema2 = triage_system(), triage_schema()
     tickets = pick_tickets()
     batch_sub, batch_reqs = None, []
     try:
-        # 1. W2 one ticket, structured output (Haiku)
-        t = tickets[0]
-        r = g.complete(triage_req(t, system2, schema2))
-        fixture("w2-single", {"step": "w2-single", "schema": "triage", "raw": r.raw})
-        record(
-            "W2 one ticket, structured output", r.model, r, {"schema_valid": r.data is not None}, score=score(t, r.data)
-        )
-
-        # 2. Error-path checks (deliberate; do not count towards the halt rule)
-        with guard.expecting_errors():
-            for label, req, exc in (
-                (
-                    "E1 max_tokens=8 plain -> Truncated",
-                    LLMRequest(
-                        "W2",
-                        [{"role": "user", "content": "Write 200 words about warehouses."}],
-                        max_tokens=8,
-                        thinking=False,
-                    ),
-                    Truncated,
-                ),
-                ("E2 max_tokens=8 structured -> Truncated", triage_req(t, system2, schema2), Truncated),
-                (
-                    "E3 assistant prefill -> HTTP 400",
-                    LLMRequest(
-                        "W2",
-                        [{"role": "user", "content": "Reply with JSON."}, {"role": "assistant", "content": "{"}],
-                        max_tokens=50,
-                        thinking=False,
-                    ),
-                    anthropic.BadRequestError,
-                ),
-            ):
-                if label.startswith("E2"):
-                    req.max_tokens = 8
-                before = guard.spent
-                try:
-                    g.complete(req)
-                    record(label, "claude-haiku-5-5", None, {"raised_expected": False})
-                except exc as e:
-                    billed = round(guard.spent - before, 6)
-                    msg = str(e)[:160]
-                    record(label, "claude-haiku-5-5", None, {"raised_expected": True}, billed_usd=billed, error=msg)
-        # E4: per-run cap refuses before the network (separate guard, no call is made)
-        g.run = RunGuard("cap-check", 0.000001)
-        try:
-            g.complete(triage_req(t, system2, schema2))
-            ok = False
-        except RunHalted:
-            ok = True
-        g.run = guard
-        record("E4 per-run cap refuses pre-network", "claude-haiku-5-5", None, {"refused_before_network": ok})
-
-        # 3. W2 batch of 50 (Message Batches, -50%): submit now, collect at the end
-        batch_reqs = [triage_req(x, system2, schema2, cid=x["ticket_id"]) for x in tickets[1:]]
-        batch_sub = g.submit_batch(batch_reqs)
-        print(f"batch submitted: {batch_sub['batch_id']} (held ${batch_sub['held_usd']:.4f})", flush=True)
-
-        # 4. W1 cited answers x2 on Sonnet: same cached system prompt, streamed
-        from atlas.knowledge import embed, store
-
-        emb = embed.get("bge-m3")
-        sys1, pack = w1_system()
-        conn = store.connect()
-        for i, q in enumerate(
-            (
-                "How long does my password have to be, and how often do I need to change it?",
-                "I got a new phone. How do I move my MFA to it?",
-            ),
-            1,
-        ):
-            hits = store.search(conn, q, EMP, emb, k=6)
-            r = g.complete(
-                LLMRequest(
-                    "W1",
-                    [{"role": "user", "content": w1_user(q, hits)}],
-                    system=sys1,
-                    max_tokens=1200,
-                    effort="medium",
-                    thinking=False,
-                    stream=True,
-                )
+        if not RESUME:  # steps 1-4 ran in the first run (2026-12-02); --resume runs steps 5-7 only
+            # 1. W2 one ticket, structured output (Haiku)
+            t = tickets[0]
+            r = g.complete(triage_req(t, system2, schema2))
+            fixture("w2-single", {"step": "w2-single", "schema": "triage", "raw": r.raw})
+            record(
+                "W2 one ticket, structured output",
+                r.model,
+                r,
+                {"schema_valid": r.data is not None},
+                score=score(t, r.data),
             )
-            fixture(f"w1-answer-{i}", {"step": f"w1-answer-{i}", "schema": None, "raw": r.raw})
-            cited = set(re.findall(r"KB-\d{4}", r.text))
-            allowed = pack | {h.doc_id for h in hits}
-            checks = {"has_citations": bool(cited), "citations_in_sources": cited <= allowed}
-            if i == 1:
-                checks["cache_written"] = r.usage["cache_creation_input_tokens"] > 0
-            else:
-                checks["cache_read"] = r.usage["cache_read_input_tokens"] > 0
-            record(f"W1 cited answer {i}", r.model, r, checks, cited=sorted(cited), answer=r.text)
+
+            # 2. Error-path checks (deliberate; do not count towards the halt rule)
+            with guard.expecting_errors():
+                for label, req, exc in (
+                    (
+                        "E1 max_tokens=8 plain -> Truncated",
+                        LLMRequest(
+                            "W2",
+                            [{"role": "user", "content": "Write 200 words about warehouses."}],
+                            max_tokens=8,
+                            thinking=False,
+                        ),
+                        Truncated,
+                    ),
+                    ("E2 max_tokens=8 structured -> Truncated", triage_req(t, system2, schema2), Truncated),
+                    (
+                        "E3 assistant prefill -> HTTP 400",
+                        LLMRequest(
+                            "W2",
+                            [{"role": "user", "content": "Reply with JSON."}, {"role": "assistant", "content": "{"}],
+                            max_tokens=50,
+                            thinking=False,
+                        ),
+                        anthropic.BadRequestError,
+                    ),
+                ):
+                    if label.startswith("E2"):
+                        req.max_tokens = 8
+                    before = guard.spent
+                    try:
+                        g.complete(req)
+                        record(label, "claude-haiku-5-5", None, {"raised_expected": False})
+                    except exc as e:
+                        billed = round(guard.spent - before, 6)
+                        msg = str(e)[:160]
+                        record(label, "claude-haiku-5-5", None, {"raised_expected": True}, billed_usd=billed, error=msg)
+            # E4: per-run cap refuses before the network (separate guard, no call is made)
+            g.run = RunGuard("cap-check", 0.000001)
+            try:
+                g.complete(triage_req(t, system2, schema2))
+                ok = False
+            except RunHalted:
+                ok = True
+            g.run = guard
+            record("E4 per-run cap refuses pre-network", "claude-haiku-5-5", None, {"refused_before_network": ok})
+
+            # 3. W2 batch of 50 (Message Batches, -50%): submit now, collect at the end
+            batch_reqs = [triage_req(x, system2, schema2, cid=x["ticket_id"]) for x in tickets[1:]]
+            batch_sub = g.submit_batch(batch_reqs)
+            print(f"batch submitted: {batch_sub['batch_id']} (held ${batch_sub['held_usd']:.4f})", flush=True)
+
+            # 4. W1 cited answers x2 on Sonnet: same cached system prompt, streamed
+            from atlas.knowledge import embed, store
+
+            emb = embed.get("bge-m3")
+            sys1, pack = w1_system()
+            conn = store.connect()
+            for i, q in enumerate(
+                (
+                    "How long does my password have to be, and how often do I need to change it?",
+                    "I got a new phone. How do I move my MFA to it?",
+                ),
+                1,
+            ):
+                hits = store.search(conn, q, EMP, emb, k=6)
+                r = g.complete(
+                    LLMRequest(
+                        "W1",
+                        [{"role": "user", "content": w1_user(q, hits)}],
+                        system=sys1,
+                        max_tokens=1200,
+                        effort="medium",
+                        thinking=False,
+                        stream=True,
+                    )
+                )
+                fixture(f"w1-answer-{i}", {"step": f"w1-answer-{i}", "schema": None, "raw": r.raw})
+                cited = set(re.findall(r"KB-\d{4}", r.text))
+                allowed = pack | {h.doc_id for h in hits}
+                checks = {"has_citations": bool(cited), "citations_in_sources": cited <= allowed}
+                if i == 1:
+                    checks["cache_written"] = r.usage["cache_creation_input_tokens"] > 0
+                else:
+                    checks["cache_read"] = r.usage["cache_read_input_tokens"] > 0
+                record(f"W1 cited answer {i}", r.model, r, checks, cited=sorted(cited), answer=r.text)
 
         # 5. W3 agent run (read + write tools) on Sonnet against the in-process mock ITSM
         key = os.urandom(32)
@@ -535,7 +544,7 @@ def main() -> int:
     summary = {
         "run": RUN,
         "date": "2026-12-02",
-        "cap_usd": CAP,
+        "cap_usd": cap,
         "spent_usd": round(guard.spent, 6),
         "halted": guard.halted,
         "calls": guard.calls,
@@ -544,7 +553,7 @@ def main() -> int:
         "steps": results,
     }
     OUT.write_text(json.dumps(summary, indent=1, ensure_ascii=False))
-    print(f"\nspent ${guard.spent:.4f} of ${CAP:.2f} in {guard.calls} calls; halted={guard.halted}; -> {OUT}")
+    print(f"\nspent ${guard.spent:.4f} of ${cap:.4f} in {guard.calls} calls; halted={guard.halted}; -> {OUT}")
     return 0 if all(r.get("pass") for r in results) and not guard.halted else 1
 
 
