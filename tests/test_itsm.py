@@ -146,3 +146,18 @@ def test_executor_reads_and_reports_errors_as_tool_errors(env):
     assert ex.run("get_ticket", {"ticket_id": "NOPE"}).is_error
     assert ex.run("format_disk", {}).is_error
     assert ex.run("get_person", {"wrong": 1}).is_error
+
+
+def _walk(schema: dict):
+    yield schema
+    for sub in list(schema.get("properties", {}).values()) + schema.get("anyOf", []) + [schema.get("items") or {}]:
+        if sub:
+            yield from _walk(sub)
+
+
+def test_tool_schemas_follow_the_strict_validator_rules():
+    """Regression for the first live run (2026-12-02): the API rejects `enum` next to a type list like
+    ["string", "null"] with HTTP 400; nullable enums must use anyOf. Checked here so CI catches it for free."""
+    for t in claude_tools():
+        for node in _walk(t["input_schema"]):
+            assert not ("enum" in node and isinstance(node.get("type"), list)), t["name"]

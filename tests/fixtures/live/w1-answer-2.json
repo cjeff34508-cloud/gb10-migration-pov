@@ -1,0 +1,33 @@
+{
+ "step": "w1-answer-2",
+ "schema": null,
+ "raw": {
+  "id": "msg_011ChcyytEkxxTBLogT6HapB",
+  "content": [
+   {
+    "text": "If you can still sign in to the Halcyon portal, you can reset MFA yourself [KB-0075]:\n\n1. Log in at portal.halcyonfreight.com.\n2. Go to **Security Settings** → **MFA Management** and select **Reset MFA device**.\n3. Scan the new QR code with the authenticator app on your new phone.\n4. Save the recovery codes somewhere secure.\n\nUse the Halcyon Authenticator app. Approved methods are push notification or a 6-digit passcode, and SMS is not accepted [KB-0074].\n\nSome of the retrieved articles mention SMS codes or a different menu path (Profile Settings). These conflict with the MFA policy, so I'd follow the policy steps above [KB-0074].\n\nIf you can't sign in (for example, your old phone is gone and you're locked out), you'll need manager approval plus an identity check, then a ticket to the IT Service Desk at itdesk@halcyonfreight.com [KB-0075].",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 7157,
+   "inference_geo": "global",
+   "input_tokens": 1401,
+   "output_tokens": 324,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

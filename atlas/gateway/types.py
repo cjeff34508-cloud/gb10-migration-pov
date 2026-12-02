@@ -31,6 +31,8 @@ class LLMResponse:
     usd: float = 0.0
     latency_ms: float = 0.0
     batch: bool = False
+    data: dict | list | None = None  # parsed structured output (set by the gateway when a schema was requested)
+    raw: dict | None = None  # the provider message as JSON, recorded as a replay fixture (ADR-010)
 
 
 class StopError(RuntimeError):
@@ -48,3 +50,7 @@ class Refused(StopError):
 
 class Truncated(StopError):
     """stop_reason == max_tokens: output is incomplete (structured output may be invalid)."""
+
+
+class SchemaInvalid(StopError):
+    """Structured output that does not parse or does not match the requested schema."""

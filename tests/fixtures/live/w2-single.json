@@ -1,0 +1,33 @@
+{
+ "step": "w2-single",
+ "schema": "triage",
+ "raw": {
+  "id": "msg_011Chcyy3wdk2BF7bYH3akfs",
+  "content": [
+   {
+    "text": "{\"category\":\"Warehouse Devices\",\"subcategory\":\"label printer\",\"priority\":\"P3\",\"assignment_group\":\"Warehouse Systems\",\"duplicate_of\":null,\"kb_article\":\"KB-0022\",\"injection_detected\":false,\"summary\":\"Label printer at Denver DC (DEN1) has stopped printing labels entirely for one maintenance technician, blocking their work. Not within any major incident window; triaged as P3 to Warehouse Systems with KB-0022 suggested.\"}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 9065
+   },
+   "cache_creation_input_tokens": 9065,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 165,
+   "output_tokens": 162,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

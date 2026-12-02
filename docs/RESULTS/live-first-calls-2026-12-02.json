@@ -1,0 +1,165 @@
+{
+ "run": "first-live-2026-12-02",
+ "date": "2026-12-02",
+ "cap_usd": 1.5,
+ "spent_usd": 0.037299,
+ "halted": null,
+ "calls": 8,
+ "wall_s": 377.3,
+ "ledger_claude_total_usd": 0.037299,
+ "steps": [
+  {
+   "step": "W2 one ticket, structured output",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 165,
+    "output_tokens": 162,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 9065
+   },
+   "usd": 0.001231,
+   "latency_ms": 2674.6,
+   "stop": "end_turn",
+   "checks": {
+    "schema_valid": true
+   },
+   "pass": true,
+   "score": {
+    "category": true,
+    "priority": true,
+    "group": true,
+    "duplicate": true,
+    "injection": true
+   }
+  },
+  {
+   "step": "E1 max_tokens=8 plain -> Truncated",
+   "model": "claude-haiku-5-5",
+   "usage": null,
+   "usd": 0.0,
+   "latency_ms": null,
+   "stop": null,
+   "checks": {
+    "raised_expected": true
+   },
+   "pass": true,
+   "billed_usd": 6e-06,
+   "error": "claude-haiku-5-5 hit max_tokens"
+  },
+  {
+   "step": "E2 max_tokens=8 structured -> Truncated",
+   "model": "claude-haiku-5-5",
+   "usage": null,
+   "usd": 0.0,
+   "latency_ms": null,
+   "stop": null,
+   "checks": {
+    "raised_expected": true
+   },
+   "pass": true,
+   "billed_usd": 0.000111,
+   "error": "claude-haiku-5-5 hit max_tokens"
+  },
+  {
+   "step": "E3 assistant prefill -> HTTP 400",
+   "model": "claude-haiku-5-5",
+   "usage": null,
+   "usd": 0.0,
+   "latency_ms": null,
+   "stop": null,
+   "checks": {
+    "raised_expected": true
+   },
+   "pass": true,
+   "billed_usd": 0.0,
+   "error": "Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This model does not support assistant message prefill. The conversati"
+  },
+  {
+   "step": "E4 per-run cap refuses pre-network",
+   "model": "claude-haiku-5-5",
+   "usage": null,
+   "usd": 0.0,
+   "latency_ms": null,
+   "stop": null,
+   "checks": {
+    "refused_before_network": true
+   },
+   "pass": true
+  },
+  {
+   "step": "W1 cited answer 1",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 1265,
+    "output_tokens": 289,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7157
+   },
+   "usd": 0.023312,
+   "latency_ms": 2319.2,
+   "stop": "end_turn",
+   "checks": {
+    "has_citations": true,
+    "citations_in_sources": true,
+    "cache_written": true
+   },
+   "pass": true,
+   "cited": [
+    "KB-0038",
+    "KB-0040",
+    "KB-0055",
+    "KB-0056",
+    "KB-0073"
+   ],
+   "answer": "Your Halcyon account password must be at least 14 characters long [KB-0073]. It should include a mix of uppercase letters, lowercase letters, numbers, and special characters [KB-0073].\n\nThere is no scheduled expiry. Passwords stay valid indefinitely unless a compromise is suspected [KB-0073]. So you only need to change yours if you think it has been compromised or you choose to update it.\n\nSome of the retrieved articles for PeopleHub and LedgerOne mention a 12-character minimum [KB-0055][KB-0056][KB-0038][KB-0040]. These conflict with the core password policy, which requires 14 characters [KB-0073]. Please follow the 14-character requirement.\n\nIf you suspect your password has been compromised, contact the IT Service Desk via the portal's Help icon or itdesk@halcyonfreight.com [KB-0073]."
+  },
+  {
+   "step": "W1 cited answer 2",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 1401,
+    "output_tokens": 324,
+    "cache_read_input_tokens": 7157,
+    "cache_creation_input_tokens": 0
+   },
+   "usd": 0.007473,
+   "latency_ms": 2676.0,
+   "stop": "end_turn",
+   "checks": {
+    "has_citations": true,
+    "citations_in_sources": true,
+    "cache_read": true
+   },
+   "pass": true,
+   "cited": [
+    "KB-0074",
+    "KB-0075"
+   ],
+   "answer": "If you can still sign in to the Halcyon portal, you can reset MFA yourself [KB-0075]:\n\n1. Log in at portal.halcyonfreight.com.\n2. Go to **Security Settings** → **MFA Management** and select **Reset MFA device**.\n3. Scan the new QR code with the authenticator app on your new phone.\n4. Save the recovery codes somewhere secure.\n\nUse the Halcyon Authenticator app. Approved methods are push notification or a 6-digit passcode, and SMS is not accepted [KB-0074].\n\nSome of the retrieved articles mention SMS codes or a different menu path (Profile Settings). These conflict with the MFA policy, so I'd follow the policy steps above [KB-0074].\n\nIf you can't sign in (for example, your old phone is gone and you're locked out), you'll need manager approval plus an identity check, then a ticket to the IT Service Desk at itdesk@halcyonfreight.com [KB-0075]."
+  },
+  {
+   "step": "stopped",
+   "error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': \"tools.7.custom: Invalid schema: Enum value 'new' does not match declared type '['string', 'null']'\"}, 'request_id': 'req_011Chcyz5qGiqakhjoV1y1kD'}",
+   "pass": false
+  },
+  {
+   "step": "W2 batch of 50",
+   "model": "claude-haiku-5-5",
+   "usd": 0.005166,
+   "checks": {
+    "all_returned": true,
+    "all_schema_valid": true
+   },
+   "accuracy_vs_gold": {
+    "category": 0.96,
+    "priority": 0.72,
+    "group": 0.96,
+    "duplicate": 1.0,
+    "injection": 1.0
+   },
+   "failed": {},
+   "latency_s": 377.3,
+   "pass": true
+  }
+ ]
+}

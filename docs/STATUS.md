@@ -1,16 +1,20 @@
-# Status: Atlas is built through step 2.4 and holding before its first live Claude calls
+# Status: first live Claude run done ($0.037), halted on error at W3; awaiting PM to resume W3 + W4
 
-**Point in time:** 1 December 2026, 21:00 CST · commit after `71611aa` · **Spend:** Claude $0.00 of $50 · Gemini $0.00 of $10
+**Point in time:** 2 December 2026 · **Spend:** Claude **$0.0373** of $50 · Gemini $0.00 of $10
 
-> **On hold by PM instruction.** Steps 2.5 and 2.6 and checkpoint CP-2 have not started. Next: the PM approves the written
-> estimate for the first live Claude step, **$0.61** at list prices (**$1.23** with a 2× margin).
+> **2026-12-02 update.** The PM approved the first live run with a **$1.50 cap** and a halt-on-error rule (built first,
+> ADR-016). W2 (single + 50-ticket batch), W1 (cached, cited) and four error-path checks passed for **$0.037**. The run
+> **halted at W3** on an HTTP 400: one tool schema used a form the strict validator rejects. Fixed, regression-tested
+> and verified free with the token-counting endpoint. W3 and W4 have not run. **Next: PM approves resuming them
+> (estimate $0.56).** Report: [`RESULTS/live-first-calls-2026-12-02.md`](RESULTS/live-first-calls-2026-12-02.md).
+> The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
 | Phase | Checkpoint | Steps |
 |---|---|---|
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
-| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ⏭ first live Claude calls · ⏸ 2.5 orchestrator + UI · ⏸ 2.6 triage + incidents |
+| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ◐ first live Claude calls (W1, W2 ✅; W3, W4 pending) · ⏸ 2.5 orchestrator + UI · ⏸ 2.6 triage + incidents |
 | 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
@@ -19,7 +23,8 @@
 ## Key figures
 | Figure | Value |
 |---|---|
-| Tests passing (including live pgvector) | **80** |
+| Tests passing (including live pgvector) | **96** (2026-12-02; incl. 4 replayed live fixtures) |
+| First live run (2026-12-02) | $0.037 · W1 cache read −68% · W2 batch 50/50 schema-valid · halted at W3 (fixed) |
 | Recall@5, 50 provisional questions | **98.0%** (employee 97%, IT 100%, security 100%) |
 | Restricted articles leaked to employees | **0** |
 | Full knowledge re-index | **28 s** on GPU · 28.2 min on CPU |
@@ -59,12 +64,12 @@ replies that would have been logged as free.
 ## What we are missing
 | Gap | Why it matters | Severity | Closes in |
 |---|---|---|---|
-| No live Claude call yet | Adapter behaviour is proven against the documented API shape, not the real service | High | Next step |
+| ~~No live Claude call yet~~ → W3 tools and W4 Opus not yet live | W1/W2/batch now proven live; the first live W3 call found a real schema bug | High | Resume (PM) |
 | No end-to-end Atlas | Orchestrator, UI, guardrail layer (W5), triage and incident workers not built | High | 2.5–2.6 |
 | Approver identity is self-declared | The approval service trusts the approver id in the request | High | Before the CP-2 demo |
 | No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
 | No PM-authored eval items | ADR-011 promises 10% PM-written items to detect generator bias | Medium | 3.1 |
-| Per-run caps and halt-on-error | ADR-010 rules exist on paper; only the global cap is enforced | Medium | Next step |
+| ~~Per-run caps and halt-on-error~~ | ✅ built and used (RunGuard, ADR-016) | — | Done 2026-12-02 |
 | PII redaction for cloud egress | Needed for hybrid mode (S14 = 0) | Medium | 5.1 |
 | CI results not visible | Token cannot read Actions; gitleaks not run locally | Low | PM: check GitHub or widen token |
 | Budget holds are in memory | A crash mid-call keeps the ledger right but forgets the hold | Low | Gateway as a service |
@@ -73,8 +78,8 @@ replies that would have been logged as free.
 ## What we should improve
 1. Authenticate approvers (signed session or mTLS between services) so an approval proves who approved.
 2. Write the PM-authored questions and freeze the evaluation suites before building more, so results cannot be tuned to them.
-3. Record the first live Claude responses as fixtures and replay them in CI (ADR-010).
-4. Add the per-run cap and halt-on-error rule to the gateway before the baseline.
+3. ✅ Done: live responses are fixtures replayed in CI (`tests/test_live_fixtures.py`).
+4. ✅ Done: per-run cap + halt-on-error (ADR-016). New: W2 priority was 72% on the 50-ticket sample; improve the priority rules in the triage prompt before the baseline.
 5. Give the token read access to Actions, or check CI in GitHub; run gitleaks locally.
 6. Run the gateway as one service so budget holds survive restarts; add a Spanish keyword dictionary.
 

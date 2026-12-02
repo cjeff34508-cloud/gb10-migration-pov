@@ -166,3 +166,21 @@ Phase 3 suite.
   served each request, and treats `refusal` as an error. Revisit with one live check in the Claude API step.
 - **Contract tests drive the real Anthropic SDK** (2.16.0) through `httpx2.MockTransport`: exact request bodies are
   asserted, no key and no network (ADR-010).
+
+## ADR-016 — Per-run cap and halt-on-error for paid runs; first live findings
+**Status:** Accepted (PM set the rule and the $1.50 cap for the first live run, 2026-12-02)
+**Decision:**
+- Every PM-approved paid run uses a **`RunGuard`** (`atlas/gateway/runguard.py`) on top of the project Ledger cap. A
+  call is admitted only if the run's spent + held + this call's worst case stays within the run cap; otherwise it is
+  refused before any network traffic and the run halts. The run also halts on the **first refusal**, the **first
+  schema failure** (output that fails the gateway's own schema check, or truncated structured output), or **two
+  consecutive errors**. Once halted, no further calls are made. Deliberate error-path checks are excluded.
+- The gateway **validates structured output** against the requested schema (`schemacheck.py`) before returning it.
+- Every live response is **recorded as a fixture** and replayed in CI at no cost (`tests/test_live_fixtures.py`).
+- **Nullable enums in tool schemas use `anyOf`**: the strict tool validator rejects `enum` next to a type list
+  (found live, HTTP 400). A test enforces it.
+- **Worst-case reservation assumes 1.5 chars/token** (was 3): an ID-dense prompt measured 1.6 chars/token.
+- Tool and request shapes can be validated **free of charge** with the token-counting endpoint before a paid run.
+- Refusal fallbacks stay deferred (ADR-015): not exercised in this run.
+**Consequences:** The first run stopped at step 5 of 7 on a client bug, having spent $0.037. That is the intended
+behaviour: cheap steps first, stop at the first surprise, fix, then resume on PM approval.

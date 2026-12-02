@@ -77,6 +77,7 @@ def normalise(msg, batch: bool = False) -> LLMResponse:
         usage,
         [b.model_dump(exclude_none=True) for b in msg.content],
         batch=batch,
+        raw=msg.model_dump(mode="json", exclude_none=True),
     )
 
 

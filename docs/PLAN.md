@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ⏸ **PM hold**: next is the first live Claude step (estimate $0.61); 2.5–2.6 and CP-2 not started. Status report: [`STATUS.md`](STATUS.md); stop point: [`checkpoints/HOLD-2026-12-01.md`](checkpoints/HOLD-2026-12-01.md).
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ▶ **first live Claude run (2026-12-02, cap $1.50): $0.037 spent, halted on error at W3** (tool-schema bug, fixed and verified free; [report](RESULTS/live-first-calls-2026-12-02.md)) → ⏸ **PM: resume W3 + W4 (estimate $0.56)?** 2.5–2.6 and CP-2 not started. Status report: [`STATUS.md`](STATUS.md); stop point: [`checkpoints/HOLD-2026-12-01.md`](checkpoints/HOLD-2026-12-01.md).
 
 ## Decision log (summary)
 | Date | Decision |
@@ -22,6 +22,7 @@
 | 2026-12-01 | Step 2.2 done, $0: S20/S21/S22/S23 all within target (S21 after fixing a 52-min first run; S22 provisional) |
 | 2026-12-01 | PM (CP-2 prep): public Kubernetes corpus restricted to IT staff; GPU embeddings allowed for full re-indexes in a GPU-free window (ADR-014). Re-measured: re-index 28 s, recall@5 98.0% provisional, S20/S23 unchanged |
 | 2026-12-01 | Steps 2.3–2.4 done ($0, 80 tests, ADR-015). PM: hold after 2.4; next step is the Claude API (live calls, estimate $0.61 / $1.23 with 2× margin) |
+| 2026-12-02 | PM: first live Claude run, **cap $1.50**, halt-on-error rule first, then halt (ADR-016). Result: $0.037; W1, W2, batch and error paths pass; halted at W3 on a tool-schema 400 (fixed) |
 
 ---
 
