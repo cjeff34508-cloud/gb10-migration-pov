@@ -90,6 +90,42 @@ class BgeM3:
         return out
 
 
+class VllmBgeM3:
+    """The same BAAI/bge-m3 served on the GPU by vLLM (`deploy/embed-gpu/start-bge-m3.sh`, OpenAI /v1/embeddings).
+
+    Used for full re-indexes in a window when no LLM holds the GPU (ADR-014). Vectors match the CPU embedder
+    (checked by `scripts/compare_embedders.py`), so both may write to and query the same index."""
+
+    name = "BAAI/bge-m3"
+    dim = DIM
+
+    def __init__(self, url: str | None = None, batch: int = 64, concurrency: int = 4):
+        self.url = url or os.environ.get("ATLAS_EMBED_URL", "http://127.0.0.1:8712/v1/embeddings")
+        self.batch, self.concurrency = batch, concurrency
+
+    def _post(self, texts: list[str]) -> list[list[float]]:
+        import json
+        import urllib.request
+
+        body = json.dumps({"model": "bge-m3", "input": texts, "truncate_prompt_tokens": 512}).encode()
+        req = urllib.request.Request(self.url, body, {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            data = json.loads(r.read())["data"]
+        out = []
+        for d in sorted(data, key=lambda d: d["index"]):
+            v = d["embedding"]
+            n = math.sqrt(sum(x * x for x in v)) or 1.0
+            out.append([x / n for x in v])
+        return out
+
+    def encode(self, texts: list[str]) -> list[list[float]]:
+        from concurrent.futures import ThreadPoolExecutor
+
+        parts = [texts[i : i + self.batch] for i in range(0, len(texts), self.batch)]
+        with ThreadPoolExecutor(self.concurrency) as ex:
+            return [v for part in ex.map(self._post, parts) for v in part]
+
+
 def get(name: str | None = None):
     name = name or os.environ.get("ATLAS_EMBEDDER", "bge-m3")
-    return HashEmbedder() if name == "hash" else BgeM3()
+    return {"hash": HashEmbedder, "bge-m3-gpu": VllmBgeM3}.get(name, BgeM3)()

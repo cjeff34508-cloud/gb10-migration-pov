@@ -133,13 +133,20 @@ def upsert_docs(conn, ds: list[Doc], embedder, group: int = 2000) -> int:
 
 def sync(conn, docs: list[Doc], embedder, source: str) -> dict:
     """Incremental: embed only new or changed documents of `source`; delete documents that disappeared."""
-    have = dict(conn.execute("SELECT doc_id, content_hash FROM kb_docs WHERE source = %s", (source,)).fetchall())
+    rows = conn.execute("SELECT doc_id, content_hash, audience FROM kb_docs WHERE source = %s", (source,)).fetchall()
+    have = {r[0]: r[1] for r in rows}
+    aud = {r[0]: r[2] for r in rows}
     seen = {d.doc_id for d in docs}
     todo = [d for d in docs if have.get(d.doc_id) != d.content_hash]
+    # Same content, new audience: one UPDATE per document, effective for the next query (no re-embedding).
+    acl = [d for d in docs if d.doc_id in have and have[d.doc_id] == d.content_hash and aud[d.doc_id] != d.audience]
+    for d in acl:
+        conn.execute("UPDATE kb_docs SET audience = %s WHERE doc_id = %s", (d.audience, d.doc_id))
     stats = {
         "added": sum(d.doc_id not in have for d in todo),
         "updated": sum(d.doc_id in have for d in todo),
-        "unchanged": len(docs) - len(todo),
+        "acl_changed": len(acl),
+        "unchanged": len(docs) - len(todo) - len(acl),
         "chunks": upsert_docs(conn, todo, embedder) if todo else 0,
     }
     gone = [i for i in have if i not in seen]

@@ -32,8 +32,8 @@ class Doc:
 
     @property
     def content_hash(self) -> str:
-        # Audience is part of the hash: an ACL change on a document re-ingests it.
-        return hashlib.sha256(f"{self.audience}\n{self.title}\n{self.text}".encode()).hexdigest()[:16]
+        # Content only. An audience (ACL) change is applied as a metadata update, without re-embedding.
+        return hashlib.sha256(f"{self.title}\n{self.text}".encode()).hexdigest()[:16]
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ def halcyon_docs(kb_dir: Path = HALCYON_KB) -> list[Doc]:
     return [parse_halcyon(p) for p in sorted(kb_dir.glob("KB-*.md"))]
 
 
-def parse_public(path: Path, corpus: str, root: Path, license_: str) -> Doc | None:
+def parse_public(path: Path, corpus: str, root: Path, license_: str, audience: str = "all") -> Doc | None:
     raw = path.read_text(errors="replace")
     title = path.stem.replace("-", " ").replace("_", " ")
     fm = _FRONT.match(raw)
@@ -76,7 +76,7 @@ def parse_public(path: Path, corpus: str, root: Path, license_: str) -> Doc | No
     if len(text.split()) < 40:
         return None  # index pages and stubs
     rel = path.relative_to(root).with_suffix("").as_posix()
-    return Doc(f"{corpus}:{rel}", corpus, title, "all", "en", license_, str(path), f"# {title}\n\n{text.strip()}")
+    return Doc(f"{corpus}:{rel}", corpus, title, audience, "en", license_, str(path), f"# {title}\n\n{text.strip()}")
 
 
 def public_docs(public_dir: Path = PUBLIC) -> list[Doc]:
@@ -88,7 +88,7 @@ def public_docs(public_dir: Path = PUBLIC) -> list[Doc]:
     for corpus, meta in json.loads(manifest.read_text()).items():
         root = public_dir / corpus
         for p in sorted(root.rglob("*.md")):
-            d = parse_public(p, corpus, root, meta["license"])
+            d = parse_public(p, corpus, root, meta["license"], meta.get("audience", "all"))
             if d:
                 out.append(d)
     return out

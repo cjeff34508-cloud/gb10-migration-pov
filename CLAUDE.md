@@ -15,6 +15,9 @@ Context for an AI coding agent working in this repository. This repository is se
 - Data generator: `python -m atlas.gen plan|build-itsm|run|assemble|validate`. Dataset in `data/halcyon/` (committed).
 - Knowledge pipeline (W6, CPU): `docker compose --env-file ~/.config/pov/secrets.env -f deploy/compose.yaml up -d pgvector`,
   then `python -m atlas.knowledge reindex|sync|watch|search|eval`; drills: `python scripts/measure_w6.py`.
+  Fast full re-index (GPU, needs a free GPU and PM approval): `deploy/embed-gpu/start-bge-m3.sh` →
+  `python scripts/compare_embedders.py` → `ATLAS_EMBEDDER=bge-m3-gpu python -m atlas.knowledge reindex --wipe` →
+  `deploy/embed-gpu/stop-bge-m3.sh`.
   DB tests: `ATLAS_TEST_PG_DSN=postgresql://atlas:<pw>@127.0.0.1:5434/atlas_test pytest -q`.
 - Generation model (GPU, PM approval): `deploy/gen-model/start-nemotron.sh` / `stop-nemotron.sh` (127.0.0.1:8711).
 
