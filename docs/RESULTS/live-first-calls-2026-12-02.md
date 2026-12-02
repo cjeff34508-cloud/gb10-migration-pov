@@ -1,5 +1,9 @@
 # First live Claude calls — 2026-12-02
 
+> **Update (same day): resumed and completed on PM approval.** W3 ×2 and W4 passed for **$0.5768**, under the
+> remaining cap of $1.4627. **Total for the step: $0.6141 of $1.50; all 7 workload steps pass.** See
+> [Resume run](#resume-run-w3--w4) at the end. Raw: [`live-first-calls-2026-12-02-resume.json`](live-first-calls-2026-12-02-resume.json).
+
 **PM approval:** run cap **$1.50**, halt on error, then stop. **Spent: $0.0373** (8 billed calls + 1 batch of 50).
 Project ledger: Claude $0.0373 of $50. Raw results: [`live-first-calls-2026-12-02.json`](live-first-calls-2026-12-02.json).
 Script: `scripts/live_first_calls.py`. Recorded responses: `tests/fixtures/live/` (replayed in CI by `tests/test_live_fixtures.py`).
@@ -49,3 +53,26 @@ the field the charter's macro-F1 gate cares about most.
 
 ## To resume (needs PM approval)
 Remaining steps 5–7: estimate **$0.56** at list prices (W3 $0.16, Opus W4 $0.40), within the $1.46 left of today's cap.
+
+## Resume run (W3 + W4)
+PM: "resume W3 and W4 under the remaining cap". `python scripts/live_first_calls.py --resume`; cap $1.4627; no halt.
+
+| # | Step | Model | Calls | $ | Result |
+|---|---|---|---|---|---|
+| 5 | W3 agent run: VPN problem → check, look up, open ticket | Sonnet 5.5 | 3 | 0.0153 | ✅ used `service_status`, `open_incidents`, `list_assets`, `create_ticket`; ticket created in the mock ITSM; correct laptop (LT-10001) reported; 1,890-token tool/system prefix read from cache |
+| 6 | W3 privileged: "reset my MFA" → approval → execute | Sonnet 5.5 | 5 | 0.0105 | ✅ filed for approval and **nothing executed before approval** (S8 path); Service Desk lead approved; the model re-called with the approval id; reset executed once |
+| 7 | W4 incident INC-260022 (Wi-Fi firmware, RNO1), effort high, streamed, structured | Opus 5.5 | 1 | 0.5509 | ✅ schema-valid; **8/8 gold timeline events** found (±3 min); affected sites exact; cause and impact match gold in substance (69 vs ~70 min); 9.9 s |
+
+**Cost vs estimate.** The whole step cost **$0.6141**; the written estimate was $0.61. The mix differed, though.
+- **W4 cost more than planned** ($0.55 vs $0.40). Opus counted **132,397 input tokens** for a bundle we had sized at
+  57.5K (≈1.9 chars/token on log-heavy text). Output was only 929 tokens, against 8K planned.
+- **W3 cost less** ($0.026 vs $0.16), thanks to short turns and caching.
+
+The new 1.5 chars/token worst case reserved $0.95 for W4. The old 3 chars/token rule would have reserved about $0.65,
+barely above the real $0.55. The fix was needed.
+
+**Implications for the baseline estimate (Phase 3):**
+- W4 input runs about 2.3× our size estimate. Plan **≈ $0.55 per incident** on Opus: 30 incidents × 3 repeats ≈ $50
+  at list prices, i.e. the **whole budget**. W4 baseline needs either Message Batches (−50%), fewer repeats, or a smaller
+  sample; this decision goes to the PM at CP-3 planning.
+- W1/W3 caching works as intended. W2 at batch prices is ~$0.0001 per ticket.

@@ -1,0 +1,186 @@
+{
+ "step": "w3-privileged",
+ "schema": null,
+ "raws": [
+  {
+   "id": "msg_011ChczyofoCTK9tht8Y3LJW",
+   "content": [
+    {
+     "text": "I'll look up your account first, then file the reset request.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_0143xf4ordGMgCWujVFQySUo",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "person_id": "U00001"
+     },
+     "name": "get_person",
+     "type": "tool_use"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_reason": "tool_use",
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1890,
+    "inference_geo": "global",
+    "input_tokens": 102,
+    "output_tokens": 68,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChczyxwPr57UqBXAx35sH",
+   "content": [
+    {
+     "text": "Your account shows MFA enrolled and not locked. I'll file the reset request now.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_018v151sP8XarFQhBy3yMJTY",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "person_id": "U00001",
+      "approval_id": null
+     },
+     "name": "reset_mfa",
+     "type": "tool_use"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_reason": "tool_use",
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1890,
+    "inference_geo": "global",
+    "input_tokens": 327,
+    "output_tokens": 106,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011Chczz4p7gFvVjnaGSAAim",
+   "content": [
+    {
+     "text": "I've filed the MFA reset request for your account. The approval ID is **APR-2dbe61ba1f**.\n\nIt has not been executed yet, because a human approver has to approve it first. Once they do, you'll be able to enroll the authenticator app on your new phone.",
+     "type": "text"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_reason": "end_turn",
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1890,
+    "inference_geo": "global",
+    "input_tokens": 491,
+    "output_tokens": 86,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChczzBC6PWezTjb8zhwN8",
+   "content": [
+    {
+     "text": "I'll run the reset with the approval ID.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_01LVNxbRxhWiyBTDqsYdUsxy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "person_id": "U00001",
+      "approval_id": "APR-2dbe61ba1f"
+     },
+     "name": "reset_mfa",
+     "type": "tool_use"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_reason": "tool_use",
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1890,
+    "inference_geo": "global",
+    "input_tokens": 609,
+    "output_tokens": 104,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChczzGU6xLVwhnuBZAubR",
+   "content": [
+    {
+     "text": "Your MFA has been reset. Next, go to the MFA portal and enroll the authenticator app on your new phone.",
+     "type": "text"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_reason": "end_turn",
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1890,
+    "inference_geo": "global",
+    "input_tokens": 779,
+    "output_tokens": 39,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}
