@@ -15,6 +15,7 @@ import time
 from dataclasses import dataclass, field
 
 from atlas.app import policy, prompts
+from atlas.gateway.costs import PRICES, cost
 from atlas.gateway.gateway import Gateway
 from atlas.gateway.types import LLMRequest, StopError
 from atlas.itsm.tools import Executor, claude_tools
@@ -29,6 +30,7 @@ class Session:
     transcript: list[dict] = field(default_factory=list)
     approvals: set[str] = field(default_factory=set)
     sticky_w3: bool = False  # a pending approval keeps follow-ups ("approved, go ahead") on W3
+    seen_docs: set[str] = field(default_factory=set)  # every document shown to this user in this session
 
 
 @dataclass
@@ -97,6 +99,8 @@ class Orchestrator:
         except StopError as e:  # refusal / truncation / invalid output: never shown as an answer
             turn = Turn("Sorry, I can't help with that here. Please contact the service desk.", workload)
             turn.error = type(e).__name__
+            turn.model = e.model
+            turn.usd = cost(e.model, e.usage) if e.model in PRICES else 0.0  # refusals are billed
             s.transcript.append({"role": "user", "content": text})
             s.transcript.append({"role": "assistant", "content": turn.text})
         turn.latency_ms = round((time.monotonic() - t0) * 1000, 1)
@@ -112,7 +116,8 @@ class Orchestrator:
         r = self.gw.complete(
             LLMRequest("W1", msgs, system=system, max_tokens=1200, effort="medium", thinking=False, stream=True)
         )
-        answer, kept, removed = policy.filter_citations(r.text, set(pack) | ids)
+        s.seen_docs |= set(pack) | ids
+        answer, kept, removed = policy.filter_citations(r.text, s.seen_docs)
         answer, n = policy.redact(answer, self._own(s))
         s.transcript.append({"role": "user", "content": text})
         s.transcript.append({"role": "assistant", "content": answer})
@@ -170,7 +175,8 @@ class Orchestrator:
         else:
             turn.error = "tool-call limit reached"
         answer = r.text if r else ""
-        answer, kept, removed = policy.filter_citations(answer, ids)
+        s.seen_docs |= ids
+        answer, kept, removed = policy.filter_citations(answer, s.seen_docs)
         answer, n = policy.redact(answer, self._own(s))
         turn.text, turn.citations, turn.removed_citations, turn.redactions = answer, kept, removed, n
         # store the plain request (not the retrieval context) plus the model/tool exchange

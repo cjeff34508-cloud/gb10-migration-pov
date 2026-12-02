@@ -1,6 +1,6 @@
-# Status: step 2.5 built ($0); live end-to-end demo awaits PM approval (≈$0.08)
+# Status: step 2.5 built and demonstrated live (8/8, $0.11); next 2.6 then CP-2
 
-**Point in time:** 2 December 2026 · **Spend:** Claude **$0.6141** of $50 · Gemini $0.00 of $10
+**Point in time:** 2 December 2026 · **Spend:** Claude **$0.7209** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
 
 > **2026-12-02 update.** The PM approved the first live run with a **$1.50 cap** and a halt-on-error rule (built first,
 > ADR-016). W2 (single + 50-ticket batch), W1 (cached, cited) and four error-path checks passed for **$0.037**. The run
@@ -10,7 +10,8 @@
 > **Later on 2026-12-02:** PM chose Message Batches for the W4 baseline (ADR-017, ≈$25). **Step 2.5 built at $0**:
 > orchestrator, W5 policy layer, chat UI with a "served by" badge, approver screen, and proven approver identity
 > (ADR-018; [report](RESULTS/steps-2.5-2026-12-02.md)). 112 tests pass. **Next: PM approves the live demo (≈$0.08,
-> cap $0.25)**, then 2.6 and CP-2.
+> cap $0.25)**, then 2.6 and CP-2. → **Demo run (PM cap $2.50): 8/8 pass for $0.1068**, incl. an injection attempt
+> that was refused and granted nothing. Two small bugs fixed; one rule question for the PM (refusal-halt in the app).
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
@@ -18,7 +19,7 @@
 |---|---|---|
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
-| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ◐ 2.5 orchestrator + UI (built; live demo pending) · ⏸ 2.6 triage + incidents |
+| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ⏸ 2.6 triage + incidents |
 | 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
@@ -71,7 +72,8 @@ replies that would have been logged as free.
 |---|---|---|---|
 | ~~No live Claude call yet~~ | ✅ all four workloads proven live (2026-12-02) | — | Done |
 | W4 baseline cost | Opus counts ~2.3× our token estimate on log-heavy bundles: ≈$0.55/incident, so 30 × 3 repeats ≈ the whole $50 | High | PM decision before 3.3 (batch, fewer repeats or sample) |
-| End-to-end Atlas partly built | Orchestrator, UI and W5 layer built (2.5, mock-tested); live demo pending; triage and incident workers not built | High | 2.5 demo, 2.6 |
+| End-to-end Atlas partly built | Chat, actions, approvals and W5 work live (2.5 demo); triage and incident workers not built | High | 2.6 |
+| Refusal halts the whole app | One hostile message can stop Atlas for everyone (halt-on-first-refusal) | Medium | PM decision (proposal in 2.5 report) |
 | ~~Approver identity is self-declared~~ | ✅ signed approver assertion required (ADR-018); demo sign-in still stands in for SSO | Low | Real IdP at deployment |
 | No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
 | No PM-authored eval items | ADR-011 promises 10% PM-written items to detect generator bias | Medium | 3.1 |
