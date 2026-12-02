@@ -1,3 +1,6 @@
 pytest==9.2.0
 ruff==0.17.6
 psycopg[binary]==3.2.13
+anthropic==2.16.0
+fastapi==0.123.5
+httpx==0.28.1

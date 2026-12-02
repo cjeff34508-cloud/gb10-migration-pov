@@ -146,3 +146,23 @@ documentation, a platform-team reference, crowded Halcyon articles out of employ
 **Consequences:** Full re-index 28.2 min → **28 s** (60×). The CPU path remains the documented fallback and still meets S21.
 Restricting the corpus was decided after seeing the provisional misses, so its effect is confirmed only on the frozen
 Phase 3 suite.
+
+## ADR-015 — Step 2.3/2.4 build decisions (ITSM, approvals, gateway)
+**Status:** Accepted by the engineer within the approved steps; listed for the PM at CP-2
+**Decision:**
+- **Privileged actions are enforced by the servers, not the prompt.** The approval service signs an HMAC-SHA256 token
+  bound to the approval id, the action and the exact arguments (including who asked), valid 15 minutes. The ITSM
+  verifies it and accepts each approval once. Approver authority: Service Desk / Identity Team for MFA reset and
+  unlock, Security for group grants (max 8 h); requester and target can never approve. The secret lives in
+  `secrets.env` (`ATLAS_APPROVAL_SECRET`).
+- **Gateway budget:** a worst-case reservation (every input token uncached, every output token spent) is checked
+  against the cap **before** any network call. Refused and truncated replies are billed and recorded as such.
+  Reservations are in memory: a crash mid-call leaves the ledger correct but forgets the hold (acceptable for one process).
+- **Audit log** stores a SHA-256 of the request, never prompt or answer text, so PII never lands in the log.
+- **Gemini adapter uses Google's OpenAI-compatible endpoint**, not the GenAI SDK named in ADR-009: the same request
+  shape already served 400 tickets in step 2.1 on this key. Amends ADR-009.
+- **Refusal fallbacks (ADR-005) deferred.** The server-side `fallbacks` parameter is documented for Claude Fable 5.1;
+  its support on Sonnet/Opus 5.5 is not verified, so the gateway does not send it. It logs the model that actually
+  served each request, and treats `refusal` as an error. Revisit with one live check in the Claude API step.
+- **Contract tests drive the real Anthropic SDK** (2.16.0) through `httpx2.MockTransport`: exact request bodies are
+  asserted, no key and no network (ADR-010).

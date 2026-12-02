@@ -19,6 +19,10 @@ Context for an AI coding agent working in this repository. This repository is se
   `python scripts/compare_embedders.py` → `ATLAS_EMBEDDER=bge-m3-gpu python -m atlas.knowledge reindex --wipe` →
   `deploy/embed-gpu/stop-bge-m3.sh`.
   DB tests: `ATLAS_TEST_PG_DSN=postgresql://atlas:<pw>@127.0.0.1:5434/atlas_test pytest -q`.
+- Mock ITSM + approvals (W3): `uvicorn --factory atlas.itsm.api:create_app --port 8704` and
+  `uvicorn --factory atlas.itsm.approvals:create_app --port 8705` (both 127.0.0.1; need ATLAS_APPROVAL_SECRET).
+- Gateway: `atlas.gateway.gateway.Gateway().complete(LLMRequest(...))`; `python -m atlas.gateway estimate|status`.
+  Any live call spends real money: PM approval of the written estimate first.
 - Generation model (GPU, PM approval): `deploy/gen-model/start-nemotron.sh` / `stop-nemotron.sh` (127.0.0.1:8711).
 
 ## Box rules (Dell Pro Max GB10, 128 GB unified memory)

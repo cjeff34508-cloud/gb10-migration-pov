@@ -1,4 +1,7 @@
-# Runtime (W6 knowledge pipeline). torch is installed CPU-only first:
+# Runtime. torch is installed CPU-only first:
 #   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
 psycopg[binary]==3.2.13
 sentence-transformers==5.1.2
+anthropic==2.16.0
+fastapi==0.123.5
+uvicorn==0.38.0
