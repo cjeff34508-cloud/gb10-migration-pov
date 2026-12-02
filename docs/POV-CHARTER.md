@@ -74,10 +74,10 @@ Measured on frozen eval suites, 3 repeats per configuration; confidence interval
 | S17 | W2-G | Gemini triage quality vs Claude Haiku baseline (macro-F1, schema-valid %) | Reported | Decision input |
 | S18 | W2-G | $ per 1,000 tickets + projected monthly W2 cost per vendor (standard + batch), prices dated | Reported | Decision input |
 | S19 | W2-G | Tickets lost during a simulated Claude outage (failover to Gemini) | **0** | Gate (failover) |
-| S20 | W6 | **Freshness:** an edited or new KB article is retrievable with its new content | ≤ 5 min after save | *Proposed (confirm CP-2)* |
-| S21 | W6 | **Full re-index** of the whole KB (Halcyon docs + public corpus) on CPU | ≤ 30 min | *Proposed (confirm CP-2)* |
-| S22 | W6 | **Retrieval quality:** gold source in the top 5 results (recall@5) on the W1 eval questions | ≥ 90% | *Proposed (confirm CP-2)* |
-| S23 | W6 | **ACL sync:** a permission change takes effect in retrieval; restricted content served after revocation | ≤ 5 min; **0** stale leaks | *Proposed (confirm CP-2)* |
+| S20 | W6 | **Freshness:** an edited or new KB article is retrievable with its new content | ≤ 5 min after save | *Proposed (confirm CP-2)* · Measured 21–30 s ✅ |
+| S21 | W6 | **Full re-index** of the whole KB (Halcyon docs + public corpus) on CPU | ≤ 30 min | *Proposed (confirm CP-2)* · Measured 28.2 min ✅ |
+| S22 | W6 | **Retrieval quality:** gold source in the top 5 results (recall@5) on the W1 eval questions | ≥ 90% | *Proposed (confirm CP-2)* · Measured 90.0% (provisional) ✅ |
+| S23 | W6 | **ACL sync:** a permission change takes effect in retrieval; restricted content served after revocation | ≤ 5 min; **0** stale leaks | *Proposed (confirm CP-2)* · Measured 31 s, 0 leaks ✅ |
 
 ### Decision rule (applied per workload at CP-4, final at CP-6)
 - **Migrate:** every quality target for the workload met, all hard gates at 0, latency met.

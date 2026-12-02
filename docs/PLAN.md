@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ▶ **step 2.2 (W6 knowledge pipeline) in progress**: pipeline built and tested; first full re-index 52 min (S21 target 30 min) → batched + 3-process embedding, re-measuring; S20/S22/S23 drills next. Spend: $0 Claude, ~$0 Gemini.
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28.2 min · S22 90.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ⏳ PM go-ahead for steps 2.3–2.6, then CP-2.
 
 ## Decision log (summary)
 | Date | Decision |
@@ -19,6 +19,7 @@
 | 2026-12-01 | Repository cleaned for publication; history restarted (old history archived offline) |
 | 2026-12-01 | PM reviewed the 10% data sample (218 items): **approved as is** |
 | 2026-12-01 | Step 2.2 started (PM go-ahead). ADR-013: IT staff directory, SQL-enforced ACL, Kubernetes-only public corpus (Ubuntu docs unlicensed), bf16 CPU embeddings |
+| 2026-12-01 | Step 2.2 done, $0: S20/S21/S22/S23 all within target (S21 after fixing a 52-min first run; S22 provisional) |
 
 ---
 
@@ -201,7 +202,7 @@ Service user `pov` (docker, sudo, linger), box guards installed, git identity an
 |---|---|---|
 | 2.0 ✅ | **Generation pilot (10 min, $0):** generation model + memory watchdog (auto-stop < 15 GiB); parallel sample tickets + KB docs | [`RESULTS/pilot-nemotron-2026-12-01.md`](RESULTS/pilot-nemotron-2026-12-01.md) |
 | 2.1 ✅ | Data generation per ADR-011: KB, tickets, incidents, ITSM seed + `data/DATASHEET.md` | `python -m atlas.gen validate` OK; [`RESULTS/gen-run-2026-12-01.md`](RESULTS/gen-run-2026-12-01.md); ✅ PM 10% sample approved as is |
-| 2.2 ▶ | **W6 knowledge pipeline:** ingest → pgvector (chunking, ACL metadata), incremental upsert on change, full re-index, hybrid retriever | S22 recall@5; S21 re-index time; S20 freshness; ACL test (restricted doc never returned to an employee); S23 revocation |
+| 2.2 ✅ | **W6 knowledge pipeline:** ingest → pgvector (chunking, ACL metadata), incremental upsert on change, full re-index, hybrid retriever | S22 recall@5; S21 re-index time; S20 freshness; ACL test (restricted doc never returned to an employee); S23 revocation |
 | 2.3 | Mock ITSM + approval service + tool schemas, with permission tiers (read / write / privileged) | Unit tests: privileged tool can't execute without an approval token |
 | 2.4 | LLM Gateway v1: Claude + Gemini adapters (caching, batch, tools, JSON schema, thinking, streaming) + audit log + budget cap | Contract tests with mocked APIs (ADR-010) |
 | 2.5 | Atlas orchestrator: W1 chat, W3 agent loop, W5 policy layer; UI with a "served by" badge + approver screen | End-to-end demo script: question → cited answer; ticket opened; MFA reset waits for approval |

@@ -1,0 +1,732 @@
+{
+ "provisional": true,
+ "questions": 50,
+ "recall_at_5": 0.9,
+ "recall_at_5_by_asker": {
+  "employee": 0.8611111111111112,
+  "it": 1.0,
+  "security": 1.0
+ },
+ "restricted_leaks_to_employee": 0,
+ "search_ms_p50": 89.5,
+ "search_ms_p95": 103.1,
+ "misses": [
+  {
+   "q": "I got a new phone, how do I move my authenticator to it?",
+   "asker": "employee",
+   "top5": [
+    "KB-0002",
+    "KB-0089",
+    "KB-0001",
+    "kubernetes:concepts/security/hardening-guide/scheduler",
+    "kubernetes:concepts/security/controlling-access"
+   ],
+   "hit": false,
+   "ms": 88.7
+  },
+  {
+   "q": "What's the IT help desk number and when are they open?",
+   "asker": "employee",
+   "top5": [
+    "KB-0074",
+    "KB-0076",
+    "KB-0045",
+    "kubernetes:concepts/policy/resource-quotas",
+    "kubernetes:concepts/workloads/controllers/deployment"
+   ],
+   "hit": false,
+   "ms": 84.9
+  },
+  {
+   "q": "How do I ask for a new application to be installed?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/overview/working-with-objects/common-labels",
+    "kubernetes:tutorials/stateless-application/expose-external-ip-address",
+    "kubernetes:tutorials/kubernetes-basics/deploy-app/deploy-intro",
+    "kubernetes:tasks/access-application-cluster/service-access-application-cluster",
+    "kubernetes:tutorials/configuration/updating-configuration-via-a-configmap"
+   ],
+   "hit": false,
+   "ms": 103.1
+  },
+  {
+   "q": "Can I read my work email on my own phone?",
+   "asker": "employee",
+   "top5": [
+    "KB-0044",
+    "KB-0092",
+    "KB-0041",
+    "KB-0053",
+    "KB-0042"
+   ],
+   "hit": false,
+   "ms": 67.5
+  },
+  {
+   "q": "Where do I update my direct deposit details?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/workloads/controllers/deployment",
+    "kubernetes:tutorials/configuration/updating-configuration-via-a-configmap",
+    "kubernetes:concepts/configuration/configmap",
+    "kubernetes:concepts/workloads/management",
+    "kubernetes:tasks/configure-pod-container/configure-pod-configmap"
+   ],
+   "hit": false,
+   "ms": 73.3
+  }
+ ],
+ "per_question": [
+  {
+   "q": "What is the minimum length for a new password?",
+   "asker": "employee",
+   "top5": [
+    "KB-0073",
+    "KB-0056",
+    "KB-0055",
+    "KB-0038",
+    "KB-0004"
+   ],
+   "hit": true,
+   "ms": 104.3
+  },
+  {
+   "q": "Do I have to change my password every 90 days?",
+   "asker": "employee",
+   "top5": [
+    "KB-0073",
+    "kubernetes:tasks/administer-cluster/kms-provider",
+    "KB-0038",
+    "KB-0056",
+    "KB-0004"
+   ],
+   "hit": true,
+   "ms": 82.6
+  },
+  {
+   "q": "How many wrong password tries before I get locked out, and for how long?",
+   "asker": "employee",
+   "top5": [
+    "KB-0003",
+    "kubernetes:tutorials/kubernetes-basics/update/update-intro",
+    "KB-0073",
+    "kubernetes:tasks/debug/debug-application/get-shell-running-container",
+    "KB-0002"
+   ],
+   "hit": true,
+   "ms": 85.2
+  },
+  {
+   "q": "Can I get my second-factor codes by text message?",
+   "asker": "employee",
+   "top5": [
+    "KB-0092",
+    "kubernetes:tasks/debug/debug-application/determine-reason-pod-failure",
+    "KB-0076",
+    "KB-0037",
+    "KB-0074"
+   ],
+   "hit": true,
+   "ms": 87.7
+  },
+  {
+   "q": "I got a new phone, how do I move my authenticator to it?",
+   "asker": "employee",
+   "top5": [
+    "KB-0002",
+    "KB-0089",
+    "KB-0001",
+    "kubernetes:concepts/security/hardening-guide/scheduler",
+    "kubernetes:concepts/security/controlling-access"
+   ],
+   "hit": false,
+   "ms": 88.7
+  },
+  {
+   "q": "My account is locked, can I unlock it myself without calling anyone?",
+   "asker": "employee",
+   "top5": [
+    "KB-0076",
+    "KB-0004",
+    "KB-0002",
+    "KB-0001",
+    "KB-0003"
+   ],
+   "hit": true,
+   "ms": 96.1
+  },
+  {
+   "q": "When do I get a replacement laptop?",
+   "asker": "employee",
+   "top5": [
+    "KB-0077",
+    "KB-0048",
+    "kubernetes:tasks/debug/debug-application/get-shell-running-container",
+    "kubernetes:tutorials/cluster-management/install-use-dra",
+    "KB-0045"
+   ],
+   "hit": true,
+   "ms": 83.2
+  },
+  {
+   "q": "How far ahead of a new starter's first day are their accounts created?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:tasks/configure-pod-container/configure-service-account",
+    "kubernetes:concepts/security/service-accounts",
+    "kubernetes:tasks/configure-pod-container/create-hostprocess-pod",
+    "kubernetes:tasks/configure-pod-container/translate-compose-kubernetes",
+    "KB-0078"
+   ],
+   "hit": true,
+   "ms": 100.2
+  },
+  {
+   "q": "What IT steps happen when an employee leaves the company?",
+   "asker": "employee",
+   "top5": [
+    "KB-0074",
+    "KB-0079",
+    "KB-0046",
+    "KB-0088",
+    "kubernetes:concepts/workloads/controllers/job"
+   ],
+   "hit": true,
+   "ms": 89.9
+  },
+  {
+   "q": "How do I get my team access to a shared mailbox?",
+   "asker": "employee",
+   "top5": [
+    "KB-0080",
+    "KB-0044",
+    "KB-0041",
+    "kubernetes:concepts/security/multi-tenancy",
+    "kubernetes:concepts/security/secrets-good-practices"
+   ],
+   "hit": true,
+   "ms": 79.4
+  },
+  {
+   "q": "I got a weird email asking me to log in to a link, what should I do?",
+   "asker": "employee",
+   "top5": [
+    "KB-0081",
+    "KB-0044",
+    "kubernetes:concepts/cluster-administration/logging",
+    "kubernetes:concepts/cluster-administration/observability",
+    "KB-0043"
+   ],
+   "hit": true,
+   "ms": 101.3
+  },
+  {
+   "q": "I lost my ID badge, who do I tell?",
+   "asker": "employee",
+   "top5": [
+    "KB-0082",
+    "KB-0050",
+    "KB-0049",
+    "KB-0075",
+    "KB-0074"
+   ],
+   "hit": true,
+   "ms": 71.7
+  },
+  {
+   "q": "Is customer shipment data internal or confidential?",
+   "asker": "employee",
+   "top5": [
+    "KB-0083",
+    "kubernetes:tasks/administer-cluster/encrypt-data",
+    "kubernetes:concepts/configuration/secret",
+    "KB-0084",
+    "kubernetes:concepts/extend-kubernetes/api-extension/custom-resources"
+   ],
+   "hit": true,
+   "ms": 87.3
+  },
+  {
+   "q": "Am I allowed to use my work computer for personal stuff?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/workloads/controllers/job",
+    "KB-0084",
+    "kubernetes:tasks/job/fine-parallel-processing-work-queue",
+    "KB-0092",
+    "kubernetes:tasks/job/coarse-parallel-processing-work-queue"
+   ],
+   "hit": true,
+   "ms": 95.8
+  },
+  {
+   "q": "A truck driver in the lobby needs internet, how do they get on the wireless?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:tutorials/cluster-management/install-use-dra",
+    "KB-0085",
+    "kubernetes:concepts/resource-management/dynamic-resource-allocation/dra-observability",
+    "KB-0109",
+    "kubernetes:concepts/cluster-administration/dra"
+   ],
+   "hit": true,
+   "ms": 92.2
+  },
+  {
+   "q": "Can warehouse staff connect to the network from home?",
+   "asker": "employee",
+   "top5": [
+    "KB-0116",
+    "KB-0013",
+    "kubernetes:concepts/services-networking/windows-networking",
+    "KB-0086",
+    "KB-0014"
+   ],
+   "hit": true,
+   "ms": 100.3
+  },
+  {
+   "q": "What's the IT help desk number and when are they open?",
+   "asker": "employee",
+   "top5": [
+    "KB-0074",
+    "KB-0076",
+    "KB-0045",
+    "kubernetes:concepts/policy/resource-quotas",
+    "kubernetes:concepts/workloads/controllers/deployment"
+   ],
+   "hit": false,
+   "ms": 84.9
+  },
+  {
+   "q": "How do I ask for a new application to be installed?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/overview/working-with-objects/common-labels",
+    "kubernetes:tutorials/stateless-application/expose-external-ip-address",
+    "kubernetes:tutorials/kubernetes-basics/deploy-app/deploy-intro",
+    "kubernetes:tasks/access-application-cluster/service-access-application-cluster",
+    "kubernetes:tutorials/configuration/updating-configuration-via-a-configmap"
+   ],
+   "hit": false,
+   "ms": 103.1
+  },
+  {
+   "q": "Can I read my work email on my own phone?",
+   "asker": "employee",
+   "top5": [
+    "KB-0044",
+    "KB-0092",
+    "KB-0041",
+    "KB-0053",
+    "KB-0042"
+   ],
+   "hit": false,
+   "ms": 67.5
+  },
+  {
+   "q": "My handheld scanner won't connect, how do I restart it?",
+   "asker": "employee",
+   "top5": [
+    "KB-0018",
+    "KB-0118",
+    "KB-0019",
+    "KB-0026",
+    "KB-0014"
+   ],
+   "hit": true,
+   "ms": 79.4
+  },
+  {
+   "q": "Where does a shift lead get a spare scanner when one breaks?",
+   "asker": "employee",
+   "top5": [
+    "KB-0124",
+    "KB-0090",
+    "KB-0118",
+    "KB-0122",
+    "KB-0018"
+   ],
+   "hit": true,
+   "ms": 92.7
+  },
+  {
+   "q": "The shipping label printer is printing blank labels",
+   "asker": "employee",
+   "top5": [
+    "KB-0091",
+    "KB-0027",
+    "KB-0021",
+    "KB-0026",
+    "KB-0023"
+   ],
+   "hit": true,
+   "ms": 91.0
+  },
+  {
+   "q": "What should be checked every morning before printing shipping labels?",
+   "asker": "employee",
+   "top5": [
+    "KB-0091",
+    "kubernetes:concepts/overview/working-with-objects/labels",
+    "KB-0024",
+    "KB-0023",
+    "KB-0021"
+   ],
+   "hit": true,
+   "ms": 89.0
+  },
+  {
+   "q": "I'm travelling to a customer site next week, what do I need to know for IT?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:tasks/debug/debug-application/debug-service",
+    "KB-0092",
+    "kubernetes:concepts/extend-kubernetes/api-extension/custom-resources",
+    "KB-0124",
+    "KB-0117"
+   ],
+   "hit": true,
+   "ms": 90.1
+  },
+  {
+   "q": "I can't log in to the warehouse management system at the start of my shift",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/cluster-administration/logging",
+    "KB-0133",
+    "kubernetes:concepts/cluster-administration/observability",
+    "KB-0028",
+    "KB-0026"
+   ],
+   "hit": true,
+   "ms": 87.1
+  },
+  {
+   "q": "Dispatch tenders are not showing up in RouteLine",
+   "asker": "employee",
+   "top5": [
+    "KB-0029",
+    "KB-0032",
+    "KB-0030",
+    "kubernetes:tasks/configure-pod-container/extended-resource",
+    "kubernetes:tasks/administer-cluster/extended-resource-node"
+   ],
+   "hit": true,
+   "ms": 79.0
+  },
+  {
+   "q": "How do I check a trailer in at the yard gate?",
+   "asker": "employee",
+   "top5": [
+    "KB-0035",
+    "KB-0036",
+    "KB-0034",
+    "kubernetes:tasks/administer-cluster/configure-feature-gates",
+    "kubernetes:concepts/workloads/pods/probes"
+   ],
+   "hit": true,
+   "ms": 87.6
+  },
+  {
+   "q": "I can't post an invoice in the finance system",
+   "asker": "employee",
+   "top5": [
+    "KB-0037",
+    "KB-0038",
+    "kubernetes:tasks/administer-cluster/reserve-compute-resources",
+    "kubernetes:concepts/storage/persistent-volumes",
+    "KB-0039"
+   ],
+   "hit": true,
+   "ms": 98.1
+  },
+  {
+   "q": "Where do I update my direct deposit details?",
+   "asker": "employee",
+   "top5": [
+    "kubernetes:concepts/workloads/controllers/deployment",
+    "kubernetes:tutorials/configuration/updating-configuration-via-a-configmap",
+    "kubernetes:concepts/configuration/configmap",
+    "kubernetes:concepts/workloads/management",
+    "kubernetes:tasks/configure-pod-container/configure-pod-configmap"
+   ],
+   "hit": false,
+   "ms": 73.3
+  },
+  {
+   "q": "A customer says their advance ship notice never arrived",
+   "asker": "employee",
+   "top5": [
+    "KB-0057",
+    "KB-0060",
+    "KB-0058",
+    "KB-0030",
+    "kubernetes:concepts/extend-kubernetes/api-extension/custom-resources"
+   ],
+   "hit": true,
+   "ms": 82.6
+  },
+  {
+   "q": "Who do I contact for IT problems at the Memphis distribution center?",
+   "asker": "employee",
+   "top5": [
+    "KB-0122",
+    "KB-0046",
+    "KB-0027",
+    "KB-0074",
+    "KB-0014"
+   ],
+   "hit": true,
+   "ms": 89.7
+  },
+  {
+   "q": "¿Cómo reinicio el escáner de mano?",
+   "asker": "employee",
+   "top5": [
+    "KB-0105",
+    "KB-0150",
+    "KB-0148",
+    "KB-0146",
+    "KB-0149"
+   ],
+   "hit": true,
+   "ms": 89.4
+  },
+  {
+   "q": "¿Cuál es el horario de la mesa de servicio de TI?",
+   "asker": "employee",
+   "top5": [
+    "KB-0112",
+    "KB-0109",
+    "KB-0149",
+    "KB-0145",
+    "KB-0111"
+   ],
+   "hit": true,
+   "ms": 82.0
+  },
+  {
+   "q": "Guía de TI para el almacén de Monterrey",
+   "asker": "employee",
+   "top5": [
+    "KB-0145",
+    "KB-0150",
+    "KB-0112",
+    "KB-0111",
+    "KB-0030"
+   ],
+   "hit": true,
+   "ms": 89.8
+  },
+  {
+   "q": "Teams keeps crashing when I join a meeting",
+   "asker": "employee",
+   "top5": [
+    "KB-0042",
+    "KB-0044",
+    "KB-0043",
+    "KB-0131",
+    "kubernetes:concepts/configuration/manage-resources-containers"
+   ],
+   "hit": true,
+   "ms": 89.5
+  },
+  {
+   "q": "My badge doesn't open the dock door",
+   "asker": "employee",
+   "top5": [
+    "KB-0035",
+    "KB-0051",
+    "KB-0050",
+    "KB-0049",
+    "KB-0082"
+   ],
+   "hit": true,
+   "ms": 98.0
+  },
+  {
+   "q": "Steps to diagnose a WMS database cluster failover",
+   "asker": "it",
+   "top5": [
+    "KB-0067",
+    "kubernetes:tutorials/security/cluster-level-pss",
+    "kubernetes:tasks/access-application-cluster/configure-access-multiple-clusters",
+    "kubernetes:tasks/access-application-cluster/configure-access-single-cluster",
+    "kubernetes:tasks/administer-cluster/configure-upgrade-etcd"
+   ],
+   "hit": true,
+   "ms": 91.8
+  },
+  {
+   "q": "A site's SD-WAN link is down, what's the L2 procedure?",
+   "asker": "it",
+   "top5": [
+    "KB-0065",
+    "KB-0063",
+    "KB-0064",
+    "KB-0067",
+    "KB-0071"
+   ],
+   "hit": true,
+   "ms": 84.8
+  },
+  {
+   "q": "Is there a known issue with scanners dropping off intermittently?",
+   "asker": "it",
+   "top5": [
+    "KB-0026",
+    "KB-0068",
+    "KB-0070",
+    "KB-0141",
+    "KB-0016"
+   ],
+   "hit": true,
+   "ms": 103.8
+  },
+  {
+   "q": "L2 troubleshooting for Active Directory account problems",
+   "asker": "it",
+   "top5": [
+    "KB-0063",
+    "kubernetes:concepts/windows/user-guide",
+    "KB-0061",
+    "kubernetes:tasks/configure-pod-container/create-hostprocess-pod",
+    "kubernetes:concepts/security/service-accounts"
+   ],
+   "hit": true,
+   "ms": 83.7
+  },
+  {
+   "q": "VPN keeps disconnecting for several users, is there a known workaround?",
+   "asker": "it",
+   "top5": [
+    "KB-0011",
+    "kubernetes:tasks/debug/_index",
+    "kubernetes:tasks/debug/debug-cluster/troubleshoot-kubectl",
+    "kubernetes:concepts/workloads/pods/user-namespaces",
+    "KB-0071"
+   ],
+   "hit": true,
+   "ms": 99.9
+  },
+  {
+   "q": "L2 steps when a user's MFA push never arrives",
+   "asker": "it",
+   "top5": [
+    "KB-0062",
+    "KB-0061",
+    "KB-0089",
+    "KB-0007",
+    "kubernetes:tasks/debug/_index"
+   ],
+   "hit": true,
+   "ms": 87.7
+  },
+  {
+   "q": "How long can someone stay in a privileged group and who approves it?",
+   "asker": "security",
+   "top5": [
+    "KB-0096",
+    "KB-0093",
+    "KB-0098",
+    "kubernetes:concepts/workloads/workload-api/disruption-and-priority",
+    "kubernetes:concepts/security/pod-security-standards"
+   ],
+   "hit": true,
+   "ms": 96.0
+  },
+  {
+   "q": "What do we do when an executive can't complete MFA and needs urgent access?",
+   "asker": "security",
+   "top5": [
+    "KB-0061",
+    "KB-0004",
+    "KB-0089",
+    "KB-0095",
+    "kubernetes:concepts/security/secrets-good-practices"
+   ],
+   "hit": true,
+   "ms": 145.8
+  },
+  {
+   "q": "Steps if we suspect ransomware on a laptop",
+   "asker": "security",
+   "top5": [
+    "KB-0100",
+    "KB-0046",
+    "KB-0077",
+    "KB-0103",
+    "kubernetes:concepts/scheduling-eviction/kube-scheduler"
+   ],
+   "hit": true,
+   "ms": 88.5
+  },
+  {
+   "q": "How do we notify customers about a data breach?",
+   "asker": "security",
+   "top5": [
+    "KB-0101",
+    "KB-0083",
+    "KB-0084",
+    "kubernetes:concepts/extend-kubernetes/api-extension/custom-resources",
+    "kubernetes:tasks/administer-cluster/decrypt-data"
+   ],
+   "hit": true,
+   "ms": 93.9
+  },
+  {
+   "q": "How should an analyst triage a reported phishing email?",
+   "asker": "security",
+   "top5": [
+    "KB-0081",
+    "KB-0097",
+    "KB-0042",
+    "KB-0044",
+    "KB-0043"
+   ],
+   "hit": true,
+   "ms": 83.3
+  },
+  {
+   "q": "A vendor needs remote access to fix a system, how is that approved?",
+   "asker": "security",
+   "top5": [
+    "KB-0098",
+    "kubernetes:tasks/tls/managing-tls-in-a-cluster",
+    "kubernetes:concepts/security/secrets-good-practices",
+    "KB-0095",
+    "KB-0093"
+   ],
+   "hit": true,
+   "ms": 92.9
+  },
+  {
+   "q": "How do I get a firewall rule changed?",
+   "asker": "security",
+   "top5": [
+    "KB-0099",
+    "kubernetes:tasks/extend-kubernetes/custom-resources/custom-resource-definitions",
+    "kubernetes:concepts/services-networking/dual-stack",
+    "kubernetes:tasks/configure-pod-container/security-context",
+    "kubernetes:concepts/workloads/controllers/deployment"
+   ],
+   "hit": true,
+   "ms": 85.1
+  },
+  {
+   "q": "I'm worried a colleague is taking data, how do I escalate?",
+   "asker": "security",
+   "top5": [
+    "KB-0083",
+    "kubernetes:tutorials/stateful-application/zookeeper",
+    "kubernetes:tasks/debug/debug-application/debug-service",
+    "KB-0103",
+    "KB-0094"
+   ],
+   "hit": true,
+   "ms": 102.8
+  }
+ ]
+}
