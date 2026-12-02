@@ -4,6 +4,7 @@ Evidence for each step, newest first. Raw JSON sits next to the report that uses
 
 | Date | Step | Report | Headline |
 |---|---|---|---|
+| 2026-12-02 | 2.6 live check | [live-workers-2026-12-02.md](live-workers-2026-12-02.md) · [JSON](live-workers-2026-12-02.json) | poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini G.1 live; $0.1122 |
 | 2026-12-02 | 2.6 | [steps-2.6-2026-12-02.md](steps-2.6-2026-12-02.md) | Triage poller + batch backlog, incident summariser (interactive + batch); 126 tests; $0; live check proposed (≈$0.10) |
 | 2026-12-02 | 2.5 live demo | [demo-2.5-2026-12-02.json](demo-2.5-2026-12-02.json) (report: 2.5 md) | 8/8 pass, $0.1068 of $2.50 cap; injection refused; 2 bugs fixed; refusal-halt rule → PM |
 | 2026-12-02 | 2.5 | [steps-2.5-2026-12-02.md](steps-2.5-2026-12-02.md) | Orchestrator, W5 policy, UI + approver screen; approver identity proven; 112 tests; $0; live demo pending (≈$0.08) |

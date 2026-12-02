@@ -1,6 +1,6 @@
-# Status: steps 2.5 (live 8/8) and 2.6 (built, $0) done; small live worker check, then CP-2
+# Status: Phase 2 complete; CP-2 awaiting PM approval
 
-**Point in time:** 2 December 2026 · **Spend:** Claude **$0.7209** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
+**Point in time:** 2 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
 
 > **2026-12-02 update.** The PM approved the first live run with a **$1.50 cap** and a halt-on-error rule (built first,
 > ADR-016). W2 (single + 50-ticket batch), W1 (cached, cited) and four error-path checks passed for **$0.037**. The run
@@ -14,7 +14,8 @@
 > that was refused and granted nothing. Two small bugs fixed; one rule question for the PM (refusal-halt in the app).
 > **Step 2.6 built at $0** (refusal-rate rule ADR-019 first): triage poller + batch backlog writing to the ITSM, and the
 > incident summariser in interactive and batch form ([report](RESULTS/steps-2.6-2026-12-02.md)). 126 tests pass.
-> **Next: PM approves a ≈$0.10 live check of the new worker paths, then CP-2.**
+> **Live worker check passed ($0.112):** poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini adapter live.
+> **CP-2 prepared: [`checkpoints/CP-2.md`](checkpoints/CP-2.md), awaiting PM approval.**
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
@@ -22,7 +23,7 @@
 |---|---|---|
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
-| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ◐ 2.6 triage + incidents (built; live check pending) |
+| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ✅ 2.6 triage + incidents (live check) |
 | 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
@@ -75,7 +76,8 @@ replies that would have been logged as free.
 |---|---|---|---|
 | ~~No live Claude call yet~~ | ✅ all four workloads proven live (2026-12-02) | — | Done |
 | W4 baseline cost | Opus counts ~2.3× our token estimate on log-heavy bundles: ≈$0.55/incident, so 30 × 3 repeats ≈ the whole $50 | High | PM decision before 3.3 (batch, fewer repeats or sample) |
-| Workers not yet run live through the ITSM | Same prompts proven live; new plumbing mock-tested only | Low | Live check (≈$0.10) |
+| ~~Workers not yet run live~~ | ✅ live worker check passed | — | Done |
+| Some priority gold labels may be wrong | W2 priority 72%; Gemini's P2 fits the charter rule where gold says P3 | Medium | PM review in 3.1 |
 | ~~Refusal halts the whole app~~ | ✅ refusal-rate rule in the app; hostile user paused alone (ADR-019) | — | Done 2026-12-02 |
 | ~~Approver identity is self-declared~~ | ✅ signed approver assertion required (ADR-018); demo sign-in still stands in for SSO | Low | Real IdP at deployment |
 | No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
