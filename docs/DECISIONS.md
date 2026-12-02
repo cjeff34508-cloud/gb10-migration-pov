@@ -214,3 +214,12 @@ the fallback is fewer W4 repeats; any change goes to the PM with a written estim
   answers HTTP 503 and makes no further calls.
 - **UI streams nothing yet.** W1 uses the streaming API, but the page shows the final answer; token streaming to the
   browser is deferred (latency S12 is measured at the API in Phase 4).
+
+## ADR-019 — Refusal-rate rule for the interactive app
+**Status:** Accepted (PM, 2026-12-02). Amends ADR-016 for the app only.
+**Context:** In the live 2.5 demo an injection attempt was refused (correct), and halt-on-first-refusal then stopped
+the whole app: one hostile message could take Atlas down for every employee.
+**Decision:** `RunGuard(refusals="rate")` in the app: refusals are counted; the app halts at **>= 5 refusals in an hour**
+or **>= 20% of the last 20 calls**. One user with **3 refusals in an hour is paused for an hour** (HTTP 429); other
+users are unaffected. Batch and evaluation runs keep `refusals="first"`. The cost cap and the two-consecutive-errors
+rule are unchanged everywhere.
