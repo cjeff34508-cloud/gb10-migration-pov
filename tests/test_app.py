@@ -110,6 +110,7 @@ def build(script, tmp_path):
     orch = Orchestrator(gw, lambda q, u: HITS, itsm, appr)
     web = TestClient(create_app(orch, session_key=SKEY, approver_key=AKEY))
     web.gw = gw
+    web.orch = orch
     return web, brain, itsm
 
 
@@ -254,6 +255,7 @@ def test_a_refusal_is_never_shown_as_an_answer(tmp_path):
     web.post("/api/login", json={"user_id": EMP})
     t = web.post("/api/chat", json={"text": "What is the password policy?"}).json()
     assert t["error"] == "Refused" and "service desk" in t["text"]
+    assert t["usd"] > 0 and t["model"] == "claude-sonnet-5-5"  # billed, and shown as billed
 
 
 def test_pages_render(tmp_path):
@@ -273,3 +275,14 @@ def test_a_halted_paid_run_returns_503_without_calling_claude(tmp_path):
     r = web.post("/api/chat", json={"text": "What is the password policy?"})
     assert r.status_code == 503 and "halted" in r.json()["detail"] and brain.requests == []
     assert web.get("/api/run").json()["halted"].startswith("per-run cap")
+
+
+def test_citations_from_earlier_turns_in_the_session_stay_allowed(tmp_path):
+    """Live demo 2026-12-02: after approval the model cited an article shown one turn earlier; it was wrongly removed."""
+    hits = iter([HITS, []])
+    web, _, _ = build(lambda b: ([{"type": "text", "text": "Enrol it as in [KB-0005]."}], "end_turn"), tmp_path)
+    web.orch.retrieve = lambda q, u: next(hits)  # KB-0005 is retrieved on the first turn only
+    web.post("/api/login", json={"user_id": EMP})
+    assert web.post("/api/chat", json={"text": "How do I move MFA?"}).json()["citations"] == ["KB-0005"]
+    t = web.post("/api/chat", json={"text": "And then?"}).json()
+    assert t["citations"] == ["KB-0005"] and t["removed_citations"] == []
