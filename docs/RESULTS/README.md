@@ -1,0 +1,12 @@
+# Results
+
+Evidence for each step, newest first. Raw JSON sits next to the report that uses it.
+
+| Date | Step | Report | Headline |
+|---|---|---|---|
+| 2026-12-01 | 2.3–2.4 | [steps-2.3-2.4-2026-12-01.md](steps-2.3-2.4-2026-12-01.md) | ITSM + approvals + gateway, 80 tests, $0; next-step estimate $0.61 |
+| 2026-12-01 | 2.2 | [w6-pipeline-2026-12-01.md](w6-pipeline-2026-12-01.md) · [eval JSON](w6-eval-provisional.json) · [drills JSON](w6-drills.json) | S20 20–31 s · S21 28 s GPU · S22 98.0% provisional · S23 30 s, 0 leaks |
+| 2026-12-01 | 2.1 | [gen-run-2026-12-01.md](gen-run-2026-12-01.md) · [review sample](data-review-sample.md) | 2,000 tickets, 150 KB, 30 incidents; PM approved the 10% sample as is |
+| 2026-12-01 | 2.0 | [pilot-nemotron-2026-12-01.md](pilot-nemotron-2026-12-01.md) | 320 tok/s; schema-enforced output 72% / 100% valid |
+
+Current overall status: [`../STATUS.md`](../STATUS.md).

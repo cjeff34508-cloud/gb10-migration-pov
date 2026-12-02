@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ⏸ **PM hold**: next is the first live Claude step (estimate $0.61); 2.5–2.6 and CP-2 not started.
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ⏸ **PM hold**: next is the first live Claude step (estimate $0.61); 2.5–2.6 and CP-2 not started. Status report: [`STATUS.md`](STATUS.md); stop point: [`checkpoints/HOLD-2026-12-01.md`](checkpoints/HOLD-2026-12-01.md).
 
 ## Decision log (summary)
 | Date | Decision |

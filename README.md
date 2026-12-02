@@ -1,6 +1,7 @@
 # Atlas: Cloud-to-GB10 Migration PoV
 
-> **Work in progress.** CP-0 and CP-1 approved; Phase 2 under way (synthetic dataset built). See [`docs/PLAN.md`](docs/PLAN.md) for status.
+> **Work in progress, on hold after step 2.4 (2026-12-01).** CP-0 and CP-1 approved; dataset, knowledge pipeline, mock ITSM with
+> approvals, and the LLM gateway built and tested at $0. Next: the first live Claude calls. Current status: [`docs/STATUS.md`](docs/STATUS.md).
 
 A proof-of-value that builds a realistic multi-workload AI system on the Claude API, then migrates it workload by workload
 to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and governance with evidence.
@@ -13,16 +14,26 @@ to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and 
 
 | Start here | |
 |---|---|
+| [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands, gaps, next step |
 | [`docs/POV-CHARTER.md`](docs/POV-CHARTER.md) | Problem, scope, success measures, budget |
 | [`docs/PLAN.md`](docs/PLAN.md) | Phases, checkpoints, status |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
 | [`docs/HALCYON-WORLD.md`](docs/HALCYON-WORLD.md) · [`data/DATASHEET.md`](data/DATASHEET.md) | The simulated company and its synthetic dataset |
-| [`docs/checkpoints/`](docs/checkpoints/) | PM approval records |
+| [`docs/RESULTS/`](docs/RESULTS/) | Evidence for every step |
+| [`docs/checkpoints/`](docs/checkpoints/) | PM approval records and stop points |
 
 ```bash
 python -m pip install -r requirements-dev.txt
 pytest -q                      # no network, no paid APIs (ADR-010)
 python -m atlas.gen validate   # dataset checks against the charter targets
 ```
+
+| Component | Code | Run |
+|---|---|---|
+| Synthetic data generator | `atlas/gen` | `python -m atlas.gen plan\|run\|validate` |
+| Knowledge pipeline (W6) | `atlas/knowledge` | `python -m atlas.knowledge reindex\|search\|eval` (pgvector via `deploy/compose.yaml`) |
+| Mock ITSM + approvals (W3) | `atlas/itsm` | `uvicorn --factory atlas.itsm.api:create_app --port 8704` / `atlas.itsm.approvals:create_app --port 8705` |
+| LLM Gateway | `atlas/gateway` | `python -m atlas.gateway estimate\|status` |
+| Migration contract | `atlas/config.py` | `ATLAS_PROVIDER=claude\|gb10\|hybrid`, `ATLAS_LOCAL_ONLY=1` |
 
 All company names and data are fictional and synthetic.
