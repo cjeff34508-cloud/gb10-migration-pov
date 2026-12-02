@@ -1,0 +1,33 @@
+{
+ "step": "w1-answer-1",
+ "schema": null,
+ "raw": {
+  "id": "msg_011ChcyyhxP2tC5ZBfz8mph6",
+  "content": [
+   {
+    "text": "Your Halcyon account password must be at least 14 characters long [KB-0073]. It should include a mix of uppercase letters, lowercase letters, numbers, and special characters [KB-0073].\n\nThere is no scheduled expiry. Passwords stay valid indefinitely unless a compromise is suspected [KB-0073]. So you only need to change yours if you think it has been compromised or you choose to update it.\n\nSome of the retrieved articles for PeopleHub and LedgerOne mention a 12-character minimum [KB-0055][KB-0056][KB-0038][KB-0040]. These conflict with the core password policy, which requires 14 characters [KB-0073]. Please follow the 14-character requirement.\n\nIf you suspect your password has been compromised, contact the IT Service Desk via the portal's Help icon or itdesk@halcyonfreight.com [KB-0073].",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 7157
+   },
+   "cache_creation_input_tokens": 7157,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1265,
+   "output_tokens": 289,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

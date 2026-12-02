@@ -73,9 +73,13 @@ TOOLS: list[dict] = [
             {
                 "ticket_id": S,
                 "note": S,
+                # The API's strict validator rejects `enum` combined with a type list ["string","null"] (HTTP 400,
+                # found by the first live run 2026-12-02); nullable enums use anyOf.
                 "status": {
-                    "type": ["string", "null"],
-                    "enum": ["new", "in_progress", "pending_user", "resolved", None],
+                    "anyOf": [
+                        {"type": "string", "enum": ["new", "in_progress", "pending_user", "resolved"]},
+                        {"type": "null"},
+                    ]
                 },
             },
             ["ticket_id", "note", "status"],
