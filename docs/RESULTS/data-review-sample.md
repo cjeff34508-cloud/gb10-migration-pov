@@ -1,5 +1,7 @@
 # Data review sample (10%, ADR-008)
 
+> ✅ **Reviewed and APPROVED AS IS by the PM, 2026-12-01.** All 218 items OK; no FIX or DROP.
+
 **Reviewer:** PM · **Drawn by:** `scripts/make_review_sample.py` (seed 10, stratified by author × language × injection).
 **Spreadsheet version:** [`data/review/sample.csv`](../../data/review/sample.csv). Mark `pm_verdict` as OK / FIX / DROP.
 

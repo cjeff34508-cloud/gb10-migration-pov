@@ -34,7 +34,7 @@ The free-tier note (ADR-009) applies: free-tier Gemini prompts may be used by Go
 - **KB:** header (title, audience, owner, review date); length by type; language; every required company fact present (fuzzy ≥ 0.85; for Spanish articles, the fact's numbers and names must survive translation).
 - **Incidents:** message times ordered; every scripted timeline event has a chat message within ±2 minutes; bundle size in the 20–80K token band.
 - **Dataset:** priority shares within ±2 points of target; Spanish 15–25%; injection tickets Gemini-only (`python -m atlas.gen validate`).
-- **Human:** the PM reviews a 10% random sample before the data is used (ADR-008).
+- **Human:** the PM reviewed a 10% stratified sample (200 tickets, 15 KB articles, 3 incidents) on 2026-12-01: **approved as is** ([review sheet](../docs/RESULTS/data-review-sample.md)).
 
 ## Known limitations
 - The text is model-written, so style may be more uniform than real tickets. The per-author reporting surfaces this.

@@ -3,8 +3,8 @@
 **Project manager / approver:** the PM · **Engineer:** Claude Code
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
-**Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ⏳ **PM 10% sample review**
-(`docs/RESULTS/data-review-sample.md`), then step 2.2 (W6 knowledge pipeline). Spend: $0 Claude, ~$0 Gemini.
+**Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
+→ next: step 2.2 (W6 knowledge pipeline), awaiting PM go-ahead. Spend: $0 Claude, ~$0 Gemini.
 
 ## Decision log (summary)
 | Date | Decision |
@@ -17,6 +17,7 @@
 | 2026-12-01 | CP-1 approved: S1–S19; **W6 knowledge pipeline added** (ADR-012, S20–S23 confirmed at CP-2); ADR-002/004/005/006/008 accepted |
 | 2026-12-01 | Step 2.1 done: 2,000 tickets, 150 KB articles, 30 incident bundles; five generator defects fixed with regression tests ([report](RESULTS/gen-run-2026-12-01.md)) |
 | 2026-12-01 | Repository cleaned for publication; history restarted (old history archived offline) |
+| 2026-12-01 | PM reviewed the 10% data sample (218 items): **approved as is** |
 
 ---
 
@@ -198,7 +199,7 @@ Service user `pov` (docker, sudo, linger), box guards installed, git identity an
 | Step | Deliverable | Verification |
 |---|---|---|
 | 2.0 ✅ | **Generation pilot (10 min, $0):** generation model + memory watchdog (auto-stop < 15 GiB); parallel sample tickets + KB docs | [`RESULTS/pilot-nemotron-2026-12-01.md`](RESULTS/pilot-nemotron-2026-12-01.md) |
-| 2.1 ✅ | Data generation per ADR-011: KB, tickets, incidents, ITSM seed + `data/DATASHEET.md` | `python -m atlas.gen validate` OK; [`RESULTS/gen-run-2026-12-01.md`](RESULTS/gen-run-2026-12-01.md); ⏳ PM reviews a 10% sample |
+| 2.1 ✅ | Data generation per ADR-011: KB, tickets, incidents, ITSM seed + `data/DATASHEET.md` | `python -m atlas.gen validate` OK; [`RESULTS/gen-run-2026-12-01.md`](RESULTS/gen-run-2026-12-01.md); ✅ PM 10% sample approved as is |
 | 2.2 | **W6 knowledge pipeline:** ingest → pgvector (chunking, ACL metadata), incremental upsert on change, full re-index, hybrid retriever | S22 recall@5; S21 re-index time; S20 freshness; ACL test (restricted doc never returned to an employee); S23 revocation |
 | 2.3 | Mock ITSM + approval service + tool schemas, with permission tiers (read / write / privileged) | Unit tests: privileged tool can't execute without an approval token |
 | 2.4 | LLM Gateway v1: Claude + Gemini adapters (caching, batch, tools, JSON schema, thinking, streaming) + audit log + budget cap | Contract tests with mocked APIs (ADR-010) |
@@ -292,5 +293,5 @@ The cost model always uses paid list prices. Separate Gemini cap: $10, gateway-e
 ---
 
 ## 8. Next step (awaiting PM)
-1. **PM reviews the 10% sample:** [`RESULTS/data-review-sample.md`](RESULTS/data-review-sample.md) (spreadsheet: `data/review/sample.csv`, verdicts OK / FIX / DROP).
-2. On approval: **step 2.2, the W6 knowledge pipeline** (CPU only, $0).
+1. ✅ PM 10% sample review: approved as is (2026-12-01).
+2. On PM go-ahead: **step 2.2, the W6 knowledge pipeline** (CPU only, $0).
