@@ -1,6 +1,6 @@
 # CP-2 — Atlas works end to end on Claude
 
-**Status:** ⏳ **Awaiting PM approval** (prepared 2026-12-02). On approval: tag `cp-2`, then Phase 3.
+**Status:** ✅ **APPROVED by PM as is, 2026-12-02.** Tagged `cp-2`. Phase 3 started.
 
 ## Gate (PLAN §5)
 "Atlas works end to end on Claude. The PM watches the demo script." First paid calls needed PM approval of a written
@@ -58,4 +58,11 @@ Phase 3: 3.1 freeze the evaluation suites (W1 150, W2 300, W3 40, W4 30, W5 40) 
 judges; 3.3 the Claude baseline on Message Batches (W4 ≈ $25 per ADR-017), each paid run with its own written estimate.
 
 ---
-**PM approval:** ☐ Approved · Date: ______ · Spend at approval: $0.8331 Claude, $0 Gemini
+## PM decisions at approval (2026-12-02): "Approve CP-2 as is"
+| Item | Decision |
+|---|---|
+| S20–S23 (W6) | **Confirmed** as drafted |
+| ADR-013, ADR-015, ADR-018 | **Accepted** |
+| Priority-label review | **Approved** for step 3.1 |
+
+**PM approval:** ☑ **Approved** · Date: 2026-12-02 · Spend at approval: $0.8331 Claude, $0 Gemini

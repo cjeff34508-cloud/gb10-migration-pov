@@ -119,7 +119,7 @@ Embeddings (bge-m3) and the vector store (pgvector) run **locally in both the "C
 **Consequences:** +2 days (Phase 2 step 2.2 grows into the W6 build; the drills join Phase 5). $0 (CPU only).
 
 ## ADR-013 — W6 implementation choices
-**Status:** Accepted by the engineer within the approved step 2.2 scope; listed for the PM at CP-2
+**Status:** Accepted (PM at CP-2, 2026-12-02)
 **Context:** Building the knowledge pipeline surfaced four choices the charter did not fix.
 **Decision:**
 - **IT staff directory.** The ITSM seed had no IT or security people, so nobody could legitimately read the 24 restricted articles and the ACL tests (S11, S23) had nothing to test. `itsm.json` gains an `it_staff` list (60 people in the 7 assignment groups, own random stream) and two groups, `IT-Staff` and `Security-Team`. The 604 employees, assets, services and incidents are byte-identical, so the 2,000 tickets still match their requesters.
@@ -148,7 +148,7 @@ Restricting the corpus was decided after seeing the provisional misses, so its e
 Phase 3 suite.
 
 ## ADR-015 — Step 2.3/2.4 build decisions (ITSM, approvals, gateway)
-**Status:** Accepted by the engineer within the approved steps; listed for the PM at CP-2
+**Status:** Accepted (PM at CP-2, 2026-12-02)
 **Decision:**
 - **Privileged actions are enforced by the servers, not the prompt.** The approval service signs an HMAC-SHA256 token
   bound to the approval id, the action and the exact arguments (including who asked), valid 15 minutes. The ITSM
@@ -196,7 +196,7 @@ text, ≈1.9 chars/token). At list price, 30 incidents × 3 repeats ≈ $50: the
 the fallback is fewer W4 repeats; any change goes to the PM with a written estimate before 3.3.
 
 ## ADR-018 — Step 2.5 design: orchestrator, policy layer, approver identity
-**Status:** Accepted by the engineer within the approved step; listed for the PM at CP-2
+**Status:** Accepted (PM at CP-2, 2026-12-02)
 **Decision:**
 - **Deterministic routing per turn** (`atlas/app/policy.route`): requests that need tools (tickets, look-ups, account
   actions; English and Spanish) go to W3, questions to W1. Free, testable and visible in the UI badge; no extra model
