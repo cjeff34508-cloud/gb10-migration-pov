@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ▶ **first live Claude run (2026-12-02, cap $1.50): $0.037 spent, halted on error at W3** (tool-schema bug, fixed and verified free; [report](RESULTS/live-first-calls-2026-12-02.md)) → ✅ **resumed on PM approval: W3 ×2 and W4 pass; step total $0.6141 of $1.50** → ✅ PM: W4 baseline on Message Batches (ADR-017, ≈$25) → ✅ **step 2.5 built, $0** (orchestrator, W5 policy layer, UI + approver screen, approver identity proven; 112 tests; [report](RESULTS/steps-2.5-2026-12-02.md)) → ✅ **live demo 8/8 pass, $0.1068** (PM cap $2.50) → ⏸ PM: refusal-halt rule for the interactive app; then 2.6 and CP-2. Status report: [`STATUS.md`](STATUS.md); stop point: [`checkpoints/HOLD-2026-12-01.md`](checkpoints/HOLD-2026-12-01.md).
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ▶ **first live Claude run (2026-12-02, cap $1.50): $0.037 spent, halted on error at W3** (tool-schema bug, fixed and verified free; [report](RESULTS/live-first-calls-2026-12-02.md)) → ✅ **resumed on PM approval: W3 ×2 and W4 pass; step total $0.6141 of $1.50** → ✅ PM: W4 baseline on Message Batches (ADR-017, ≈$25) → ✅ **step 2.5 built, $0** (orchestrator, W5 policy layer, UI + approver screen, approver identity proven; 112 tests; [report](RESULTS/steps-2.5-2026-12-02.md)) → ✅ **live demo 8/8 pass, $0.1068** (PM cap $2.50) → ✅ PM: refusal-rate rule for the app (ADR-019) → ▶ **step 2.6** (triage + incident workers). Status report: [`STATUS.md`](STATUS.md); stop point: [`checkpoints/HOLD-2026-12-01.md`](checkpoints/HOLD-2026-12-01.md).
 
 ## Decision log (summary)
 | Date | Decision |
@@ -26,6 +26,7 @@
 | 2026-12-02 | PM: resume W3 + W4 under the remaining cap → all pass, $0.5768; step total **$0.6141** (estimate $0.61). Opus counted 132K tokens for the 57.5K-sized incident |
 | 2026-12-02 | PM: **W4 baseline on Message Batches** (ADR-017, ≈$0.275/incident, ≈$25 for 30 × 3); start 2.5. Step 2.5 built at $0 (ADR-018) |
 | 2026-12-02 | PM: live 2.5 demo under a **$2.50** cap → 8/8 pass, $0.1068. PM noted **$15.00 of free credit** available: use judiciously (every paid run still needs a written estimate and approval) |
+| 2026-12-02 | PM: approve the refusal-rate rule for the app (ADR-019); start 2.6 |
 
 ---
 

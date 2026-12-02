@@ -7,6 +7,9 @@ The global Ledger cap ($50) protects the project; the RunGuard protects one appr
   output), or after N consecutive errors of any other kind (default 2).
 - Once halted, every later call raises RunHalted without touching the network.
 - Deliberate error-path checks run inside `expecting_errors()`, so they do not count towards the halt rule.
+- **Refusal policy** (PM, 2026-12-02): `refusals="first"` (default; batch and evaluation runs) halts on the first refusal.
+  `refusals="rate"` (the interactive app) counts them instead and halts at >= 5 refusals in an hour or >= 20% of the
+  last 20 calls, so one hostile message cannot stop the service for everyone. Cap and error rules are unchanged.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ from __future__ import annotations
 import json
 import threading
 import time
+from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -25,8 +29,22 @@ class RunHalted(RuntimeError):
 
 
 class RunGuard:
-    def __init__(self, name: str, cap_usd: float, max_consecutive_errors: int = 2):
+    def __init__(
+        self,
+        name: str,
+        cap_usd: float,
+        max_consecutive_errors: int = 2,
+        refusals: str = "first",
+        max_refusals_per_hour: int = 5,
+        max_refusal_share: float = 0.2,
+        window: int = 20,
+    ):
+        if refusals not in ("first", "rate"):
+            raise ValueError("refusals must be 'first' or 'rate'")
         self.name, self.cap, self.max_errors = name, cap_usd, max_consecutive_errors
+        self.refusals, self.max_per_hour, self.max_share = refusals, max_refusals_per_hour, max_refusal_share
+        self.recent: deque[str] = deque(maxlen=window)
+        self.refusal_times: deque[float] = deque()
         self.spent = 0.0
         self.held = 0.0
         self.calls = 0
@@ -62,10 +80,23 @@ class RunGuard:
             self.events.append(
                 {"t": round(time.time(), 3), "label": label, "outcome": outcome, "usd": usd, "expected": expected}
             )
+            if not expected:
+                self.recent.append(outcome)
             if outcome == "ok":
                 self.errors_in_row = 0
                 return
             if expected:
+                return
+            if outcome == "Refused" and self.refusals == "rate":
+                now = time.time()
+                self.refusal_times.append(now)
+                while self.refusal_times and now - self.refusal_times[0] > 3600:
+                    self.refusal_times.popleft()
+                share = self.recent.count("Refused") / len(self.recent)
+                if len(self.refusal_times) >= self.max_per_hour:
+                    self._halt(f"refusal rate: {len(self.refusal_times)} refusals in the last hour ({label})")
+                elif len(self.recent) == self.recent.maxlen and share >= self.max_share:
+                    self._halt(f"refusal rate: {share:.0%} of the last {len(self.recent)} calls ({label})")
                 return
             if outcome in HALT_AT_ONCE:
                 self._halt(f"{outcome} ({label})")
@@ -95,6 +126,8 @@ class RunGuard:
             "spent_usd": round(self.spent, 6),
             "calls": self.calls,
             "halted": self.halted,
+            "refusal_policy": self.refusals,
+            "refusals_last_hour": len(self.refusal_times),
             "events": self.events,
         }
 

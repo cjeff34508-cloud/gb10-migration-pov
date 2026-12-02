@@ -73,7 +73,7 @@ replies that would have been logged as free.
 | ~~No live Claude call yet~~ | ✅ all four workloads proven live (2026-12-02) | — | Done |
 | W4 baseline cost | Opus counts ~2.3× our token estimate on log-heavy bundles: ≈$0.55/incident, so 30 × 3 repeats ≈ the whole $50 | High | PM decision before 3.3 (batch, fewer repeats or sample) |
 | End-to-end Atlas partly built | Chat, actions, approvals and W5 work live (2.5 demo); triage and incident workers not built | High | 2.6 |
-| Refusal halts the whole app | One hostile message can stop Atlas for everyone (halt-on-first-refusal) | Medium | PM decision (proposal in 2.5 report) |
+| ~~Refusal halts the whole app~~ | ✅ refusal-rate rule in the app; hostile user paused alone (ADR-019) | — | Done 2026-12-02 |
 | ~~Approver identity is self-declared~~ | ✅ signed approver assertion required (ADR-018); demo sign-in still stands in for SSO | Low | Real IdP at deployment |
 | No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
 | No PM-authored eval items | ADR-011 promises 10% PM-written items to detect generator bias | Medium | 3.1 |

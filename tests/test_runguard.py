@@ -170,3 +170,35 @@ def test_schemacheck_anyof_nullable_enum():
     s = {"anyOf": [{"type": "string", "enum": ["new", "resolved"]}, {"type": "null"}]}
     assert schemacheck.errors(None, s) == [] and schemacheck.errors("new", s) == []
     assert schemacheck.errors("bogus", s) == ["$: matches none of anyOf"]
+
+
+def test_rate_mode_counts_refusals_instead_of_halting(guarded):
+    refusal = (200, message("claude-sonnet-5-5", [], stop="refusal"))
+    g, _ = guarded([refusal] * 5 + [ok()] * 2)
+    g.run = RunGuard("app", 1.50, refusals="rate", max_refusals_per_hour=5)
+    for _ in range(4):
+        with pytest.raises(Refused):
+            g.complete(w1())
+    assert g.run.halted is None  # four refusals: service continues
+    with pytest.raises(Refused):
+        g.complete(w1())
+    assert "5 refusals in the last hour" in g.run.halted
+
+
+def test_rate_mode_halts_on_refusal_share_of_a_full_window(guarded):
+    refusal = (200, message("claude-sonnet-5-5", [], stop="refusal"))
+    g, _ = guarded([ok()] * 3 + [refusal] * 2)
+    g.run = RunGuard("app", 1.50, refusals="rate", max_refusals_per_hour=99, max_refusal_share=0.4, window=5)
+    for _ in range(3):
+        g.complete(w1())
+    with pytest.raises(Refused):
+        g.complete(w1())
+    assert g.run.halted is None  # window not full yet
+    with pytest.raises(Refused):
+        g.complete(w1())
+    assert "40% of the last 5 calls" in g.run.halted
+
+
+def test_refusal_policy_is_validated():
+    with pytest.raises(ValueError):
+        RunGuard("x", 1.0, refusals="never")

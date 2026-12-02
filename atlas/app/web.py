@@ -33,6 +33,7 @@ STATIC = Path(__file__).with_name("static")
 COOKIE = "atlas_session"  # chat
 APPROVER_COOKIE = "atlas_approver"  # approver screen (separate, so one browser can play both roles)
 SESSION_TTL_S = 8 * 3600
+USER_REFUSALS_PER_HOUR = 3  # one user above this is paused for an hour; others are unaffected
 DEMO_USERS = ("U00001", "U00002", "U00003", "IT0001", "IT0044", "IT0050")
 
 
@@ -90,6 +91,7 @@ def create_app(
     akey = approver_key or tokens.approver_key()
     teams = teams if teams is not None else _teams()
     sessions: dict[str, Session] = {}
+    refused: dict[str, list[float]] = {}  # user id -> refusal times
     app = FastAPI(title="Atlas (Halcyon Freight, synthetic)")
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
@@ -140,10 +142,17 @@ def create_app(
         s = current(atlas_session)
         if not body.text.strip() or len(body.text) > 4000:
             raise HTTPException(422, "message must be 1-4000 characters")
+        uid, now = s.user["id"], time.time()
+        recent = [t for t in refused.get(uid, []) if now - t < 3600]
+        refused[uid] = recent
+        if len(recent) >= USER_REFUSALS_PER_HOUR:
+            raise HTTPException(429, "too many declined requests from this account; try again later or call the desk")
         try:
             turn = orch.handle(s, body.text)
         except RunHalted as e:
             raise HTTPException(503, f"paid run halted: {e}") from e
+        if turn.error == "Refused":
+            refused[uid].append(now)
         return asdict(turn)
 
     @app.get("/api/run")
@@ -195,5 +204,6 @@ def default_orchestrator() -> Orchestrator:
     appr = httpx.Client(base_url=os.environ.get("ATLAS_APPROVALS_URL", "http://127.0.0.1:8705"), timeout=30)
     run = None
     if os.environ.get("ATLAS_RUN_CAP_USD"):  # paid demo: per-run cap + halt-on-error for this app process (ADR-016)
-        run = RunGuard(os.environ.get("ATLAS_RUN_NAME", "atlas-app"), float(os.environ["ATLAS_RUN_CAP_USD"]))
+        name = os.environ.get("ATLAS_RUN_NAME", "atlas-app")
+        run = RunGuard(name, float(os.environ["ATLAS_RUN_CAP_USD"]), refusals="rate")  # PM 2026-12-02
     return Orchestrator(Gateway(run=run), retrieve, itsm, appr)
