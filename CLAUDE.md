@@ -13,6 +13,9 @@ Context for an AI coding agent working in this repository. This repository is se
 - Status and next step: `docs/PLAN.md` (top). Charter and measures: `docs/POV-CHARTER.md`. Decisions: `docs/DECISIONS.md`.
 - World spec: `atlas/world.py` → `python scripts/render_world.py` regenerates `docs/HALCYON-WORLD.md` (a test checks drift).
 - Data generator: `python -m atlas.gen plan|build-itsm|run|assemble|validate`. Dataset in `data/halcyon/` (committed).
+- Knowledge pipeline (W6, CPU): `docker compose --env-file ~/.config/pov/secrets.env -f deploy/compose.yaml up -d pgvector`,
+  then `python -m atlas.knowledge reindex|sync|watch|search|eval`; drills: `python scripts/measure_w6.py`.
+  DB tests: `ATLAS_TEST_PG_DSN=postgresql://atlas:<pw>@127.0.0.1:5434/atlas_test pytest -q`.
 - Generation model (GPU, PM approval): `deploy/gen-model/start-nemotron.sh` / `stop-nemotron.sh` (127.0.0.1:8711).
 
 ## Box rules (Dell Pro Max GB10, 128 GB unified memory)

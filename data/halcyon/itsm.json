@@ -9301,6 +9301,1034 @@
    ]
   }
  ],
+ "it_staff": [
+  {
+   "id": "IT0001",
+   "name": "Aaliyah Thomas",
+   "email": "aaliyah.thomas@halcyon-freight.example",
+   "phone": "+1-555-0194",
+   "badge_id": "597292",
+   "site": "DAL0",
+   "role": "Service Desk L1 lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0002",
+   "name": "Mei Martin",
+   "email": "mei.martin@halcyon-freight.example",
+   "phone": "+1-555-0145",
+   "badge_id": "290481",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0003",
+   "name": "Mary Lee",
+   "email": "mary.lee@halcyon-freight.example",
+   "phone": "+1-555-0153",
+   "badge_id": "992713",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0004",
+   "name": "James Miller",
+   "email": "james.miller2@halcyon-freight.example",
+   "phone": "+1-555-0151",
+   "badge_id": "448115",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0005",
+   "name": "Thomas Harris",
+   "email": "thomas.harris@halcyon-freight.example",
+   "phone": "+1-555-0145",
+   "badge_id": "268622",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0006",
+   "name": "Joseph Johnson",
+   "email": "joseph.johnson2@halcyon-freight.example",
+   "phone": "+1-555-0155",
+   "badge_id": "287329",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0007",
+   "name": "Emily Wright",
+   "email": "emily.wright2@halcyon-freight.example",
+   "phone": "+1-555-0164",
+   "badge_id": "634131",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0008",
+   "name": "Elizabeth Clark",
+   "email": "elizabeth.clark@halcyon-freight.example",
+   "phone": "+1-555-0157",
+   "badge_id": "317758",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0009",
+   "name": "Thomas Lewis",
+   "email": "thomas.lewis2@halcyon-freight.example",
+   "phone": "+1-555-0124",
+   "badge_id": "725381",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0010",
+   "name": "William Robinson",
+   "email": "william.robinson@halcyon-freight.example",
+   "phone": "+1-555-0103",
+   "badge_id": "523428",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0011",
+   "name": "Ashley Harris",
+   "email": "ashley.harris@halcyon-freight.example",
+   "phone": "+1-555-0164",
+   "badge_id": "810371",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0012",
+   "name": "Robert Scott",
+   "email": "robert.scott@halcyon-freight.example",
+   "phone": "+1-555-0127",
+   "badge_id": "173936",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0013",
+   "name": "Mary Scott",
+   "email": "mary.scott@halcyon-freight.example",
+   "phone": "+1-555-0191",
+   "badge_id": "845890",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0014",
+   "name": "Daniel Robinson",
+   "email": "daniel.robinson@halcyon-freight.example",
+   "phone": "+1-555-0137",
+   "badge_id": "848123",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0015",
+   "name": "Kimberly Young",
+   "email": "kimberly.young@halcyon-freight.example",
+   "phone": "+1-555-0159",
+   "badge_id": "517222",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0016",
+   "name": "Rosa Martínez",
+   "email": "rosa.martinez@halcyon-freight.example",
+   "phone": "+1-555-0145",
+   "badge_id": "308347",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "es",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0017",
+   "name": "Nancy Lee",
+   "email": "nancy.lee@halcyon-freight.example",
+   "phone": "+1-555-0173",
+   "badge_id": "414931",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0018",
+   "name": "Ashley Williams",
+   "email": "ashley.williams@halcyon-freight.example",
+   "phone": "+1-555-0163",
+   "badge_id": "403765",
+   "site": "DAL0",
+   "role": "service desk analyst",
+   "language": "en",
+   "manager_id": "IT0001",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Service Desk L1"
+  },
+  {
+   "id": "IT0019",
+   "name": "Thomas Johnson",
+   "email": "thomas.johnson@halcyon-freight.example",
+   "phone": "+1-555-0180",
+   "badge_id": "394354",
+   "site": "DAL0",
+   "role": "Desktop Support lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0020",
+   "name": "Aaliyah Robinson",
+   "email": "aaliyah.robinson@halcyon-freight.example",
+   "phone": "+1-555-0109",
+   "badge_id": "451436",
+   "site": "DAL1",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0021",
+   "name": "Mei Robinson",
+   "email": "mei.robinson@halcyon-freight.example",
+   "phone": "+1-555-0120",
+   "badge_id": "521688",
+   "site": "DAL0",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0022",
+   "name": "William Harris",
+   "email": "william.harris@halcyon-freight.example",
+   "phone": "+1-555-0188",
+   "badge_id": "393975",
+   "site": "ONT1",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0023",
+   "name": "Michelle King",
+   "email": "michelle.king@halcyon-freight.example",
+   "phone": "+1-555-0182",
+   "badge_id": "954019",
+   "site": "DAL0",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0024",
+   "name": "Lisa Anderson",
+   "email": "lisa.anderson@halcyon-freight.example",
+   "phone": "+1-555-0181",
+   "badge_id": "807167",
+   "site": "MEM1",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0025",
+   "name": "Emily Lee",
+   "email": "emily.lee2@halcyon-freight.example",
+   "phone": "+1-555-0103",
+   "badge_id": "980632",
+   "site": "DAL0",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0026",
+   "name": "Barbara Jones",
+   "email": "barbara.jones@halcyon-freight.example",
+   "phone": "+1-555-0131",
+   "badge_id": "197455",
+   "site": "ONT1",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0027",
+   "name": "William King",
+   "email": "william.king@halcyon-freight.example",
+   "phone": "+1-555-0116",
+   "badge_id": "499324",
+   "site": "DAL0",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0028",
+   "name": "Joseph Robinson",
+   "email": "joseph.robinson@halcyon-freight.example",
+   "phone": "+1-555-0183",
+   "badge_id": "191000",
+   "site": "MTY1",
+   "role": "desktop support technician",
+   "language": "en",
+   "manager_id": "IT0019",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Desktop Support"
+  },
+  {
+   "id": "IT0029",
+   "name": "Omar Robinson",
+   "email": "omar.robinson2@halcyon-freight.example",
+   "phone": "+1-555-0121",
+   "badge_id": "996919",
+   "site": "DAL0",
+   "role": "Network Ops lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0030",
+   "name": "Karen Lee",
+   "email": "karen.lee@halcyon-freight.example",
+   "phone": "+1-555-0126",
+   "badge_id": "138779",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0031",
+   "name": "Aisha White",
+   "email": "aisha.white@halcyon-freight.example",
+   "phone": "+1-555-0125",
+   "badge_id": "188030",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0032",
+   "name": "Joshua Moore",
+   "email": "joshua.moore@halcyon-freight.example",
+   "phone": "+1-555-0121",
+   "badge_id": "360879",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0033",
+   "name": "Sofía García",
+   "email": "sofia.garcia@halcyon-freight.example",
+   "phone": "+1-555-0171",
+   "badge_id": "902853",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "es",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0034",
+   "name": "Linda Johnson",
+   "email": "linda.johnson@halcyon-freight.example",
+   "phone": "+1-555-0191",
+   "badge_id": "167248",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0035",
+   "name": "Barbara Lewis",
+   "email": "barbara.lewis@halcyon-freight.example",
+   "phone": "+1-555-0107",
+   "badge_id": "122456",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0036",
+   "name": "Nancy Harris",
+   "email": "nancy.harris@halcyon-freight.example",
+   "phone": "+1-555-0171",
+   "badge_id": "846398",
+   "site": "DAL0",
+   "role": "network engineer",
+   "language": "en",
+   "manager_id": "IT0029",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Network Ops"
+  },
+  {
+   "id": "IT0037",
+   "name": "Ashley Scott",
+   "email": "ashley.scott2@halcyon-freight.example",
+   "phone": "+1-555-0176",
+   "badge_id": "901238",
+   "site": "DAL0",
+   "role": "Apps Support lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0038",
+   "name": "Robert Wright",
+   "email": "robert.wright@halcyon-freight.example",
+   "phone": "+1-555-0184",
+   "badge_id": "444344",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "en",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0039",
+   "name": "Matthew Moore",
+   "email": "matthew.moore@halcyon-freight.example",
+   "phone": "+1-555-0141",
+   "badge_id": "657160",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "en",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0040",
+   "name": "Lisa Harris",
+   "email": "lisa.harris2@halcyon-freight.example",
+   "phone": "+1-555-0186",
+   "badge_id": "784263",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "en",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0041",
+   "name": "Daniel Clark",
+   "email": "daniel.clark@halcyon-freight.example",
+   "phone": "+1-555-0184",
+   "badge_id": "992458",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "en",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0042",
+   "name": "Miguel Díaz",
+   "email": "miguel.diaz2@halcyon-freight.example",
+   "phone": "+1-555-0193",
+   "badge_id": "520175",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "es",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0043",
+   "name": "Kimberly Clark",
+   "email": "kimberly.clark@halcyon-freight.example",
+   "phone": "+1-555-0195",
+   "badge_id": "678592",
+   "site": "DAL0",
+   "role": "application analyst",
+   "language": "en",
+   "manager_id": "IT0037",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Apps Support"
+  },
+  {
+   "id": "IT0044",
+   "name": "Sarah Harris",
+   "email": "sarah.harris@halcyon-freight.example",
+   "phone": "+1-555-0128",
+   "badge_id": "953450",
+   "site": "DAL0",
+   "role": "Identity Team lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0045",
+   "name": "Anthony Allen",
+   "email": "anthony.allen3@halcyon-freight.example",
+   "phone": "+1-555-0132",
+   "badge_id": "693654",
+   "site": "DAL0",
+   "role": "identity engineer",
+   "language": "en",
+   "manager_id": "IT0044",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0046",
+   "name": "Karen Smith",
+   "email": "karen.smith@halcyon-freight.example",
+   "phone": "+1-555-0171",
+   "badge_id": "137916",
+   "site": "DAL0",
+   "role": "identity engineer",
+   "language": "en",
+   "manager_id": "IT0044",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0047",
+   "name": "Ashley Young",
+   "email": "ashley.young@halcyon-freight.example",
+   "phone": "+1-555-0119",
+   "badge_id": "191436",
+   "site": "DAL0",
+   "role": "identity engineer",
+   "language": "en",
+   "manager_id": "IT0044",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0048",
+   "name": "Linda Lee",
+   "email": "linda.lee@halcyon-freight.example",
+   "phone": "+1-555-0181",
+   "badge_id": "318326",
+   "site": "DAL0",
+   "role": "identity engineer",
+   "language": "en",
+   "manager_id": "IT0044",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0049",
+   "name": "Betty Lewis",
+   "email": "betty.lewis@halcyon-freight.example",
+   "phone": "+1-555-0128",
+   "badge_id": "268146",
+   "site": "DAL0",
+   "role": "identity engineer",
+   "language": "en",
+   "manager_id": "IT0044",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Identity Team"
+  },
+  {
+   "id": "IT0050",
+   "name": "Joshua Robinson",
+   "email": "joshua.robinson3@halcyon-freight.example",
+   "phone": "+1-555-0112",
+   "badge_id": "391206",
+   "site": "DAL0",
+   "role": "Security lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0051",
+   "name": "Aisha Moore",
+   "email": "aisha.moore@halcyon-freight.example",
+   "phone": "+1-555-0114",
+   "badge_id": "738781",
+   "site": "DAL0",
+   "role": "security analyst",
+   "language": "en",
+   "manager_id": "IT0050",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0052",
+   "name": "Barbara Johnson",
+   "email": "barbara.johnson2@halcyon-freight.example",
+   "phone": "+1-555-0198",
+   "badge_id": "580912",
+   "site": "DAL0",
+   "role": "security analyst",
+   "language": "en",
+   "manager_id": "IT0050",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0053",
+   "name": "Jennifer Scott",
+   "email": "jennifer.scott4@halcyon-freight.example",
+   "phone": "+1-555-0103",
+   "badge_id": "724646",
+   "site": "DAL0",
+   "role": "security analyst",
+   "language": "en",
+   "manager_id": "IT0050",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0054",
+   "name": "Mark Anderson",
+   "email": "mark.anderson2@halcyon-freight.example",
+   "phone": "+1-555-0123",
+   "badge_id": "996514",
+   "site": "DAL0",
+   "role": "security analyst",
+   "language": "en",
+   "manager_id": "IT0050",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0055",
+   "name": "David Wilson",
+   "email": "david.wilson2@halcyon-freight.example",
+   "phone": "+1-555-0167",
+   "badge_id": "359842",
+   "site": "DAL0",
+   "role": "security analyst",
+   "language": "en",
+   "manager_id": "IT0050",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff",
+    "Security-Team"
+   ],
+   "team": "Security"
+  },
+  {
+   "id": "IT0056",
+   "name": "James Miller",
+   "email": "james.miller3@halcyon-freight.example",
+   "phone": "+1-555-0111",
+   "badge_id": "845570",
+   "site": "DAL0",
+   "role": "Warehouse Systems lead",
+   "language": "en",
+   "manager_id": null,
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Warehouse Systems"
+  },
+  {
+   "id": "IT0057",
+   "name": "Keisha Clark",
+   "email": "keisha.clark@halcyon-freight.example",
+   "phone": "+1-555-0171",
+   "badge_id": "764812",
+   "site": "ATL1",
+   "role": "warehouse systems engineer",
+   "language": "en",
+   "manager_id": "IT0056",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Warehouse Systems"
+  },
+  {
+   "id": "IT0058",
+   "name": "Darnell Moore",
+   "email": "darnell.moore@halcyon-freight.example",
+   "phone": "+1-555-0133",
+   "badge_id": "871494",
+   "site": "DAL0",
+   "role": "warehouse systems engineer",
+   "language": "en",
+   "manager_id": "IT0056",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Warehouse Systems"
+  },
+  {
+   "id": "IT0059",
+   "name": "Thomas Young",
+   "email": "thomas.young@halcyon-freight.example",
+   "phone": "+1-555-0160",
+   "badge_id": "239366",
+   "site": "MEM1",
+   "role": "warehouse systems engineer",
+   "language": "en",
+   "manager_id": "IT0056",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Warehouse Systems"
+  },
+  {
+   "id": "IT0060",
+   "name": "Thomas Scott",
+   "email": "thomas.scott@halcyon-freight.example",
+   "phone": "+1-555-0151",
+   "badge_id": "476330",
+   "site": "DAL0",
+   "role": "warehouse systems engineer",
+   "language": "en",
+   "manager_id": "IT0056",
+   "groups": [
+    "All-Employees",
+    "VPN-Users",
+    "IT-Staff"
+   ],
+   "team": "Warehouse Systems"
+  }
+ ],
  "assets": [
   {
    "tag": "LT-10001",
@@ -13630,6 +14658,16 @@
    "name": "ERP-Approvers",
    "privileged": true,
    "description": "ERP payment approval"
+  },
+  {
+   "name": "IT-Staff",
+   "privileged": false,
+   "description": "IT department: sees KB articles with audience it-staff"
+  },
+  {
+   "name": "Security-Team",
+   "privileged": false,
+   "description": "Security analysts: see KB articles with audience security"
   }
  ],
  "services": [

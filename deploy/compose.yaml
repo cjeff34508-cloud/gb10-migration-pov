@@ -1,0 +1,23 @@
+# Atlas PoV services (compose project `pov`). Bring up only what a step needs, e.g.:
+#   docker compose --env-file ~/.config/pov/secrets.env -f deploy/compose.yaml up -d pgvector
+# Everything binds to 127.0.0.1 and never restarts on its own (box policy: nothing starts at boot).
+name: pov
+
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: pov-pgvector
+    restart: "no"
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_DB: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (secrets.env)}
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["pov-pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pov-pgdata: {}

@@ -7,7 +7,7 @@
 | **Real data?** | **No.** Every person, number, site and incident is invented. Email domain `halcyon-freight.example` (reserved TLD); phones in the fictional `555-01xx` range; badge IDs random |
 | **Spec** | [`atlas/world.py`](../atlas/world.py), rendered as [`docs/HALCYON-WORLD.md`](../docs/HALCYON-WORLD.md) |
 | **Generator** | `python -m atlas.gen …` ([`atlas/gen/`](../atlas/gen/)), resumable, schema-enforced |
-| **Licence** | Generated data: MIT (with the repo). Public stand-in docs (added in W6): Kubernetes docs CC BY 4.0, Ubuntu Server docs CC BY-SA, attributed |
+| **Licence** | Generated data: MIT (with the repo). Public stand-in corpus (W6, fetched by `scripts/fetch_public_corpus.sh`, not committed): Kubernetes Documentation © The Kubernetes Authors, CC BY 4.0 |
 
 ## Authors (ADR-011)
 Every record carries an `author` field. Every evaluation score is reported per author group.
@@ -24,7 +24,7 @@ The free-tier note (ADR-009) applies: free-tier Gemini prompts may be used by Go
 ## Files (`data/halcyon/`)
 | File | Content |
 |---|---|
-| `itsm.json` | ~600 users, ~600 assets, 10 groups (4 privileged), 19 services, 30 incidents |
+| `itsm.json` | 604 employees, 60 IT staff (`it_staff`, ADR-013), 611 assets, 12 groups (4 privileged; `IT-Staff` and `Security-Team` gate restricted KB articles), 19 services, 30 incidents |
 | `kb.jsonl` + `kb/*.md` | 150 articles (spec, facts, audience, text) |
 | `tickets.jsonl` | 2,000 tickets: gold labels + subject/body |
 | `incidents/INC-*.json` | 30 bundles: alerts, chat, logs (20–80K tokens) and gold timeline/cause/impact/resolution |
