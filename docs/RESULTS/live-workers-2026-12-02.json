@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-02",
+ "cap_usd": 0.5,
+ "estimate_usd": 0.1,
+ "poller": {
+  "seen": 3,
+  "triaged": 3,
+  "needs_human": 0,
+  "failed": 0,
+  "usd": 0.001557,
+  "tickets": [
+   {
+    "id": "ATL-00001",
+    "result": "triaged",
+    "category": "Endpoint",
+    "priority": "P3"
+   },
+   {
+    "id": "ATL-00002",
+    "result": "triaged",
+    "category": "Warehouse Devices",
+    "priority": "P3"
+   },
+   {
+    "id": "ATL-00003",
+    "result": "triaged",
+    "category": "Endpoint",
+    "priority": "P3"
+   }
+  ]
+ },
+ "backlog_batch": {
+  "batch_id": "msgbatch_01H9vFtoYzuTTfCFhkcdRB5B",
+  "submitted": 20,
+  "triaged": 20,
+  "needs_human": 0,
+  "failed": 0,
+  "usd": 0.002332,
+  "collected_after_s": 120
+ },
+ "incident_batch": {
+  "batch_id": "msgbatch_01FUGC845Rzq545dXhymTsDD",
+  "incident": "INC-260026",
+  "usd": 0.108284,
+  "scores": {
+   "INC-260026": {
+    "events_found": 6,
+    "events_gold": 7,
+    "event_recall": 0.857,
+    "sites_exact": true
+   }
+  },
+  "input_tokens": 44138,
+  "output_tokens": 1862,
+  "collected_after_s": 20
+ },
+ "gemini_g1_check": {
+  "model": "gemini-3.5-flash-lite",
+  "tier": "free",
+  "usd_list_price": 0.00214,
+  "latency_ms": 997.5,
+  "input_tokens": 6251,
+  "schema_valid": true,
+  "matches_gold": "category, group, duplicate, injection; priority P2 vs gold P3"
+ },
+ "total_claude_usd": 0.112173
+}
