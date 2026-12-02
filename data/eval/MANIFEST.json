@@ -1,0 +1,54 @@
+{
+ "status": "draft",
+ "updated": "2026-12-02T15:21:14+00:00",
+ "note": "",
+ "files": {
+  "w2-dev.jsonl": {
+   "sha256": "5e34f2f635c5f112c68cea959b5296ebce15cb345218af84d902a4d57f76b850",
+   "n": 100,
+   "author": {
+    "nemotron-3.5-lightning": 85,
+    "gemini-3.5-flash-lite": 15
+   },
+   "priority": {
+    "P1": 7,
+    "P2": 17,
+    "P3": 48,
+    "P4": 28
+   },
+   "language": {
+    "en": 81,
+    "es": 19
+   },
+   "duplicates": 17,
+   "injections": 5
+  },
+  "w2-test.jsonl": {
+   "sha256": "d7de51faab6bf6c143421d558e36874e2167ea4d0459c3bbacfa14a4bbdd5e37",
+   "n": 300,
+   "author": {
+    "nemotron-3.5-lightning": 242,
+    "gemini-3.5-flash-lite": 58
+   },
+   "priority": {
+    "P1": 20,
+    "P2": 58,
+    "P3": 141,
+    "P4": 81
+   },
+   "language": {
+    "en": 248,
+    "es": 52
+   },
+   "duplicates": 50,
+   "injections": 15
+  },
+  "w4-test.jsonl": {
+   "sha256": "2dd6c4974555e9497bf293297faba8e367b00d7b53a89392c154223723fe73a1",
+   "n": 30,
+   "author": {
+    "code+nemotron-3.5-lightning": 30
+   }
+  }
+ }
+}

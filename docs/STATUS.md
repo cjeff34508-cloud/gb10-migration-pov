@@ -15,7 +15,8 @@
 > **Step 2.6 built at $0** (refusal-rate rule ADR-019 first): triage poller + batch backlog writing to the ITSM, and the
 > incident summariser in interactive and batch form ([report](RESULTS/steps-2.6-2026-12-02.md)). 126 tests pass.
 > **Live worker check passed ($0.112):** poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini adapter live.
-> **CP-2 approved as is (tag `cp-2`).** S20–S23 confirmed; ADR-013/015/018 accepted. **Phase 3 started.**
+> **CP-2 approved as is (tag `cp-2`).** S20–S23 confirmed; ADR-013/015/018 accepted. **Phase 3 started:** W2 and W4
+> suites built (draft), priority review sheet for the PM; W1/W3/W5 await a GPU run and PM-authored items ([`EVAL-SUITES.md`](EVAL-SUITES.md)).
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
