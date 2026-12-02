@@ -34,6 +34,7 @@ python -m atlas.gen validate   # dataset checks against the charter targets
 | Knowledge pipeline (W6) | `atlas/knowledge` | `python -m atlas.knowledge reindex\|search\|eval` (pgvector via `deploy/compose.yaml`) |
 | Mock ITSM + approvals (W3) | `atlas/itsm` | `uvicorn --factory atlas.itsm.api:create_app --port 8704` / `atlas.itsm.approvals:create_app --port 8705` |
 | LLM Gateway | `atlas/gateway` | `python -m atlas.gateway estimate\|status` |
+| Workers: W2 triage (poller + batch), W4 incidents | `atlas/workers` | `python -m atlas.workers triage poll --cap 0.05` (paid commands need `--cap`) |
 | Atlas app: orchestrator, W5 policy, chat UI + approver screen | `atlas/app` | `deploy/atlas/start-atlas.sh` → http://127.0.0.1:8700 (each chat turn is a paid call) |
 | Migration contract | `atlas/config.py` | `ATLAS_PROVIDER=claude\|gb10\|hybrid`, `ATLAS_LOCAL_ONLY=1` |
 
