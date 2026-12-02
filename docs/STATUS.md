@@ -1,4 +1,4 @@
-# Status: Phase 2 complete; CP-2 awaiting PM approval
+# Status: CP-2 approved (2026-12-02); Phase 3 started
 
 **Point in time:** 2 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
 
@@ -15,7 +15,7 @@
 > **Step 2.6 built at $0** (refusal-rate rule ADR-019 first): triage poller + batch backlog writing to the ITSM, and the
 > incident summariser in interactive and batch form ([report](RESULTS/steps-2.6-2026-12-02.md)). 126 tests pass.
 > **Live worker check passed ($0.112):** poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini adapter live.
-> **CP-2 prepared: [`checkpoints/CP-2.md`](checkpoints/CP-2.md), awaiting PM approval.**
+> **CP-2 approved as is (tag `cp-2`).** S20–S23 confirmed; ADR-013/015/018 accepted. **Phase 3 started.**
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
@@ -23,7 +23,7 @@
 |---|---|---|
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
-| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ✅ 2.6 triage + incidents (live check) |
+| 2 Build on Claude | ✅ CP-2 approved | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ✅ 2.6 triage + incidents (live check) |
 | 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
