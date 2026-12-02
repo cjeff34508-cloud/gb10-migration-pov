@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas IT copilot</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div><h1>Atlas</h1><small>Halcyon Freight IT copilot · synthetic company and data</small></div>
+<div><label>Signed in as <select id="who"></select></label> <a href="/approver">Approver screen</a></div></header>
+<main><div id="log"></div>
+<form id="f"><textarea id="t" placeholder="Ask an IT question, or ask Atlas to do something (open a ticket, reset MFA)…" required></textarea><button id="send">Send</button></form>
+<p class="note">Demo sign-in stands in for company SSO. Privileged actions wait for a human approver.</p></main>
+<script>
+const log=document.getElementById('log'),who=document.getElementById('who'),t=document.getElementById('t'),send=document.getElementById('send');
+function add(cls,text,badge){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;if(badge){const b=document.createElement('div');b.className='badge';badge.forEach(([k,c])=>{const s=document.createElement('span');s.textContent=k;if(c)s.className=c;b.appendChild(s)});d.appendChild(b)}log.appendChild(d);d.scrollIntoView({block:'end'})}
+async function login(){const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user_id:who.value})});log.innerHTML='';add('',r.ok?'New conversation as '+who.selectedOptions[0].textContent:'Sign-in failed')}
+fetch('/api/demo-users').then(r=>r.json()).then(us=>{us.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=`${u.name} (${u.id}, ${u.role})`;who.appendChild(o)});login()});
+who.onchange=login;
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const text=t.value.trim();if(!text)return;add('user',text);t.value='';send.disabled=true;
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})});const x=await r.json();
+  if(!r.ok){add('', 'Error: '+(x.detail||r.status));return}
+  const b=[['served by '+x.model],[x.workload+(x.workload==='W1'?' answer':' actions')],['$'+x.usd.toFixed(4)],[(x.latency_ms/1000).toFixed(1)+' s'],[x.calls+' call'+(x.calls>1?'s':'')]];
+  if(x.cache_read_tokens)b.push([x.cache_read_tokens.toLocaleString()+' cached tokens']);if(x.tools.length)b.push(['tools: '+x.tools.join(', ')]);
+  if(x.citations.length)b.push(['sources: '+x.citations.join(', ')]);if(x.removed_citations.length)b.push(['citations removed: '+x.removed_citations.join(', '),'err']);
+  if(x.redactions)b.push([x.redactions+' redacted','err']);if(x.pending_approval)b.push(['waiting for approval '+x.pending_approval,'pending']);if(x.error)b.push([x.error,'err']);
+  add('',x.text,b)}finally{send.disabled=false}};
+</script></body></html>

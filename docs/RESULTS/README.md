@@ -4,6 +4,7 @@ Evidence for each step, newest first. Raw JSON sits next to the report that uses
 
 | Date | Step | Report | Headline |
 |---|---|---|---|
+| 2026-12-02 | 2.5 | [steps-2.5-2026-12-02.md](steps-2.5-2026-12-02.md) | Orchestrator, W5 policy, UI + approver screen; approver identity proven; 112 tests; $0; live demo pending (≈$0.08) |
 | 2026-12-02 | first live run, resumed | [resume JSON](live-first-calls-2026-12-02-resume.json) (report: same md) | W3 tools ✅ · W3 approval flow ✅ · W4 Opus 8/8 timeline events ✅ · $0.5768 |
 | 2026-12-02 | first live Claude run | [live-first-calls-2026-12-02.md](live-first-calls-2026-12-02.md) · [JSON](live-first-calls-2026-12-02.json) | $0.037 of $1.50 cap; W1 cache −68%, W2 50/50 schema-valid; halted at W3 on a tool-schema 400 (fixed) |
 | 2026-12-01 | 2.3–2.4 | [steps-2.3-2.4-2026-12-01.md](steps-2.3-2.4-2026-12-01.md) | ITSM + approvals + gateway, 80 tests, $0; next-step estimate $0.61 |

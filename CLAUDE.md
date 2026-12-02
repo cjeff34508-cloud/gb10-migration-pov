@@ -21,6 +21,9 @@ Context for an AI coding agent working in this repository. This repository is se
   DB tests: `ATLAS_TEST_PG_DSN=postgresql://atlas:<pw>@127.0.0.1:5434/atlas_test pytest -q`.
 - Mock ITSM + approvals (W3): `uvicorn --factory atlas.itsm.api:create_app --port 8704` and
   `uvicorn --factory atlas.itsm.approvals:create_app --port 8705` (both 127.0.0.1; need ATLAS_APPROVAL_SECRET).
+- Atlas app (2.5): `deploy/atlas/start-atlas.sh` / `stop-atlas.sh` (ITSM :8704, approvals :8705, app :8700; needs
+  ATLAS_SESSION_SECRET + ATLAS_APPROVER_KEY in secrets.env). Each chat turn is paid; the app runs under
+  `ATLAS_RUN_CAP_USD` (default $0.25). Live demo: `python scripts/demo_2_5.py` (PM approval).
 - Gateway: `atlas.gateway.gateway.Gateway().complete(LLMRequest(...))`; `python -m atlas.gateway estimate|status`.
   Any live call spends real money: PM approval of the written estimate first. Paid runs go through a `RunGuard`
   (per-run cap + halt-on-error, ADR-016) and record fixtures in `tests/fixtures/live/`; first run: `scripts/live_first_calls.py`.

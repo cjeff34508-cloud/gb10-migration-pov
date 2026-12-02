@@ -1,0 +1,199 @@
+"""Atlas web app (FastAPI, :8700): chat with a "served by" badge, and the approver screen.
+
+Sign-in is a **demo stand-in for the company identity provider**: pick a synthetic person, get an HMAC-signed session
+cookie. The app is the only component holding the approver-assertion key, so the approval service can tell who
+approved (ADR-018). In a real deployment both come from SSO (OIDC), not from this form.
+
+    uvicorn --factory atlas.app.web:create_app --host 127.0.0.1 --port 8700
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import os
+import time
+import uuid
+from dataclasses import asdict
+from pathlib import Path
+
+from fastapi import Cookie, FastAPI, HTTPException, Response
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from atlas.app.orchestrator import Orchestrator, Session
+from atlas.gateway.runguard import RunGuard, RunHalted
+from atlas.itsm import tokens
+from atlas.itsm.approvals import APPROVER_TEAMS, _teams
+
+STATIC = Path(__file__).with_name("static")
+COOKIE = "atlas_session"  # chat
+APPROVER_COOKIE = "atlas_approver"  # approver screen (separate, so one browser can play both roles)
+SESSION_TTL_S = 8 * 3600
+DEMO_USERS = ("U00001", "U00002", "U00003", "IT0001", "IT0044", "IT0050")
+
+
+class Login(BaseModel):
+    user_id: str
+    screen: str = "chat"  # chat | approver
+
+
+class Chat(BaseModel):
+    text: str
+
+
+class Decide(BaseModel):
+    approve: bool
+    comment: str = ""
+
+
+def _secret(name: str) -> bytes:
+    v = os.environ.get(name)
+    if not v:
+        from atlas.gen.client import secret
+
+        v = secret(name)
+    if not v or len(v) < 32:
+        raise RuntimeError(f"{name} missing or shorter than 32 characters")
+    return v.encode()
+
+
+def sign_session(user_id: str, sid: str, key: bytes, now: float | None = None) -> str:
+    claims = {"sub": user_id, "sid": sid, "exp": int((time.time() if now is None else now) + SESSION_TTL_S)}
+    body = base64.urlsafe_b64encode(json.dumps(claims, sort_keys=True).encode()).decode()
+    return f"{body}.{hmac.new(key, body.encode(), hashlib.sha256).hexdigest()}"
+
+
+def read_session(cookie: str | None, key: bytes) -> dict | None:
+    try:
+        body, mac = (cookie or "").rsplit(".", 1)
+        if not hmac.compare_digest(mac, hmac.new(key, body.encode(), hashlib.sha256).hexdigest()):
+            return None
+        claims = json.loads(base64.urlsafe_b64decode(body))
+        return claims if claims["exp"] >= time.time() else None
+    except (ValueError, KeyError, json.JSONDecodeError):
+        return None
+
+
+def create_app(
+    orch: Orchestrator | None = None,
+    session_key: bytes | None = None,
+    approver_key: bytes | None = None,
+    teams: dict[str, str] | None = None,
+) -> FastAPI:
+    if orch is None:
+        orch = default_orchestrator()
+    skey = session_key or _secret("ATLAS_SESSION_SECRET")
+    akey = approver_key or tokens.approver_key()
+    teams = teams if teams is not None else _teams()
+    sessions: dict[str, Session] = {}
+    app = FastAPI(title="Atlas (Halcyon Freight, synthetic)")
+    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+    def current(cookie: str | None) -> Session:
+        c = read_session(cookie, skey)
+        if not c or c["sid"] not in sessions:
+            raise HTTPException(401, "sign in first")
+        return sessions[c["sid"]]
+
+    def require_approver(s: Session) -> str:
+        if teams.get(s.user["id"]) not in set().union(*APPROVER_TEAMS.values()):
+            raise HTTPException(403, "only IT approvers can use the approver screen")
+        return s.user["id"]
+
+    @app.get("/", response_class=HTMLResponse)
+    def index() -> str:
+        return (STATIC / "index.html").read_text()
+
+    @app.get("/approver", response_class=HTMLResponse)
+    def approver_page() -> str:
+        return (STATIC / "approver.html").read_text()
+
+    @app.get("/api/demo-users")
+    def demo_users() -> list[dict]:
+        out = []
+        for pid in DEMO_USERS:
+            r = orch.itsm.get(f"/people/{pid}")
+            if r.status_code == 200:
+                p = r.json()
+                out.append({"id": p["id"], "name": p["name"], "role": p["role"], "approver": pid in teams})
+        return out
+
+    @app.post("/api/login")
+    def login(body: Login, response: Response) -> dict:
+        r = orch.itsm.get(f"/people/{body.user_id}")
+        if body.user_id not in DEMO_USERS or r.status_code != 200:
+            raise HTTPException(403, "not a demo user")
+        if body.screen == "approver" and body.user_id not in teams:
+            raise HTTPException(403, "only IT approvers can use the approver screen")
+        sid = uuid.uuid4().hex
+        sessions[sid] = Session(user=r.json())
+        name = APPROVER_COOKIE if body.screen == "approver" else COOKIE
+        response.set_cookie(name, sign_session(body.user_id, sid, skey), httponly=True, samesite="strict")
+        return {"user": sessions[sid].user["id"], "approver": body.user_id in teams}
+
+    @app.post("/api/chat")
+    def chat(body: Chat, atlas_session: str | None = Cookie(default=None)) -> dict:
+        s = current(atlas_session)
+        if not body.text.strip() or len(body.text) > 4000:
+            raise HTTPException(422, "message must be 1-4000 characters")
+        try:
+            turn = orch.handle(s, body.text)
+        except RunHalted as e:
+            raise HTTPException(503, f"paid run halted: {e}") from e
+        return asdict(turn)
+
+    @app.get("/api/run")
+    def run_status() -> dict:
+        g = orch.gw.run
+        return g.summary() | {"events": len(g.events)} if g else {"run": None}
+
+    @app.get("/api/approvals")
+    def pending(atlas_approver: str | None = Cookie(default=None)) -> list[dict]:
+        require_approver(current(atlas_approver))
+        return orch.approvals.get("/approvals", params={"status": "pending"}).json()
+
+    @app.get("/api/my-approvals")
+    def mine(atlas_session: str | None = Cookie(default=None)) -> list[dict]:
+        s = current(atlas_session)
+        return [orch.approvals.get(f"/approvals/{a}").json() for a in sorted(s.approvals)]
+
+    @app.post("/api/approvals/{aid}")
+    def decide(aid: str, body: Decide, atlas_approver: str | None = Cookie(default=None)) -> dict:
+        who = require_approver(current(atlas_approver))
+        r = orch.approvals.post(
+            f"/approvals/{aid}/decision",
+            json={"approver_id": who, "approve": body.approve, "comment": body.comment},
+            headers={"X-Approver-Assertion": tokens.sign_assertion(who, aid, akey)},
+        )
+        if r.status_code != 200:
+            raise HTTPException(r.status_code, r.json().get("detail", "decision refused"))
+        return r.json()
+
+    return app
+
+
+def default_orchestrator() -> Orchestrator:
+    """Production wiring: gateway → Claude; KB in pgvector (bge-m3); ITSM :8704 and approvals :8705 on localhost."""
+    import httpx
+
+    from atlas.gateway.gateway import Gateway
+    from atlas.knowledge import embed, store
+
+    state: dict = {}
+
+    def retrieve(query: str, user_id: str):
+        if "conn" not in state:
+            state["emb"] = embed.get()
+            state["conn"] = store.connect()
+        return store.search(state["conn"], query, user_id, state["emb"], k=6)
+
+    itsm = httpx.Client(base_url=os.environ.get("ATLAS_ITSM_URL", "http://127.0.0.1:8704"), timeout=30)
+    appr = httpx.Client(base_url=os.environ.get("ATLAS_APPROVALS_URL", "http://127.0.0.1:8705"), timeout=30)
+    run = None
+    if os.environ.get("ATLAS_RUN_CAP_USD"):  # paid demo: per-run cap + halt-on-error for this app process (ADR-016)
+        run = RunGuard(os.environ.get("ATLAS_RUN_NAME", "atlas-app"), float(os.environ["ATLAS_RUN_CAP_USD"]))
+    return Orchestrator(Gateway(run=run), retrieve, itsm, appr)

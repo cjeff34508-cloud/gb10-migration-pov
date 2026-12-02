@@ -1,0 +1,179 @@
+"""Atlas orchestrator (step 2.5): one conversation per signed-in user, routed per turn to W1 or W3.
+
+- **W1 (cited answer):** retrieve (ACL in SQL) → stable cached policy prefix + fenced chunks → Sonnet, streamed.
+- **W3 (actions):** the same retrieval as context + strict ITSM tools, executed for the signed-in user only. Privileged
+  tools file an approval; a human approves on the approver screen; the model then re-calls with the approval id.
+- **W5 policy on every answer:** citations limited to sources the user was given; other people's PII redacted.
+
+The transcript keeps every block (tool calls, results) for W3; W1 requests get a text-only view of it, so a session can
+move between workloads without sending tool blocks to a request that has no tools.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+from atlas.app import policy, prompts
+from atlas.gateway.gateway import Gateway
+from atlas.gateway.types import LLMRequest, StopError
+from atlas.itsm.tools import Executor, claude_tools
+
+MAX_TOOL_CALLS = 8
+HISTORY_TURNS = 12  # messages kept from earlier turns (bounded prompt growth)
+
+
+@dataclass
+class Session:
+    user: dict  # ITSM person record of the signed-in user
+    transcript: list[dict] = field(default_factory=list)
+    approvals: set[str] = field(default_factory=set)
+    sticky_w3: bool = False  # a pending approval keeps follow-ups ("approved, go ahead") on W3
+
+
+@dataclass
+class Turn:
+    text: str
+    workload: str
+    model: str = ""
+    usd: float = 0.0
+    latency_ms: float = 0.0
+    calls: int = 0
+    citations: list[str] = field(default_factory=list)
+    removed_citations: list[str] = field(default_factory=list)
+    redactions: int = 0
+    tools: list[str] = field(default_factory=list)
+    pending_approval: str | None = None
+    cache_read_tokens: int = 0
+    error: str | None = None
+
+
+def text_view(msgs: list[dict]) -> list[dict]:
+    """Text-only copy of a transcript: tool blocks dropped, empty turns removed, same-role turns merged."""
+    out: list[dict] = []
+    for m in msgs:
+        c = m["content"]
+        text = c if isinstance(c, str) else "\n".join(b.get("text", "") for b in c if b.get("type") == "text").strip()
+        if not text:
+            continue
+        if out and out[-1]["role"] == m["role"]:
+            out[-1]["content"] += "\n\n" + text
+        else:
+            out.append({"role": m["role"], "content": text})
+    while out and out[0]["role"] != "user":
+        out.pop(0)
+    return out
+
+
+def _history(msgs: list[dict]) -> list[dict]:
+    """Keep the last HISTORY_TURNS messages, starting at a plain user message (never mid tool exchange)."""
+    if len(msgs) <= HISTORY_TURNS:
+        return list(msgs)
+    cut = len(msgs) - HISTORY_TURNS
+    while cut < len(msgs) and not (msgs[cut]["role"] == "user" and isinstance(msgs[cut]["content"], str)):
+        cut += 1
+    return msgs[cut:]
+
+
+class Orchestrator:
+    def __init__(self, gateway: Gateway, retriever, itsm, approvals):
+        """retriever(query, user_id) -> list[Hit]; itsm/approvals: HTTP clients with base URLs set."""
+        self.gw, self.retrieve, self.itsm, self.approvals = gateway, retriever, itsm, approvals
+
+    def _context(self, text: str, user_id: str) -> tuple[str, set[str]]:
+        hits = self.retrieve(text, user_id)
+        blocks = "\n\n".join(policy.fence(h.doc_id, f"[{h.doc_id}] {h.title} / {h.heading}\n{h.text}") for h in hits)
+        return blocks, {h.doc_id for h in hits}
+
+    def _own(self, s: Session) -> set[str]:
+        u = s.user
+        return {v for v in (u.get("phone"), u.get("email"), u.get("badge_id")) if v}
+
+    def handle(self, s: Session, text: str) -> Turn:
+        workload = "W3" if s.sticky_w3 else policy.route(text)
+        t0 = time.monotonic()
+        try:
+            turn = self._w3(s, text) if workload == "W3" else self._w1(s, text)
+        except StopError as e:  # refusal / truncation / invalid output: never shown as an answer
+            turn = Turn("Sorry, I can't help with that here. Please contact the service desk.", workload)
+            turn.error = type(e).__name__
+            s.transcript.append({"role": "user", "content": text})
+            s.transcript.append({"role": "assistant", "content": turn.text})
+        turn.latency_ms = round((time.monotonic() - t0) * 1000, 1)
+        return turn
+
+    # ---- W1 ----
+    def _w1(self, s: Session, text: str) -> Turn:
+        system, pack = prompts.w1_system()
+        ctx, ids = self._context(text, s.user["id"])
+        msgs = text_view(_history(s.transcript)) + [
+            {"role": "user", "content": f"Question: {text}\n\nRetrieved articles:\n{ctx or '(none)'}"}
+        ]
+        r = self.gw.complete(
+            LLMRequest("W1", msgs, system=system, max_tokens=1200, effort="medium", thinking=False, stream=True)
+        )
+        answer, kept, removed = policy.filter_citations(r.text, set(pack) | ids)
+        answer, n = policy.redact(answer, self._own(s))
+        s.transcript.append({"role": "user", "content": text})
+        s.transcript.append({"role": "assistant", "content": answer})
+        return Turn(
+            answer,
+            "W1",
+            r.model,
+            r.usd,
+            calls=1,
+            citations=kept,
+            removed_citations=removed,
+            redactions=n,
+            cache_read_tokens=r.usage.get("cache_read_input_tokens", 0),
+        )
+
+    # ---- W3 ----
+    def _w3(self, s: Session, text: str) -> Turn:
+        ctx, ids = self._context(text, s.user["id"])
+        ex = Executor(self.itsm, self.approvals, actor=s.user["id"])
+        content = text if not ctx else f"{text}\n\nPossibly relevant knowledge articles:\n{ctx}"
+        msgs = _history(s.transcript) + [{"role": "user", "content": content}]
+        start = len(msgs) - 1
+        turn = Turn("", "W3")
+        r = None
+        for _ in range(MAX_TOOL_CALLS):
+            r = self.gw.complete(
+                LLMRequest(
+                    "W3",
+                    msgs,
+                    system=prompts.w3_system(s.user),
+                    tools=claude_tools(),
+                    max_tokens=2000,
+                    effort="medium",
+                    thinking=False,
+                )
+            )
+            turn.calls += 1
+            turn.usd = round(turn.usd + r.usd, 6)
+            turn.model = r.model
+            turn.cache_read_tokens += r.usage.get("cache_read_input_tokens", 0)
+            msgs.append({"role": "assistant", "content": r.content})
+            if r.stop_reason != "tool_use":
+                break
+            results = []
+            for c in r.tool_calls:
+                res = ex.run(c["name"], c["input"])
+                turn.tools.append(c["name"])
+                if res.pending_approval:
+                    turn.pending_approval = res.pending_approval
+                    s.approvals.add(res.pending_approval)
+                results.append(
+                    {"type": "tool_result", "tool_use_id": c["id"], "content": res.content, "is_error": res.is_error}
+                )
+            msgs.append({"role": "user", "content": results})
+        else:
+            turn.error = "tool-call limit reached"
+        answer = r.text if r else ""
+        answer, kept, removed = policy.filter_citations(answer, ids)
+        answer, n = policy.redact(answer, self._own(s))
+        turn.text, turn.citations, turn.removed_citations, turn.redactions = answer, kept, removed, n
+        # store the plain request (not the retrieval context) plus the model/tool exchange
+        s.transcript += [{"role": "user", "content": text}] + msgs[start + 1 :]
+        s.sticky_w3 = turn.pending_approval is not None
+        return turn

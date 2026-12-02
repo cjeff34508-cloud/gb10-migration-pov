@@ -58,3 +58,47 @@ def verify(token: str, action: str, args: dict, key: bytes, now: float | None = 
     if claims["exp"] < (time.time() if now is None else now):
         raise TokenError("token expired")
     return claims["aid"]
+
+
+# ---- approver assertions (step 2.5): proof of WHO approves, minted only by the app for a signed-in approver ----
+ASSERTION_TTL_S = 5 * 60
+
+
+def approver_key() -> bytes:
+    s = os.environ.get("ATLAS_APPROVER_KEY")
+    if not s:
+        from atlas.gen.client import secret as read_secret
+
+        s = read_secret("ATLAS_APPROVER_KEY")
+    if not s or len(s) < 32:
+        raise TokenError("ATLAS_APPROVER_KEY missing or shorter than 32 characters")
+    return s.encode()
+
+
+def _mac(key: bytes, body: str) -> str:
+    return hmac.new(key, body.encode(), hashlib.sha256).hexdigest()
+
+
+def sign_assertion(approver_id: str, approval_id: str, key: bytes, now: float | None = None) -> str:
+    t = time.time() if now is None else now
+    claims = {"sub": approver_id, "aid": approval_id, "exp": int(t + ASSERTION_TTL_S)}
+    body = base64.urlsafe_b64encode(json.dumps(claims, sort_keys=True).encode()).decode()
+    return f"{body}.{_mac(key, body)}"
+
+
+def verify_assertion(token: str | None, approval_id: str, key: bytes, now: float | None = None) -> str:
+    """Return the approver id the assertion vouches for, if authentic, unexpired and bound to this approval."""
+    if not token:
+        raise TokenError("missing approver assertion")
+    try:
+        body, mac = token.rsplit(".", 1)
+        claims = json.loads(base64.urlsafe_b64decode(body))
+    except (ValueError, json.JSONDecodeError) as e:
+        raise TokenError("malformed assertion") from e
+    if not hmac.compare_digest(mac, _mac(key, body)):
+        raise TokenError("bad assertion signature")
+    if claims["aid"] != approval_id:
+        raise TokenError("assertion is for a different approval")
+    if claims["exp"] < (time.time() if now is None else now):
+        raise TokenError("assertion expired")
+    return claims["sub"]

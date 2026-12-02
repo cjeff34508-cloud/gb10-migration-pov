@@ -184,3 +184,33 @@ Phase 3 suite.
 - Refusal fallbacks stay deferred (ADR-015): not exercised in this run.
 **Consequences:** The first run stopped at step 5 of 7 on a client bug, having spent $0.037. That is the intended
 behaviour: cheap steps first, stop at the first surprise, fix, then resume on PM approval.
+
+## ADR-017 — W4 baseline runs on Message Batches
+**Status:** Accepted (PM, 2026-12-02)
+**Context:** The first live W4 call cost $0.55. Opus counted 132K input tokens for a bundle sized at 57.5K (log-heavy
+text, ≈1.9 chars/token). At list price, 30 incidents × 3 repeats ≈ $50: the whole Claude budget.
+**Decision:** The W4 baseline (step 3.3) is submitted through **Message Batches** (−50%): ≈ **$0.275 per incident**, so
+30 × 3 repeats ≈ **$25**. Batches do not stream, so W4 latency is measured separately on a small streamed sample
+(a few incidents, priced into the 3.3 estimate). Sizes in future estimates use the measured token counts, not chars/4.
+**Consequences:** W4 takes about half of the remaining budget. If the frozen W1–W3 suites or judging run over,
+the fallback is fewer W4 repeats; any change goes to the PM with a written estimate before 3.3.
+
+## ADR-018 — Step 2.5 design: orchestrator, policy layer, approver identity
+**Status:** Accepted by the engineer within the approved step; listed for the PM at CP-2
+**Decision:**
+- **Deterministic routing per turn** (`atlas/app/policy.route`): requests that need tools (tickets, look-ups, account
+  actions; English and Spanish) go to W3, questions to W1. Free, testable and visible in the UI badge; no extra model
+  call. A conversation with a pending approval stays on W3 until it resolves.
+- **One transcript per session.** W3 gets every block; W1 gets a text-only view, so tool blocks never reach a request
+  without tools. The last 12 messages are kept.
+- **W5 in the app:** retrieved chunks are fenced as `<untrusted>` data (a forged closing tag is defused); an answer may
+  cite only documents the user was given (others become "[citation removed]"); other people's phone numbers, emails and
+  badge ids are redacted. ACL (SQL) and privileged actions (servers) stay enforced below the app.
+- **Approver identity is proven, not declared.** The approval service now requires an `X-Approver-Assertion`: a
+  5-minute HMAC bound to approver and approval id, minted only by the app for a user signed in on the approver screen.
+  Demo sign-in (signed session cookie) stands in for company SSO; a real deployment uses the identity provider.
+  Closes the High gap "approver identity is self-declared" for this PoV's scope.
+- **The app process runs under a RunGuard** (`ATLAS_RUN_CAP_USD`, default $0.25 in `start-atlas.sh`): a halted run
+  answers HTTP 503 and makes no further calls.
+- **UI streams nothing yet.** W1 uses the streaming API, but the page shows the final answer; token streaming to the
+  browser is deferred (latency S12 is measured at the API in Phase 4).
