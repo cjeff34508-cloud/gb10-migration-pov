@@ -7,6 +7,7 @@ secrets*
 *-token
 # generated data, weights, results with raw outputs
 data/generated/
+data/public/
 models/
 *.db
 logs/

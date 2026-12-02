@@ -162,6 +162,21 @@ GROUPS = (
     ("Domain-Admins", True, "Active Directory administration"),
     ("Badge-Admins", True, "AccessPoint badge administration"),
     ("ERP-Approvers", True, "ERP payment approval"),
+    # Knowledge-base audiences (W6 ACL): restricted KB articles are visible only to these groups.
+    ("IT-Staff", False, "IT department: sees KB articles with audience it-staff"),
+    ("Security-Team", False, "Security analysts: see KB articles with audience security"),
+)
+
+# IT department (~60 people, charter §2.1), one entry per assignment group. Kept in a separate list from
+# `users` so the ticket plan, which samples requesters from `users`, is unchanged.
+IT_TEAMS = (
+    ("Service Desk L1", "service desk analyst", 18),
+    ("Desktop Support", "desktop support technician", 10),
+    ("Network Ops", "network engineer", 8),
+    ("Apps Support", "application analyst", 7),
+    ("Identity Team", "identity engineer", 6),
+    ("Security", "security analyst", 6),
+    ("Warehouse Systems", "warehouse systems engineer", 5),
 )
 
 
@@ -282,8 +297,49 @@ def build(n_users: int = 600, seed: int = 4410) -> dict:
         )
     return {
         "users": [asdict(u) for u in users],
+        "it_staff": it_staff(users),
         "assets": [asdict(a) for a in assets],
         "groups": [{"name": g, "privileged": p, "description": d} for g, p, d in GROUPS],
         "services": [asdict(s) for s in W.SERVICES],
         "incidents": incidents,
     }
+
+
+def it_staff(users: list[User], seed: int = 4411) -> list[dict]:
+    """IT department directory. Own RNG stream, so the employee list and everything derived from it stay identical."""
+    rnd = random.Random(seed)
+    taken = {u.email for u in users}
+    badges = {u.badge_id for u in users}
+    hq = next(s.code for s in W.SITES if s.kind == "hq")
+    big_dcs = [s.code for s in sorted(W.WAREHOUSE_SITES, key=lambda s: -s.headcount)[:6]]
+    out: list[dict] = []
+    for team, role, n in IT_TEAMS:
+        lead = None
+        for i in range(n):
+            es = rnd.random() < 0.1
+            first = rnd.choice(FIRST_ES if es else FIRST_EN)
+            last = rnd.choice(LAST_ES if es else LAST_EN)
+            badge = f"{rnd.randint(100000, 999999)}"
+            while badge in badges:
+                badge = f"{rnd.randint(100000, 999999)}"
+            badges.add(badge)
+            uid = f"IT{len(out) + 1:04d}"
+            groups = ["All-Employees", "VPN-Users", "IT-Staff"] + (["Security-Team"] if team == "Security" else [])
+            onsite = team in ("Desktop Support", "Warehouse Systems") and i % 2 == 1
+            out.append(
+                {
+                    "id": uid,
+                    "name": f"{first} {last}",
+                    "email": _email(first, last, taken),
+                    "phone": f"+1-555-01{rnd.randint(0, 99):02d}",
+                    "badge_id": badge,
+                    "site": rnd.choice(big_dcs) if onsite else hq,
+                    "role": f"{team} lead" if i == 0 else role,
+                    "language": "es" if es else "en",
+                    "manager_id": lead,
+                    "groups": groups,
+                    "team": team,
+                }
+            )
+            lead = lead or uid
+    return out

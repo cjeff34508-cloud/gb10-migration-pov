@@ -117,3 +117,14 @@ to show a two-vendor cloud system with real costs. The PM's consumer Gemini plan
 
 Embeddings (bge-m3) and the vector store (pgvector) run **locally in both the "Claude" and the "GB10" states**, so W1 parity differences isolate the LLM, not retrieval. Moving cloud embeddings to local is listed in the readout as a follow-on for customers who use a hosted embedding API.
 **Consequences:** +2 days (Phase 2 step 2.2 grows into the W6 build; the drills join Phase 5). $0 (CPU only).
+
+## ADR-013 — W6 implementation choices
+**Status:** Accepted by the engineer within the approved step 2.2 scope; listed for the PM at CP-2
+**Context:** Building the knowledge pipeline surfaced four choices the charter did not fix.
+**Decision:**
+- **IT staff directory.** The ITSM seed had no IT or security people, so nobody could legitimately read the 24 restricted articles and the ACL tests (S11, S23) had nothing to test. `itsm.json` gains an `it_staff` list (60 people in the 7 assignment groups, own random stream) and two groups, `IT-Staff` and `Security-Team`. The 604 employees, assets, services and incidents are byte-identical, so the 2,000 tickets still match their requesters.
+- **ACL enforced in SQL, deny by default.** Audience grants live in `kb_user_audience`, synced from ITSM group membership; every retrieval query filters inside the database. Unknown users see only `all` documents.
+- **Public stand-in corpus: Kubernetes docs only** (CC BY 4.0, pinned commit, concepts/tasks/tutorials/setup, 479 pages). Ubuntu Server docs were dropped: the repository states no licence (checked 2026-12-01). The auto-generated API reference is excluded as noise.
+- **bge-m3 in bf16 on the CPU.** 1.5× faster than fp32 on the Grace cores; vectors within cosine 0.998 of fp32. `ATLAS_EMBED_DTYPE=fp32` restores full precision.
+- **Hybrid retrieval:** vector (HNSW, cosine) and keyword (Postgres full text, OR-query) pools of 40, fused with reciprocal-rank fusion (k = 60).
+**Consequences:** S22 is measured on 50 **provisional** questions written by the engineer (`atlas/knowledge/provisional_eval.py`) until the frozen W1 suite exists in Phase 3; the result is labelled provisional.

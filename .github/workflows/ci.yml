@@ -3,6 +3,14 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      pgvector:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: atlas, POSTGRES_PASSWORD: ci-only, POSTGRES_DB: atlas_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U atlas" --health-interval 5s --health-retries 20
+    env:
+      ATLAS_TEST_PG_DSN: postgresql://atlas:ci-only@localhost:5432/atlas_test
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
