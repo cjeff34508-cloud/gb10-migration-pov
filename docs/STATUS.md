@@ -1,0 +1,110 @@
+# Status: Atlas is built through step 2.4 and holding before its first live Claude calls
+
+**Point in time:** 1 December 2026, 21:00 CST · commit after `71611aa` · **Spend:** Claude $0.00 of $50 · Gemini $0.00 of $10
+
+> **On hold by PM instruction.** Steps 2.5 and 2.6 and checkpoint CP-2 have not started. Next: the PM approves the written
+> estimate for the first live Claude step, **$0.61** at list prices (**$1.23** with a 2× margin).
+
+## Progress
+| Phase | Checkpoint | Steps |
+|---|---|---|
+| 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
+| 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
+| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ⏭ first live Claude calls · ⏸ 2.5 orchestrator + UI · ⏸ 2.6 triage + incidents |
+| 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
+| 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
+| 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
+| 6 Readout | CP-6 | cost model, exec readout, demo |
+
+## Key figures
+| Figure | Value |
+|---|---|
+| Tests passing (including live pgvector) | **80** |
+| Recall@5, 50 provisional questions | **98.0%** (employee 97%, IT 100%, security 100%) |
+| Restricted articles leaked to employees | **0** |
+| Full knowledge re-index | **28 s** on GPU · 28.2 min on CPU |
+| Freshness / ACL revocation | 20–31 s / 30 s, 0 stale leaks |
+
+## Validation (21:00)
+| # | Check | Result |
+|---|---|---|
+| V1 | Lint and formatting (ruff) | ✅ clean |
+| V2 | Full test suite with database | ✅ 80 passed |
+| V3 | Tests per area | config 13 · gateway 14 · generator 23 · ITSM 9 · knowledge 13 · world 8 |
+| V4 | Dataset vs charter targets | ✅ 2,000 tickets · 150 KB · 30 incidents |
+| V5 | World spec vs its document | ✅ no drift |
+| V6 | Knowledge index | ✅ 591 docs · 6,071 chunks · 66 ACL grants |
+| V7 | Retrieval eval + leak probe | ✅ 98.0% · 0 leaks · p95 125 ms |
+| V8 | Spend ledger | ✅ $0.00 / $0.00 |
+| V9 | Compose file and shell scripts | ✅ valid |
+| V10 | Standalone scan | ✅ 0 files |
+| V11 | Secret scan | ✅ 0 files |
+| V12 | Live HTTP approval flow | ✅ 403 → approve → executes once → 403 on reuse |
+| V13 | Checkpoint restore | ✅ 76 pass, 4 database-only tests skipped |
+| V14 | GPU | ✅ idle |
+| V15 | CI results on GitHub | ⚠ not readable with the current token |
+
+## What each finished step delivered
+| Step | Delivered | Evidence |
+|---|---|---|
+| 2.1 | 2,000 tickets, 150 articles, 30 incident bundles; PM approved the 10% sample as is | [gen-run report](RESULTS/gen-run-2026-12-01.md) |
+| 2.2 | Knowledge pipeline: S20 20–31 s, S21 28 s GPU, S22 98% provisional, S23 30 s / 0 leaks | [W6 report](RESULTS/w6-pipeline-2026-12-01.md), ADR-012–014 |
+| 2.3 | Mock ITSM + approval service; 11 strict tools; privileged actions need a single-use signed token | [2.3–2.4 report](RESULTS/steps-2.3-2.4-2026-12-01.md) |
+| 2.4 | Gateway on the official SDK: caching, JSON schema, thinking, tools, streaming, batches, budget, audit | same, ADR-015 |
+
+Bugs caught by tests and fixed on the way: a 13% severity-phrase label leak in tickets; a 52-minute re-index (cut to
+28 s); headings dropped by the chunker; approval tokens that ignored an explicit expiry time; refused or truncated
+replies that would have been logged as free.
+
+## What we are missing
+| Gap | Why it matters | Severity | Closes in |
+|---|---|---|---|
+| No live Claude call yet | Adapter behaviour is proven against the documented API shape, not the real service | High | Next step |
+| No end-to-end Atlas | Orchestrator, UI, guardrail layer (W5), triage and incident workers not built | High | 2.5–2.6 |
+| Approver identity is self-declared | The approval service trusts the approver id in the request | High | Before the CP-2 demo |
+| No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
+| No PM-authored eval items | ADR-011 promises 10% PM-written items to detect generator bias | Medium | 3.1 |
+| Per-run caps and halt-on-error | ADR-010 rules exist on paper; only the global cap is enforced | Medium | Next step |
+| PII redaction for cloud egress | Needed for hybrid mode (S14 = 0) | Medium | 5.1 |
+| CI results not visible | Token cannot read Actions; gitleaks not run locally | Low | PM: check GitHub or widen token |
+| Budget holds are in memory | A crash mid-call keeps the ledger right but forgets the hold | Low | Gateway as a service |
+| Target model untested | Qwen3.6 not yet downloaded or served | Low | 4.1 |
+
+## What we should improve
+1. Authenticate approvers (signed session or mTLS between services) so an approval proves who approved.
+2. Write the PM-authored questions and freeze the evaluation suites before building more, so results cannot be tuned to them.
+3. Record the first live Claude responses as fixtures and replay them in CI (ADR-010).
+4. Add the per-run cap and halt-on-error rule to the gateway before the baseline.
+5. Give the token read access to Actions, or check CI in GitHub; run gitleaks locally.
+6. Run the gateway as one service so budget holds survive restarts; add a Spanish keyword dictionary.
+
+## Next step: first live Claude calls (needs PM approval)
+| Item | Model | Calls | $ |
+|---|---|---|---|
+| W1 cited answer ×2 (cache write, then hit) | Sonnet 5.5 | 2 | 0.044 |
+| W2 one ticket, structured output | Haiku 5.5 | 1 | 0.0003 |
+| W2 batch of 50 tickets (−50%) | Haiku 5.5 | 50 | 0.0075 |
+| W3 agent run, 6 tool steps | Sonnet 5.5 | 6 | 0.106 |
+| W3 privileged request → approval | Sonnet 5.5 | 4 | 0.054 |
+| W4 60K-token incident, effort high | Opus 5.5 | 1 | 0.400 |
+| Error-path checks | Haiku 5.5 | 4 | 0.0004 |
+| **Total at list prices (2026-12-01)** | | **68** | **0.61** |
+
+Proposed guard rails: a $2 cap for the step; halt on the first refusal pattern, schema failure or two consecutive
+errors; record responses as fixtures; one check of the refusal-fallback parameter on Sonnet and Opus 5.5 (ADR-015).
+
+## Is this still a real-world test?
+**Yes for the engineering, not yet for the business numbers.**
+
+| Real today | Simulated, and what that costs us |
+|---|---|
+| Official Anthropic SDK with current API shapes | The company and every record are synthetic and model-written: cleaner, more uniform text than real tickets |
+| Real infrastructure on the GB10: pgvector, bge-m3 on CPU and GPU, vLLM, Docker, memory and one-model guards | Stakeholders are simulated; one person approves everything |
+| Real controls: server-enforced approvals, SQL-enforced ACLs, pre-call budget caps, audit without prompt text | Atlas was built by us, not inherited from someone else's code |
+| Real measurements: timings, recall, leak probes, GPU vs CPU equivalence, list-price costs | One box on localhost: no WAN latency, no identity provider, no real user load |
+| Real governance: checkpoints, ADRs, PM approval of every GPU and paid run, restore-tested backups | The builder wrote the provisional questions (PM- and Gemini-authored items are meant to expose that bias) |
+
+**Verdict.** A faithful dress rehearsal: the components, provider features, controls and measurements are the ones a
+real migration needs, and the hard parts (three model tiers onto one local model, approvals a prompt cannot bypass,
+cost caps, ACLs) are tested for real. The synthetic company means quality and cost figures prove the method, not a
+customer's outcome. The readout must say so; a real deployment reruns the same harness on the customer's own data.
