@@ -32,10 +32,10 @@ def test_missing_header_is_rejected(tmp_path):
         docs.parse_halcyon(p)
 
 
-def test_audience_change_changes_the_hash():
+def test_audience_is_not_part_of_the_content_hash():
     d = KB["KB-0001"]
-    e = docs.Doc(**{**d.__dict__, "audience": "security"})
-    assert d.content_hash != e.content_hash
+    assert d.content_hash == docs.Doc(**{**d.__dict__, "audience": "security"}).content_hash
+    assert d.content_hash != docs.Doc(**{**d.__dict__, "text": d.text + " x"}).content_hash
 
 
 def test_chunks_are_bounded_prefixed_and_cover_the_text():
@@ -134,6 +134,28 @@ def test_restricted_docs_never_reach_an_employee_and_revocation_is_immediate(con
     revoked = {u: a for u, a in acl.grants(ITSM).items() if u != ASKERS["security"]}
     store.set_user_audiences(conn, revoked)
     assert all(h.audience == "all" for h in store.search(conn, q, ASKERS["security"], e, k=20))
+
+
+@db
+def test_audience_change_is_a_metadata_update_without_re_embedding(conn):
+    class Counting(embed.HashEmbedder):
+        calls = 0
+
+        def encode(self, texts):
+            Counting.calls += len(texts)
+            return super().encode(texts)
+
+    e = Counting()
+    ds = _subset()
+    store.sync(conn, ds, e, "halcyon")
+    store.set_user_audiences(conn, acl.grants(ITSM))
+    before = Counting.calls
+    ds[0] = docs.Doc(**{**ds[0].__dict__, "audience": "it-staff"})  # KB-0001: all -> it-staff
+    st = store.sync(conn, ds, e, "halcyon")
+    assert st["acl_changed"] == 1 and st["chunks"] == 0 and Counting.calls == before
+    hits = store.search(conn, "How to use Halcyon SSO single sign-on", ASKERS["employee"], e, k=20)
+    assert "KB-0001" not in {h.doc_id for h in hits}
+    assert "KB-0001" in store.top_docs(store.search(conn, "How to use Halcyon SSO single sign-on", ASKERS["it"], e))
 
 
 @db

@@ -128,3 +128,21 @@ Embeddings (bge-m3) and the vector store (pgvector) run **locally in both the "C
 - **bge-m3 in bf16 on the CPU.** 1.5× faster than fp32 on the Grace cores; vectors within cosine 0.998 of fp32. `ATLAS_EMBED_DTYPE=fp32` restores full precision.
 - **Hybrid retrieval:** vector (HNSW, cosine) and keyword (Postgres full text, OR-query) pools of 40, fused with reciprocal-rank fusion (k = 60).
 **Consequences:** S22 is measured on 50 **provisional** questions written by the engineer (`atlas/knowledge/provisional_eval.py`) until the frozen W1 suite exists in Phase 3; the result is labelled provisional.
+
+## ADR-014 — GPU embeddings for full re-indexes; public corpus restricted to IT staff
+**Status:** Accepted (PM, 2026-12-01, CP-2 preparation)
+**Context:** The CPU full re-index (S21) passed at 28.2 min against a 30-min target, too thin a margin. The Kubernetes
+documentation, a platform-team reference, crowded Halcyon articles out of employees' results.
+**Decision:**
+- **Full re-indexes may embed on the GPU** with the same `BAAI/bge-m3` served by vLLM (`deploy/embed-gpu/`,
+  127.0.0.1:8712, ~2 GB), **only in a window when no LLM holds the GPU**: `one-model-guard` refuses otherwise and the
+  re-index falls back to the CPU embedder. The container is stopped as soon as the re-index ends.
+- **Queries and incremental updates stay on the CPU** (90 ms per search, seconds per change). ADR-012 still holds:
+  retrieval is identical in the "Claude" and "GB10" states.
+- GPU and CPU vectors may share one index: cosine ≥ 0.9975 (median 1.000) on 300 sampled chunks
+  (`scripts/compare_embedders.py`, run before every GPU re-index).
+- **The public corpus is restricted to `it-staff`** (set in `data/public/MANIFEST.json`). Audience changes are applied
+  as a metadata update, without re-embedding.
+**Consequences:** Full re-index 28.2 min → **28 s** (60×). The CPU path remains the documented fallback and still meets S21.
+Restricting the corpus was decided after seeing the provisional misses, so its effect is confirmed only on the frozen
+Phase 3 suite.

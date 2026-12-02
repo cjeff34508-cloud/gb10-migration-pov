@@ -92,7 +92,7 @@ def cmd_watch(a) -> None:
         changed = {}
         for src, ds in _sources().items():
             st = store.sync(conn, ds, e, src)
-            if st["added"] or st["updated"] or st["deleted"]:
+            if st["added"] or st["updated"] or st["deleted"] or st["acl_changed"]:
                 changed[src] = st
         n = acl_sync(conn)
         if changed:

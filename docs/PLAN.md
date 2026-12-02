@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28.2 min · S22 90.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ⏳ PM go-ahead for steps 2.3–2.6, then CP-2.
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ⏳ PM go-ahead for steps 2.3–2.6, then CP-2.
 
 ## Decision log (summary)
 | Date | Decision |
@@ -20,6 +20,7 @@
 | 2026-12-01 | PM reviewed the 10% data sample (218 items): **approved as is** |
 | 2026-12-01 | Step 2.2 started (PM go-ahead). ADR-013: IT staff directory, SQL-enforced ACL, Kubernetes-only public corpus (Ubuntu docs unlicensed), bf16 CPU embeddings |
 | 2026-12-01 | Step 2.2 done, $0: S20/S21/S22/S23 all within target (S21 after fixing a 52-min first run; S22 provisional) |
+| 2026-12-01 | PM (CP-2 prep): public Kubernetes corpus restricted to IT staff; GPU embeddings allowed for full re-indexes in a GPU-free window (ADR-014). Re-measured: re-index 28 s, recall@5 98.0% provisional, S20/S23 unchanged |
 
 ---
 
@@ -169,6 +170,7 @@ Same components; the gateway routes to vLLM. Everything is a container in compos
 | grafana | 8703 | dashboards as code |
 | mock-itsm | 8704 | SQLite |
 | approval-service | 8705 | human-in-the-loop queue (UI for the "approver") |
+| embed-gpu | 8712 (127.0.0.1) | bge-m3 on vLLM, full W6 re-indexes only, GPU-free windows (ADR-014) |
 | vllm | 8710 (127.0.0.1) | Qwen3.6-35B-A3B-FP8 (triton MoE, fp8 KV, MTP n=1, util ≤ 0.6); weights in `~/models` (ADR-002) |
 | gen-model | 8711 (127.0.0.1) | Nemotron 3.5 Lightning, data generation only (`deploy/gen-model/`) |
 | pgvector | 5434 (127.0.0.1) | bge-m3 embeddings computed on CPU |
