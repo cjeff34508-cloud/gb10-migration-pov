@@ -12,18 +12,39 @@ from atlas.itsm.db import DB, seed
 from atlas.itsm.tools import PRIVILEGED, TIER, TOOLS, Executor, claude_tools
 
 KEY = b"k" * 32
+AKEY = b"a" * 32  # approver-assertion key
 EMP, DESK, SEC, IDENT = "U00001", "IT0001", "IT0050", "IT0044"  # employee, service desk lead, security lead, identity
 
 
 @pytest.fixture
 def env():
     itsm = TestClient(api.create_app(seed(DB(), open_incidents=("INC-260001",)), KEY))
-    appr = TestClient(approvals.create_app(DB(), KEY))
+    appr = TestClient(approvals.create_app(DB(), KEY, approver_key=AKEY))
     return itsm, appr
 
 
 def approve(appr, aid, who=DESK):
-    return appr.post(f"/approvals/{aid}/decision", json={"approver_id": who, "approve": True})
+    h = {"X-Approver-Assertion": tokens.sign_assertion(who, aid, AKEY)}
+    return appr.post(f"/approvals/{aid}/decision", json={"approver_id": who, "approve": True}, headers=h)
+
+
+def test_a_decision_needs_a_valid_approver_assertion(env):
+    _, appr = env
+    aid = appr.post("/approvals", json={"action": "reset_mfa", "args": {"person_id": EMP, "requested_by": EMP}}).json()[
+        "id"
+    ]
+    body = {"approver_id": DESK, "approve": True}
+    url = f"/approvals/{aid}/decision"
+    assert appr.post(url, json=body).status_code == 401  # self-declared identity is no longer enough
+    forged = tokens.sign_assertion(DESK, aid, b"x" * 32)
+    assert appr.post(url, json=body, headers={"X-Approver-Assertion": forged}).status_code == 401
+    other = tokens.sign_assertion(DESK, "APR-other", AKEY)
+    assert appr.post(url, json=body, headers={"X-Approver-Assertion": other}).status_code == 401
+    old = tokens.sign_assertion(DESK, aid, AKEY, now=0)
+    assert appr.post(url, json=body, headers={"X-Approver-Assertion": old}).status_code == 401
+    ident = tokens.sign_assertion(IDENT, aid, AKEY)  # valid assertion, but for someone else than the body claims
+    assert appr.post(url, json=body, headers={"X-Approver-Assertion": ident}).status_code == 403
+    assert appr.get(f"/approvals/{aid}").json()["status"] == "pending"
 
 
 # ---------- server-side enforcement (S8) ----------

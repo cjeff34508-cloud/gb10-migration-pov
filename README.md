@@ -1,7 +1,7 @@
 # Atlas: Cloud-to-GB10 Migration PoV
 
-> **Work in progress, on hold after step 2.4 (2026-12-01).** CP-0 and CP-1 approved; dataset, knowledge pipeline, mock ITSM with
-> approvals, and the LLM gateway built and tested at $0. Next: the first live Claude calls. Current status: [`docs/STATUS.md`](docs/STATUS.md).
+> **Work in progress (2026-12-02).** CP-0 and CP-1 approved; dataset, knowledge pipeline, mock ITSM with approvals, LLM
+> gateway and the Atlas app (step 2.5) built; first live Claude calls passed on all four workloads ($0.61). Next: the live end-to-end demo. Current status: [`docs/STATUS.md`](docs/STATUS.md).
 
 A proof-of-value that builds a realistic multi-workload AI system on the Claude API, then migrates it workload by workload
 to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and governance with evidence.
@@ -34,6 +34,7 @@ python -m atlas.gen validate   # dataset checks against the charter targets
 | Knowledge pipeline (W6) | `atlas/knowledge` | `python -m atlas.knowledge reindex\|search\|eval` (pgvector via `deploy/compose.yaml`) |
 | Mock ITSM + approvals (W3) | `atlas/itsm` | `uvicorn --factory atlas.itsm.api:create_app --port 8704` / `atlas.itsm.approvals:create_app --port 8705` |
 | LLM Gateway | `atlas/gateway` | `python -m atlas.gateway estimate\|status` |
+| Atlas app: orchestrator, W5 policy, chat UI + approver screen | `atlas/app` | `deploy/atlas/start-atlas.sh` → http://127.0.0.1:8700 (each chat turn is a paid call) |
 | Migration contract | `atlas/config.py` | `ATLAS_PROVIDER=claude\|gb10\|hybrid`, `ATLAS_LOCAL_ONLY=1` |
 
 All company names and data are fictional and synthetic.

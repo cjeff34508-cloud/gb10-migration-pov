@@ -31,7 +31,7 @@ from atlas.gateway.costs import worst_case  # noqa: E402
 from atlas.gateway.gateway import Gateway, approx_tokens  # noqa: E402
 from atlas.gateway.runguard import RunGuard, RunHalted  # noqa: E402
 from atlas.gateway.types import LLMRequest, LLMResponse, Truncated  # noqa: E402
-from atlas.itsm import api, approvals  # noqa: E402
+from atlas.itsm import api, approvals, tokens  # noqa: E402
 from atlas.itsm.db import DB, seed  # noqa: E402
 from atlas.itsm.tools import Executor, claude_tools  # noqa: E402
 
@@ -363,7 +363,7 @@ def main() -> int:
         # 5. W3 agent run (read + write tools) on Sonnet against the in-process mock ITSM
         key = os.urandom(32)
         itsm = TestClient(api.create_app(seed(DB()), key))
-        appr = TestClient(approvals.create_app(DB(), key))
+        appr = TestClient(approvals.create_app(DB(), key, approver_key=key))
         person = itsm.get(f"/people/{EMP}").json()
         ex = Executor(itsm, appr, actor=EMP)
         sys3 = w3_system(person)
@@ -406,7 +406,11 @@ def main() -> int:
         mfa_before = itsm.get(f"/people/{EMP}").json()["mfa_enrolled"]
         approved = False
         if aid:
-            d = appr.post(f"/approvals/{aid}/decision", json={"approver_id": DESK, "approve": True})
+            d = appr.post(
+                f"/approvals/{aid}/decision",
+                json={"approver_id": DESK, "approve": True},
+                headers={"X-Approver-Assertion": tokens.sign_assertion(DESK, aid, key)},
+            )
             approved = d.status_code == 200
             msgs.append(
                 {

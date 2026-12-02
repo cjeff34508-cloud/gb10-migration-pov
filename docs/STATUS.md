@@ -1,4 +1,4 @@
-# Status: first live Claude calls complete: all 7 workload steps pass for $0.61; holding before step 2.5
+# Status: step 2.5 built ($0); live end-to-end demo awaits PM approval (≈$0.08)
 
 **Point in time:** 2 December 2026 · **Spend:** Claude **$0.6141** of $50 · Gemini $0.00 of $10
 
@@ -7,6 +7,10 @@
 > **halted at W3** on an HTTP 400: one tool schema used a form the strict validator rejects. Fixed, regression-tested
 > and verified free with the token-counting endpoint. W3 and W4 have not run. **Next: PM approves resuming them
 > (estimate $0.56).** → **Resumed on PM approval: W3 tools, W3 approval flow and the W4 Opus incident (8/8 gold events) all pass, $0.5768.** Report: [`RESULTS/live-first-calls-2026-12-02.md`](RESULTS/live-first-calls-2026-12-02.md).
+> **Later on 2026-12-02:** PM chose Message Batches for the W4 baseline (ADR-017, ≈$25). **Step 2.5 built at $0**:
+> orchestrator, W5 policy layer, chat UI with a "served by" badge, approver screen, and proven approver identity
+> (ADR-018; [report](RESULTS/steps-2.5-2026-12-02.md)). 112 tests pass. **Next: PM approves the live demo (≈$0.08,
+> cap $0.25)**, then 2.6 and CP-2.
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
@@ -14,7 +18,7 @@
 |---|---|---|
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
-| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ⏸ 2.5 orchestrator + UI · ⏸ 2.6 triage + incidents |
+| 2 Build on Claude | CP-2 not started | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ◐ 2.5 orchestrator + UI (built; live demo pending) · ⏸ 2.6 triage + incidents |
 | 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
@@ -67,8 +71,8 @@ replies that would have been logged as free.
 |---|---|---|---|
 | ~~No live Claude call yet~~ | ✅ all four workloads proven live (2026-12-02) | — | Done |
 | W4 baseline cost | Opus counts ~2.3× our token estimate on log-heavy bundles: ≈$0.55/incident, so 30 × 3 repeats ≈ the whole $50 | High | PM decision before 3.3 (batch, fewer repeats or sample) |
-| No end-to-end Atlas | Orchestrator, UI, guardrail layer (W5), triage and incident workers not built | High | 2.5–2.6 |
-| Approver identity is self-declared | The approval service trusts the approver id in the request | High | Before the CP-2 demo |
+| End-to-end Atlas partly built | Orchestrator, UI and W5 layer built (2.5, mock-tested); live demo pending; triage and incident workers not built | High | 2.5 demo, 2.6 |
+| ~~Approver identity is self-declared~~ | ✅ signed approver assertion required (ADR-018); demo sign-in still stands in for SSO | Low | Real IdP at deployment |
 | No frozen evaluation suite | S22 uses 50 engineer-written questions (one unanswerable); a policy change came after seeing misses | Medium | 3.1 |
 | No PM-authored eval items | ADR-011 promises 10% PM-written items to detect generator bias | Medium | 3.1 |
 | ~~Per-run caps and halt-on-error~~ | ✅ built and used (RunGuard, ADR-016) | — | Done 2026-12-02 |

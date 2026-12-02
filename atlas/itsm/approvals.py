@@ -4,6 +4,10 @@ Rules (charter W3, KB facts): MFA reset and account unlock need a Service Desk o
 grant needs the Security team and lasts at most 8 hours. Nobody approves their own request. Only an approved request
 yields a token, and the token is bound to the exact action and arguments.
 
+Who approves is proven, not declared (step 2.5): a decision needs an `X-Approver-Assertion` header, a 5-minute HMAC
+assertion bound to the approver and this approval id. Only the Atlas app mints it, for a user signed in as an approver
+(the app stands in for the company identity provider). The model never sees it.
+
     uvicorn --factory atlas.itsm.approvals:create_app --host 127.0.0.1 --port 8705
 """
 
@@ -13,7 +17,7 @@ import json
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from atlas.itsm import tokens
@@ -46,7 +50,12 @@ def _teams(halcyon: Path = HALCYON) -> dict[str, str]:
     return {p["id"]: p["team"] for p in d.get("it_staff", [])}
 
 
-def create_app(db: DB | None = None, key: bytes | None = None, teams: dict[str, str] | None = None) -> FastAPI:
+def create_app(
+    db: DB | None = None,
+    key: bytes | None = None,
+    teams: dict[str, str] | None = None,
+    approver_key: bytes | None = None,
+) -> FastAPI:
     db = db or DB()
     db.conn.execute(SCHEMA)
     teams = teams if teams is not None else _teams()
@@ -82,7 +91,13 @@ def create_app(db: DB | None = None, key: bytes | None = None, teams: dict[str, 
         return get(aid)
 
     @app.post("/approvals/{aid}/decision")
-    def decide(aid: str, d: Decision) -> dict:
+    def decide(aid: str, d: Decision, x_approver_assertion: str | None = Header(default=None)) -> dict:
+        try:
+            who = tokens.verify_assertion(x_approver_assertion, aid, approver_key or tokens.approver_key())
+        except tokens.TokenError as e:
+            raise HTTPException(401, f"approver not authenticated: {e}") from e
+        if who != d.approver_id:
+            raise HTTPException(403, "assertion is for a different approver")
         a = get(aid)
         if a["status"] != "pending":
             raise HTTPException(409, f"approval is {a['status']}")

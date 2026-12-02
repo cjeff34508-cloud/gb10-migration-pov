@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas approvals</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div><h1>Atlas · approvals</h1><small>Privileged requests wait here for a human decision</small></div>
+<div><label>Approver <select id="who"></select></label> <a href="/">Chat</a></div></header>
+<main><p class="note" id="msg"></p><div style="overflow-x:auto"><table><thead><tr><th>Request</th><th>Action</th><th>Arguments</th><th>Requested by</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Your decision is sent with a short-lived signed assertion of who you are; the approval service rejects decisions without one, and nobody can approve their own request.</p></main>
+<script>
+const who=document.getElementById('who'),rows=document.getElementById('rows'),msg=document.getElementById('msg');
+async function login(){await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user_id:who.value,screen:'approver'})});load()}
+async function load(){const r=await fetch('/api/approvals');rows.innerHTML='';if(!r.ok){msg.textContent=(await r.json()).detail;return}const xs=await r.json();msg.textContent=xs.length?'':'No pending requests.';
+ xs.forEach(a=>{const tr=document.createElement('tr');[a.id,a.action,JSON.stringify(a.args),a.requested_by].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  const td=document.createElement('td');[['Approve',true,''],['Reject',false,'secondary']].forEach(([l,ok,c])=>{const b=document.createElement('button');b.textContent=l;b.className=c;b.style.marginRight='6px';
+   b.onclick=async()=>{const r=await fetch('/api/approvals/'+a.id,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({approve:ok})});const x=await r.json();msg.textContent=r.ok?`${a.id}: ${x.status}`:`${a.id}: ${x.detail}`;load()};td.appendChild(b)});
+  tr.appendChild(td);rows.appendChild(tr)})}
+fetch('/api/demo-users').then(r=>r.json()).then(us=>{us.filter(u=>u.approver).forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=`${u.name} (${u.id}, ${u.role})`;who.appendChild(o)});login()});
+who.onchange=login;
+</script></body></html>
