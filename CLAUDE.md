@@ -24,6 +24,8 @@ Context for an AI coding agent working in this repository. This repository is se
 - Atlas app (2.5): `deploy/atlas/start-atlas.sh` / `stop-atlas.sh` (ITSM :8704, approvals :8705, app :8700; needs
   ATLAS_SESSION_SECRET + ATLAS_APPROVER_KEY in secrets.env). Each chat turn is paid; the app runs under
   `ATLAS_RUN_CAP_USD` (default $0.25). Live demo: `python scripts/demo_2_5.py` (PM approval).
+- Workers (2.6): `python -m atlas.workers triage poll|backlog|collect` and `incident summarise|batch|collect`; every
+  paid command requires `--cap USD`. W4 baseline goes through Message Batches (ADR-017).
 - Gateway: `atlas.gateway.gateway.Gateway().complete(LLMRequest(...))`; `python -m atlas.gateway estimate|status`.
   Any live call spends real money: PM approval of the written estimate first. Paid runs go through a `RunGuard`
   (per-run cap + halt-on-error, ADR-016) and record fixtures in `tests/fixtures/live/`; first run: `scripts/live_first_calls.py`.
