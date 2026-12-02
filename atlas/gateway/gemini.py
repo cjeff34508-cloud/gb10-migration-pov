@@ -1,0 +1,84 @@
+"""Gemini adapter (W2 only, ADR-009): Google's OpenAI-compatible chat endpoint with a JSON schema response format.
+
+The same endpoint already served the free-tier data generation in step 2.1, so the request shape is proven on this
+key. Free tier, synthetic data only. Text-only requests: no tools, no images.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+
+from atlas.gateway.types import LLMRequest, LLMResponse, Refused, Truncated
+
+URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
+
+def _http(url: str, body: bytes, headers: dict, timeout: float) -> tuple[int, bytes]:
+    req = urllib.request.Request(url, body, headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def _text(content) -> str:
+    if isinstance(content, str):
+        return content
+    return "".join(b.get("text", "") for b in content if b.get("type") == "text")
+
+
+class GeminiAdapter:
+    def __init__(self, transport=_http, key: str | None = None):
+        self.transport = transport
+        self._key = key
+
+    def key(self) -> str:
+        if self._key is None:
+            from atlas.gen.client import secret
+
+            self._key = secret("GEMINI_API_KEY")
+        if not self._key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+        return self._key
+
+    def build_body(self, req: LLMRequest, model: str) -> dict:
+        if req.tools:
+            raise ValueError("the Gemini adapter serves W2 (no tools)")
+        msgs = [{"role": "system", "content": req.system}] if req.system else []
+        msgs += [{"role": m["role"], "content": _text(m["content"])} for m in req.messages]
+        body = {"model": model, "messages": msgs, "max_tokens": req.max_tokens, "temperature": 0}
+        if req.schema:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "out", "strict": True, "schema": req.schema},
+            }
+        return body
+
+    def complete(self, req: LLMRequest, model: str) -> LLMResponse:
+        body = json.dumps(self.build_body(req, model)).encode()
+        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.key()}"}
+        t = time.monotonic()
+        status, raw = self.transport(URL, body, headers, 120.0)
+        if status != 200:
+            raise RuntimeError(f"Gemini HTTP {status}: {raw[:200].decode('utf-8', 'replace')}")
+        d = json.loads(raw)
+        ch = d["choices"][0]
+        u = d.get("usage") or {}
+        usage = {
+            "input_tokens": u.get("prompt_tokens", 0),
+            "output_tokens": u.get("completion_tokens", 0),
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+        }
+        if ch.get("finish_reason") == "length":
+            raise Truncated(f"{model} hit max_tokens", usage, model)
+        if ch.get("finish_reason") in ("content_filter", "safety"):
+            raise Refused(f"{model} refused", usage, model)
+        text = ch["message"].get("content") or ""
+        r = LLMResponse(text, [], "end_turn", d.get("model", model), usage, [{"type": "text", "text": text}])
+        r.latency_ms = round((time.monotonic() - t) * 1000, 1)
+        return r

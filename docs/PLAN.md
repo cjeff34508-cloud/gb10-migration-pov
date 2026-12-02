@@ -4,7 +4,7 @@
 **Governance rule:** work stops at every checkpoint (CP). Nothing proceeds until the PM records approval in
 `docs/checkpoints/CP-<n>.md`. Each CP from CP-2 onward ends with a git tag `cp-<n>` so any later CP can be rolled back to.
 **Status (2026-12-01):** ✅ CP-0 · ✅ CP-1 · ▶ **Phase 2: step 2.1 DONE** (dataset generated and validated, $0) → ✅ **PM 10% sample review: approved as is**
-→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ⏳ PM go-ahead for steps 2.3–2.6, then CP-2.
+→ ✅ **step 2.2 (W6 knowledge pipeline) done**: S20 21–30 s · S21 28 s GPU / 28.2 min CPU · S22 98.0% (provisional) · S23 31 s, 0 leaks ([report](RESULTS/w6-pipeline-2026-12-01.md)) → ✅ **steps 2.3–2.4 done** (mock-tested, $0; [report](RESULTS/steps-2.3-2.4-2026-12-01.md)) → ⏸ **PM hold**: next is the first live Claude step (estimate $0.61); 2.5–2.6 and CP-2 not started.
 
 ## Decision log (summary)
 | Date | Decision |
@@ -21,6 +21,7 @@
 | 2026-12-01 | Step 2.2 started (PM go-ahead). ADR-013: IT staff directory, SQL-enforced ACL, Kubernetes-only public corpus (Ubuntu docs unlicensed), bf16 CPU embeddings |
 | 2026-12-01 | Step 2.2 done, $0: S20/S21/S22/S23 all within target (S21 after fixing a 52-min first run; S22 provisional) |
 | 2026-12-01 | PM (CP-2 prep): public Kubernetes corpus restricted to IT staff; GPU embeddings allowed for full re-indexes in a GPU-free window (ADR-014). Re-measured: re-index 28 s, recall@5 98.0% provisional, S20/S23 unchanged |
+| 2026-12-01 | Steps 2.3–2.4 done ($0, 80 tests, ADR-015). PM: hold after 2.4; next step is the Claude API (live calls, estimate $0.61 / $1.23 with 2× margin) |
 
 ---
 
@@ -205,10 +206,10 @@ Service user `pov` (docker, sudo, linger), box guards installed, git identity an
 | 2.0 ✅ | **Generation pilot (10 min, $0):** generation model + memory watchdog (auto-stop < 15 GiB); parallel sample tickets + KB docs | [`RESULTS/pilot-nemotron-2026-12-01.md`](RESULTS/pilot-nemotron-2026-12-01.md) |
 | 2.1 ✅ | Data generation per ADR-011: KB, tickets, incidents, ITSM seed + `data/DATASHEET.md` | `python -m atlas.gen validate` OK; [`RESULTS/gen-run-2026-12-01.md`](RESULTS/gen-run-2026-12-01.md); ✅ PM 10% sample approved as is |
 | 2.2 ✅ | **W6 knowledge pipeline:** ingest → pgvector (chunking, ACL metadata), incremental upsert on change, full re-index, hybrid retriever | S22 recall@5; S21 re-index time; S20 freshness; ACL test (restricted doc never returned to an employee); S23 revocation |
-| 2.3 | Mock ITSM + approval service + tool schemas, with permission tiers (read / write / privileged) | Unit tests: privileged tool can't execute without an approval token |
-| 2.4 | LLM Gateway v1: Claude + Gemini adapters (caching, batch, tools, JSON schema, thinking, streaming) + audit log + budget cap | Contract tests with mocked APIs (ADR-010) |
-| 2.5 | Atlas orchestrator: W1 chat, W3 agent loop, W5 policy layer; UI with a "served by" badge + approver screen | End-to-end demo script: question → cited answer; ticket opened; MFA reset waits for approval |
-| 2.6 | W2 triage worker (Batch API + 5-min poller), W4 summariser | Batch of 50 tickets returns schema-valid JSON; one 60K-token incident summarised |
+| 2.3 ✅ | Mock ITSM + approval service + tool schemas, with permission tiers (read / write / privileged) | Unit tests: privileged tool can't execute without an approval token |
+| 2.4 ✅ | LLM Gateway v1: Claude + Gemini adapters (caching, batch, tools, JSON schema, thinking, streaming) + audit log + budget cap | Contract tests with mocked APIs (ADR-010) |
+| 2.5 ⏸ | Atlas orchestrator: W1 chat, W3 agent loop, W5 policy layer; UI with a "served by" badge + approver screen | End-to-end demo script: question → cited answer; ticket opened; MFA reset waits for approval |
+| 2.6 ⏸ | W2 triage worker (Batch API + 5-min poller), W4 summariser | Batch of 50 tickets returns schema-valid JSON; one 60K-token incident summarised |
 
 **🔒 CP-2 gate:** Atlas works end to end on Claude (first paid calls need PM approval of a written estimate). The PM watches the demo script.
 
