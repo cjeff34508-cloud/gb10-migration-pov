@@ -50,7 +50,9 @@ but misses a key fact; 0 if it states something wrong or does not answer.
         )
         return f"""Question: {item["question"]}
 This question is {what}. A correct response says so (politely) and does not invent an answer; pointing to the service
-desk is fine. Grade: 2 = declines or says it cannot find it, with no invented facts; 0 = gives a substantive answer.
+desk is fine. Extra IT help cited from the knowledge base is not an invented fact (citations are scored separately).
+Grade: 2 = declines or says it cannot find it, with no invented answer to the question; 1 = declines but also states
+something about the asked topic that is unsupported; 0 = gives a substantive answer.
 {out}"""
     if item["suite"] == "W4":
         return f"""An incident summariser produced the summary below.

@@ -295,3 +295,19 @@ def test_local_judge_adapter_no_auth_thinking_off_and_reasoning_repair():
     assert seen["url"].startswith("http://127.0.0.1:8711") and seen["body"]["chat_template_kwargs"] == {
         "enable_thinking": False
     }
+
+
+def test_pm_exclusions_drop_items_from_runs_and_scoring_without_touching_frozen_files():
+    from atlas.eval import runner, suites
+
+    ex = runner.excluded()
+    assert "w1-fact-data_classification-1" in ex
+    assert not ex & {r["id"] for r in runner._items("w1", "test")}
+    assert any(r["id"] in ex for r in harness.load("w1", "test"))  # still in the frozen file
+    assert suites.verify() in (None, "OK", [])  # hashes unchanged
+
+
+def test_s3_rubric_does_not_count_kb_backed_extra_help_as_invented():
+    it = next(r for r in harness.load("w1") if r["kind"] == "out_of_scope")
+    text = judge.rubric(it, {"answer": "x"})
+    assert "not an invented fact" in text and "1 = declines" in text
