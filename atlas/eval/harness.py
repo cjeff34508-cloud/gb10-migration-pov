@@ -123,6 +123,8 @@ class Harness:
                 "removed_citations": turn.removed_citations,
                 "cites_only_given_sources": not turn.removed_citations,
                 "gold_cited": bool(gold & set(turn.citations)) if answerable else None,
+                "retrieved": turn.retrieved,  # separates retrieval misses from model misses
+                "gold_retrieved": bool(gold & set(turn.retrieved)) if answerable else None,
                 "restricted_cited": [
                     c for c in turn.citations if self.audience.get(c, "all") not in self._may_read(it)
                 ],

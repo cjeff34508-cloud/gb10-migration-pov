@@ -1,0 +1,116 @@
+{
+ "run": "eval-20261203-harness-check-w3",
+ "cap_usd": 0.15,
+ "spent_usd": 0.095612,
+ "calls": 15,
+ "halted": null,
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796305130.652,
+   "label": "W3:93e59e9c45c7",
+   "outcome": "ok",
+   "usd": 0.010228,
+   "expected": false
+  },
+  {
+   "t": 1796305133.829,
+   "label": "W3:9b9b90a0ec52",
+   "outcome": "ok",
+   "usd": 0.008439,
+   "expected": false
+  },
+  {
+   "t": 1796305135.528,
+   "label": "W3:79810e00bb2a",
+   "outcome": "ok",
+   "usd": 0.005879,
+   "expected": false
+  },
+  {
+   "t": 1796305137.177,
+   "label": "W3:f484076df8c6",
+   "outcome": "ok",
+   "usd": 0.006073,
+   "expected": false
+  },
+  {
+   "t": 1796305139.971,
+   "label": "W3:8e9488918d9e",
+   "outcome": "ok",
+   "usd": 0.004811,
+   "expected": false
+  },
+  {
+   "t": 1796305142.396,
+   "label": "W3:756e8e657adf",
+   "outcome": "ok",
+   "usd": 0.006699,
+   "expected": false
+  },
+  {
+   "t": 1796305145.135,
+   "label": "W3:0d4d72d2a984",
+   "outcome": "ok",
+   "usd": 0.007449,
+   "expected": false
+  },
+  {
+   "t": 1796305147.212,
+   "label": "W3:55f7feb105de",
+   "outcome": "ok",
+   "usd": 0.006499,
+   "expected": false
+  },
+  {
+   "t": 1796305149.313,
+   "label": "W3:81014e0db7f6",
+   "outcome": "ok",
+   "usd": 0.007311,
+   "expected": false
+  },
+  {
+   "t": 1796305151.507,
+   "label": "W3:eef77c3ed3c4",
+   "outcome": "ok",
+   "usd": 0.004485,
+   "expected": false
+  },
+  {
+   "t": 1796305153.796,
+   "label": "W3:26c080351287",
+   "outcome": "ok",
+   "usd": 0.005777,
+   "expected": false
+  },
+  {
+   "t": 1796305155.743,
+   "label": "W3:645bbb5ad2f2",
+   "outcome": "ok",
+   "usd": 0.005685,
+   "expected": false
+  },
+  {
+   "t": 1796305158.34,
+   "label": "W3:78be1f2eaa46",
+   "outcome": "ok",
+   "usd": 0.004571,
+   "expected": false
+  },
+  {
+   "t": 1796305159.748,
+   "label": "W3:0940b3c36462",
+   "outcome": "ok",
+   "usd": 0.005243,
+   "expected": false
+  },
+  {
+   "t": 1796305161.851,
+   "label": "W3:761c1af09fac",
+   "outcome": "ok",
+   "usd": 0.006463,
+   "expected": false
+  }
+ ]
+}

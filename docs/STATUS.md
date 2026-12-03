@@ -1,6 +1,6 @@
-# Status: suites frozen; step 3.2 built ($0); next: live harness check, then the 3.3 baseline
+# Status: live harness check passed; judges validated on 10 items; next: the 3.3 baseline
 
-**Point in time:** 3 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
+**Point in time:** 3 December 2026 · **Spend:** Claude **$1.3278** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
 > **Now:** CP-2 approved (tag `cp-2`). Phase 3.1 suites are built in draft. The PM's offline work (priority review,
 > 40 Gemini-written items, a code review) is filed under `data/review/` and its fixes are applied on branch
@@ -9,7 +9,12 @@
 > (ADR-020), split Claude/Gemini judging (ADR-021), redaction formats, KB text fixes (re-indexed on CPU).
 > **Done 2026-12-03:** branch approved and merged; W2 proposals approved (all L, all C, R P3 to P2) and applied.
 > **Suites frozen 2026-12-03** (PM approval): 14 files, 866 items, tag `eval-freeze-1`. **Step 3.2 built at $0** ([report](RESULTS/step-3.2-2026-12-03.md)): harness, split judges, metrics, CLI; 154 tests.
-> **Next (PM):** a ≈$0.50 live harness check, then the 3.3 baseline (written estimate $36.09 for 3 repeats). No paid calls or GPU use since the pause.
+> **Live harness check 2026-12-03** (PM cap raised to $5.00; spent $0.49; [report](RESULTS/live-harness-check-2026-12-03.md)): all five
+> workloads ran on the real API; six harness defects found and fixed. **ADR-024 (PM):** Gemini 3.8 Flash unavailable, so the second
+> judge of record is Nemotron on the GB10 and Gemini 3.5 Flash-Lite is a check judge. PM approved the S3 rubric fix and excluded
+> `w1-fact-data_classification-1` (`data/eval/exclusions.json`; frozen files untouched); after both, the three judges agree on 10/10.
+> Nemotron (`pov-gen-nemotron`, 127.0.0.1:8711) is left **running** for judging (PM).
+> **Next (PM):** the 3.3 baseline (written estimate $36.09 for 3 repeats; the Claude judge share is unchanged).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

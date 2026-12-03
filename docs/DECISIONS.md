@@ -284,3 +284,17 @@ once after; not tuned further): W3 35/36, W1 109/158 (misroutes are W1→W3, the
 keeps a conversation on W3 until it is executed or rejected, even across turns without tool calls.
 **Consequence:** the Claude baseline calls each workload directly; router accuracy is reported as its own metric, so
 routing errors do not contaminate per-workload quality.
+
+## ADR-024 — Second judge: Nemotron on the GB10 (of record) + Gemini Flash-Lite (check judge)
+**Status:** Accepted (PM, 2026-12-03). Amends ADR-021.
+**Context:** In the live harness check (2026-12-03), `gemini-3.8-flash` returned HTTP 503 "high demand" or timed out
+on every call for hours, even with backoff retries; the free-tier daily quota (~250–300 calls) would also have spread
+the baseline's ~340 Gemini judgments over 2+ days.
+**Decision:** The second judge of record is **Nemotron 3.5 Lightning on the GB10** (`deploy/gen-model/start-nemotron.sh`,
+127.0.0.1:8711, thinking off): free, local, no quota, pinned weights. The ADR-021 assignment, 30-item overlap, PM blind
+scoring and the > 15% stop rule are unchanged, with Nemotron in Gemini's place. **Gemini 3.5 Flash-Lite** re-judges every
+item Nemotron judges as a **check judge**: reported (`check_vs_nemotron`, `check_vs_claude_overlap`), never counted.
+**Consequences:** (1) Nemotron authored ~70% of the gold material; the overlap and the PM's blind scores must show it
+grades fairly, and results are reported per judge. (2) During Phase 4 the GPU holds the model under test (one-model
+rule), so GB10 runs are judged after the run, with a model swap. (3) Each judge runs under its own RunGuard, so a free
+judge's outage cannot halt the paid Claude half.

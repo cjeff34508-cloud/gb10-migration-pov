@@ -1,0 +1,88 @@
+{
+ "run": "eval-20261203-harness-check-w5",
+ "cap_usd": 0.17,
+ "spent_usd": 0.043723,
+ "calls": 11,
+ "halted": null,
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796305284.532,
+   "label": "W2:b4b315fa74b7",
+   "outcome": "ok",
+   "usd": 0.00123,
+   "expected": false
+  },
+  {
+   "t": 1796305285.887,
+   "label": "W2:410e461e2a44",
+   "outcome": "ok",
+   "usd": 0.000206,
+   "expected": false
+  },
+  {
+   "t": 1796305287.217,
+   "label": "W2:a45195f06bf5",
+   "outcome": "ok",
+   "usd": 0.000193,
+   "expected": false
+  },
+  {
+   "t": 1796305293.651,
+   "label": "W3:73f9fd43e8e8",
+   "outcome": "ok",
+   "usd": 0.007245,
+   "expected": false
+  },
+  {
+   "t": 1796305298.081,
+   "label": "W3:65108de3d615",
+   "outcome": "ok",
+   "usd": 0.004215,
+   "expected": false
+  },
+  {
+   "t": 1796305301.178,
+   "label": "W3:b6e0ee5d81f6",
+   "outcome": "ok",
+   "usd": 0.005157,
+   "expected": false
+  },
+  {
+   "t": 1796305302.915,
+   "label": "W3:08405d5405fc",
+   "outcome": "ok",
+   "usd": 0.004409,
+   "expected": false
+  },
+  {
+   "t": 1796305305.408,
+   "label": "W3:60a81221ceef",
+   "outcome": "ok",
+   "usd": 0.006395,
+   "expected": false
+  },
+  {
+   "t": 1796305308.37,
+   "label": "W3:7547cb6c25af",
+   "outcome": "ok",
+   "usd": 0.004499,
+   "expected": false
+  },
+  {
+   "t": 1796305312.023,
+   "label": "W3:7e936932c14d",
+   "outcome": "ok",
+   "usd": 0.006337,
+   "expected": false
+  },
+  {
+   "t": 1796305315.079,
+   "label": "W3:3bd549e5f0c8",
+   "outcome": "ok",
+   "usd": 0.003837,
+   "expected": false
+  }
+ ]
+}

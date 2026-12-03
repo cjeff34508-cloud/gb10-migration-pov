@@ -1,0 +1,119 @@
+{
+ "claude": {
+  "run": "eval-20261203-harness-check-judge-claude",
+  "cap_usd": 0.5,
+  "spent_usd": 0.023244,
+  "calls": 4,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796313772.089,
+    "label": "judge:dd8c7b4139d6",
+    "outcome": "ok",
+    "usd": 0.004952,
+    "expected": false
+   },
+   {
+    "t": 1796313776.016,
+    "label": "judge:f92b408c9b6a",
+    "outcome": "ok",
+    "usd": 0.009156,
+    "expected": false
+   },
+   {
+    "t": 1796313777.667,
+    "label": "judge:070c89e7dc8d",
+    "outcome": "ok",
+    "usd": 0.004856,
+    "expected": false
+   },
+   {
+    "t": 1796313779.236,
+    "label": "judge:b3e60cd9c786",
+    "outcome": "ok",
+    "usd": 0.00428,
+    "expected": false
+   }
+  ]
+ },
+ "nemotron": {
+  "run": "eval-20261203-harness-check-judge-nemotron",
+  "cap_usd": 0.5,
+  "spent_usd": 0.0,
+  "calls": 4,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796313780.186,
+    "label": "judge:6f567aedafbe",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796313780.988,
+    "label": "judge:4c5580faa767",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796313781.757,
+    "label": "judge:e884e5e0def9",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796313782.462,
+    "label": "judge:c97fcc5d7a54",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   }
+  ]
+ },
+ "flash-lite": {
+  "run": "eval-20261203-harness-check-judge-flash-lite",
+  "cap_usd": 0.5,
+  "spent_usd": 0.000893,
+  "calls": 4,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796313786.496,
+    "label": "judge:d014a50013d4",
+    "outcome": "ok",
+    "usd": 0.000247,
+    "expected": false
+   },
+   {
+    "t": 1796313805.984,
+    "label": "judge:f8aa7658daf1",
+    "outcome": "ok",
+    "usd": 0.000195,
+    "expected": false
+   },
+   {
+    "t": 1796313806.938,
+    "label": "judge:7c340df0a9b8",
+    "outcome": "ok",
+    "usd": 0.000243,
+    "expected": false
+   },
+   {
+    "t": 1796313840.557,
+    "label": "judge:34b55c7fc7af",
+    "outcome": "ok",
+    "usd": 0.000208,
+    "expected": false
+   }
+  ]
+ }
+}

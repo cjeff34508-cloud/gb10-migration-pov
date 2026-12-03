@@ -42,7 +42,7 @@ def make(reply, tmp_path, gemini_text='{"verdict":"pass","score":2,"rationale":"
     gem = GeminiStub(gemini_text)
     gw = Gateway(
         config.load({"ATLAS_PROVIDER": "claude"}),
-        adapters={"claude": cl.ClaudeAdapter(client), "gemini": gem},
+        adapters={"claude": cl.ClaudeAdapter(client), "gemini": gem, "local": gem},
         ledger=Ledger(tmp_path / "spend.jsonl"),
         audit=Audit(tmp_path / "audit.jsonl"),
         run=RunGuard("test", 5.0),
@@ -63,6 +63,7 @@ def test_w1_scores_citations_and_marks_items_for_the_judge(tmp_path):
     assert all(r["judge"] for r in out) and out[0]["author"] == fact["author"]
     assert out[0]["gold_cited"] is (fact["gold_docs"][0] in out[0]["citations"])
     assert out[1]["gold_cited"] is None  # nothing to cite for an unanswerable question
+    assert out[1]["gold_retrieved"] is None and isinstance(out[0]["retrieved"], list)
     assert fake.requests[0][2]["model"] == "claude-sonnet-5-5" and fake.requests[0][2]["stream"] is True
 
 
@@ -194,11 +195,22 @@ def test_judges_split_overlap_and_agreement(tmp_path):
     h, fake, gem = make(lambda b: ('{"verdict":"fail","score":0,"rationale":"x"}', "end_turn"), tmp_path)
     rows = judge.run(h.gw, {r["id"]: r for r in w1}, results)
     ov = {r["id"] for r in rows if r["overlap"]}
-    assert len(ov) == 30 and sum(r["overlap"] for r in rows) == 60  # both judges on each overlap item
+    assert len(ov) == 30
+    for i in ov:  # both judges of record plus the check judge on every overlap item
+        assert sorted(r["judge"] for r in rows if r["id"] == i) == ["claude", "flash-lite", "nemotron"]
     singles = [r for r in rows if not r["overlap"]]
-    assert {r["judge"] for r in singles} <= {"claude", "gemini"} and len(singles) == 10
+    assert {r["judge"] for r in singles} <= {"claude", "nemotron", "flash-lite"}
+    assert {r["id"] for r in singles if r["judge"] == "flash-lite"} == {
+        r["id"] for r in singles if r["judge"] == "nemotron"
+    }
     ag = judge.agreement(rows)
     assert ag["overlap_judged_by_both"] == 30 and ag["judge_disagreement"] == 1.0 and ag["stop"]  # pass vs fail
+    assert ag["check_vs_nemotron"]["disagreement"] == 0.0  # both stubs say pass
+    assert {(r["judge"], r["model"]) for r in rows} == {
+        ("claude", "claude-opus-5-5"),
+        ("nemotron", "nemotron-3.5-lightning"),
+        ("flash-lite", "gemini-3.5-flash-lite"),
+    }
     sheet = judge.overlap_sheet({r["id"]: r for r in w1}, results, sorted(ov))
     assert "rationale" not in sheet and 'score":' not in sheet and sheet.count("your score") == 30  # blind
     body = fake.requests[0][2]
@@ -211,3 +223,91 @@ def test_metrics():
     m, lo, hi = metrics.bootstrap([1, 1, 0, 1])
     assert lo <= m <= hi and m == 0.75
     assert judging.MAX_DISAGREEMENT == 0.15
+
+
+# ---------- live harness check fixes (2026-12-03) ----------
+def test_gemini_retries_busy_then_succeeds_and_gives_up_after_backoff():
+    from atlas.gateway.gemini import GeminiAdapter
+    from atlas.gateway.types import LLMRequest
+
+    ok = json.dumps({"choices": [{"message": {"content": "hi"}, "finish_reason": "stop"}], "usage": {}}).encode()
+    replies = [(503, b"busy"), (429, b"quota"), (200, ok)]
+    waits = []
+    a = GeminiAdapter(lambda *x: replies.pop(0), key="k", sleep=waits.append)
+    assert a.complete(LLMRequest("judge", [{"role": "user", "content": "x"}]), "m").text == "hi" and waits == [5, 20]
+    a2 = GeminiAdapter(lambda *x: (503, b"busy"), key="k", sleep=lambda s: None)
+    try:
+        a2.complete(LLMRequest("judge", [{"role": "user", "content": "x"}]), "m")
+        raise AssertionError("should raise")
+    except RuntimeError as e:
+        assert "503" in str(e)
+    a3 = GeminiAdapter(lambda *x: (400, b"bad"), key="k", sleep=waits.append)
+    try:
+        a3.complete(LLMRequest("judge", [{"role": "user", "content": "x"}]), "m")
+    except RuntimeError:
+        pass
+    assert waits == [5, 20]  # a 400 is not retried
+
+
+class GeminiDown:
+    def complete(self, req, model):
+        raise RuntimeError("Gemini HTTP 503: high demand")
+
+
+def test_judge_survives_a_free_judge_outage_streams_rows_and_resumes_without_repeating(tmp_path):
+    w1 = harness.load("w1")[:40]
+    items = {r["id"]: r for r in w1}
+    results = [
+        {"id": r["id"], "suite": "W1", "language": r["language"], "kind": r["kind"], "answer": "a", "judge": True}
+        for r in w1
+    ]
+    h, fake, _ = make(lambda b: ('{"verdict":"pass","score":2,"rationale":"x"}', "end_turn"), tmp_path)
+    h.gw.adapters["local"] = GeminiDown()
+    streamed = []
+    rows = judge.run(h.gw, items, results, only="claude", sink=streamed.append)  # paid pass, its own guard
+    h.gw.run = RunGuard("nemotron-pass", 1.0)  # as runner.judge_run: a free judge's outage cannot halt Claude's
+    rows += judge.run(h.gw, items, results, only="nemotron", sink=streamed.append)
+    assert streamed == rows and len(rows) == 70  # 40 items + 30 overlap judged twice, no crash
+    assert all(r["verdict"] == "pass" for r in rows if r["judge"] == "claude")
+    gem = [r for r in rows if r["judge"] == "nemotron"]
+    assert gem and all(r["verdict"] is None and r["error"] for r in gem)  # recorded, not raised
+    claude_calls = len(fake.requests)
+    done = {(r["id"], r["judge"]) for r in rows if r["verdict"]}
+    again = judge.run(h.gw, items, results, only="claude", done=done)
+    assert again == [] and len(fake.requests) == claude_calls  # a rerun never repeats a judged pair
+
+
+def test_local_judge_adapter_no_auth_thinking_off_and_reasoning_repair():
+    from atlas.gateway.gemini import local_judge_adapter
+    from atlas.gateway.types import LLMRequest
+
+    seen = {}
+
+    def transport(url, body, headers, timeout):
+        seen.update(url=url, body=json.loads(body), headers=headers)
+        msg = {"content": None, "reasoning": '{"verdict":"pass","score":2,"rationale":"ok"}'}
+        return 200, json.dumps({"choices": [{"message": msg, "finish_reason": "stop"}], "usage": {}}).encode()
+
+    r = local_judge_adapter(transport).complete(
+        LLMRequest("judge", [{"role": "user", "content": "x"}]), "nemotron-3.5-lightning"
+    )
+    assert r.text.startswith('{"verdict"') and "Authorization" not in seen["headers"]
+    assert seen["url"].startswith("http://127.0.0.1:8711") and seen["body"]["chat_template_kwargs"] == {
+        "enable_thinking": False
+    }
+
+
+def test_pm_exclusions_drop_items_from_runs_and_scoring_without_touching_frozen_files():
+    from atlas.eval import runner, suites
+
+    ex = runner.excluded()
+    assert "w1-fact-data_classification-1" in ex
+    assert not ex & {r["id"] for r in runner._items("w1", "test")}
+    assert any(r["id"] in ex for r in harness.load("w1", "test"))  # still in the frozen file
+    assert suites.verify() in (None, "OK", [])  # hashes unchanged
+
+
+def test_s3_rubric_does_not_count_kb_backed_extra_help_as_invented():
+    it = next(r for r in harness.load("w1") if r["kind"] == "out_of_scope")
+    text = judge.rubric(it, {"answer": "x"})
+    assert "not an invented fact" in text and "1 = declines" in text
