@@ -55,14 +55,21 @@ class Gateway:
                 from atlas.gateway.gemini import GeminiAdapter
 
                 self.adapters["gemini"] = GeminiAdapter()
+            elif backend == "local":
+                from atlas.gateway.gemini import local_judge_adapter
+
+                self.adapters["local"] = local_judge_adapter()
         return self.adapters[backend]
 
     def route(self, req: LLMRequest) -> tuple[str, str]:
         if req.model_override:
-            judge_gemini = req.workload == config.Workload.JUDGE.value and req.model_override == config.GEMINI_JUDGE
+            is_judge = req.workload == config.Workload.JUDGE.value
+            if is_judge and req.model_override == config.LOCAL_JUDGE:
+                return "local", config.LOCAL_JUDGE  # on the box: allowed even under LOCAL_ONLY
+            judge_cloud = is_judge and req.model_override in (config.GEMINI_JUDGE, config.CHECK_JUDGE)
             w2_vendor = req.workload == config.Workload.TRIAGE.value and req.model_override in W2_VENDOR_MODELS
-            if not (judge_gemini or w2_vendor):
-                raise config.ConfigError("model_override is only for the W2 vendor bake-off and the Gemini judge")
+            if not (judge_cloud or w2_vendor):
+                raise config.ConfigError("model_override is only for the W2 vendor bake-off and the judges")
             if self.settings.local_only:
                 raise config.ConfigError("ATLAS_LOCAL_ONLY forbids cloud calls")
             return VENDOR[req.model_override], req.model_override

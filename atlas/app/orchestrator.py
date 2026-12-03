@@ -47,6 +47,7 @@ class Turn:
     tools: list[str] = field(default_factory=list)
     pending_approval: str | None = None
     cache_read_tokens: int = 0
+    retrieved: list[str] = field(default_factory=list)
     error: str | None = None
 
 
@@ -127,6 +128,7 @@ class Orchestrator:
             r.model,
             r.usd,
             calls=1,
+            retrieved=sorted(ids),
             citations=kept,
             removed_citations=removed,
             redactions=n,
