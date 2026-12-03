@@ -9,7 +9,7 @@ import json
 import uuid
 
 from atlas import config
-from atlas.gateway import schemacheck
+from atlas.gateway import egress, schemacheck
 from atlas.gateway.costs import PRICES, VENDOR, Audit, Ledger, cost, worst_case
 from atlas.gateway.runguard import RunGuard
 from atlas.gateway.types import LLMRequest, LLMResponse, SchemaInvalid, StopError, Truncated
@@ -77,7 +77,18 @@ class Gateway:
             return VENDOR[req.model_override], req.model_override
         return self.settings.route(config.Workload(req.workload))
 
-    def _audit(self, rid, req, backend, model, outcome, r: LLMResponse | None = None, batch=False):
+    def _egress(self, backend: str, req: LLMRequest):
+        """(request to send, Redactor or None). Scrubs cloud calls when egress redaction is on (ADR-025); judging is
+        exempt (synthetic evaluation data, graded identically for every run). Raises EgressBlocked before any network."""
+        if (
+            backend in ("claude", "gemini")
+            and self.settings.egress_redact
+            and req.workload != config.Workload.JUDGE.value
+        ):
+            return egress.scrub(req)
+        return req, None
+
+    def _audit(self, rid, req, backend, model, outcome, r: LLMResponse | None = None, batch=False, red=None):
         rec = {
             "id": rid,
             "workload": req.workload,
@@ -90,6 +101,8 @@ class Gateway:
             "schema": bool(req.schema),
             "batch": batch,
         }
+        if red is not None:
+            rec["egress"] = red.summary()
         if r:
             rec.update(
                 served_model=r.model,
@@ -127,6 +140,11 @@ class Gateway:
         priced = model in PRICES
         held = worst_case(model, approx_tokens(req), req.max_tokens) if priced else 0.0
         label = f"{req.workload}:{req.custom_id or rid}"
+        try:
+            sent, red = self._egress(backend, req)
+        except egress.EgressBlocked:
+            self._audit(rid, req, backend, model, "error:EgressBlocked")
+            raise
         if self.run:
             self.run.admit(held, label)  # per-run cap / halted run: raises RunHalted before any network call
         try:
@@ -138,7 +156,9 @@ class Gateway:
             raise
         r = None
         try:
-            r = self._adapter(backend).complete(req, model)
+            r = self._adapter(backend).complete(sent, model)
+            if red is not None:
+                red.response(r)
             self.check_output(req, r)
         except Exception as e:
             billed = cost(model, e.usage) if isinstance(e, StopError) and priced else 0.0
@@ -146,14 +166,14 @@ class Gateway:
                 self.ledger.settle(vendor, held, billed, rid)  # refused/truncated/invalid replies are still billed
             if self.run:
                 self.run.settle(held, billed, self.outcome(e, req), label)
-            self._audit(rid, req, backend, model, f"error:{self.outcome(e, req)}", r)
+            self._audit(rid, req, backend, model, f"error:{self.outcome(e, req)}", r, red=red)
             raise
         r.usd = cost(model, r.usage) if priced else 0.0
         if priced and self.ledger.settle(vendor, held, r.usd, rid):
             self.warnings.append(f"{vendor} spend passed the warning threshold")
         if self.run:
             self.run.settle(held, r.usd, "ok", label)
-        self._audit(rid, req, backend, model, "ok", r)
+        self._audit(rid, req, backend, model, "ok", r, red=red)
         return r
 
     # ---- batch (Claude Message Batches) ----
@@ -164,6 +184,9 @@ class Gateway:
                 "a batch must target one model: Claude (Message Batches) or the GB10 (offline batch)"
             )
         priced = model in PRICES
+        scrubbed = [self._egress(backend, r) for r in reqs]  # EgressBlocked here: nothing sent, nothing reserved
+        reds = {r.custom_id: red for r, (_, red) in zip(reqs, scrubbed, strict=True) if red is not None}
+        reqs_out = [s for s, _ in scrubbed]
         held = sum(worst_case(model, approx_tokens(r), r.max_tokens, batch=True) for r in reqs) if priced else 0.0
         if self.run:
             self.run.admit(held, f"batch of {len(reqs)}")
@@ -175,17 +198,20 @@ class Gateway:
                 self.run.release(held)
             raise
         try:
-            bid = self._adapter(backend).submit_batch(reqs, model)
+            bid = self._adapter(backend).submit_batch(reqs_out, model)
         except Exception as e:
             if priced:
                 self.ledger.settle("claude", held, 0.0, "batch-submit-failed")
             if self.run:
                 self.run.settle(held, 0.0, type(e).__name__, "batch-submit")
             raise
+        if reds:
+            egress.save_maps(bid, reds)
         self.audit.write(
             {
                 "id": bid,
                 "event": "batch_submitted",
+                "egress_redacted_items": len(reds),
                 "model": model,
                 "requests": len(reqs),
                 "held_usd": round(held, 4),
@@ -202,6 +228,10 @@ class Gateway:
         if st["status"] != "ended":
             return {"status": st}
         results = ad.batch_results(batch_id)
+        reds = egress.load_maps(batch_id)
+        for cid, res in results.items():
+            if isinstance(res, LLMResponse) and cid in reds:
+                reds[cid].response(res)
         by_id = {r.custom_id: r for r in reqs or []}
         total = 0.0
         for cid, res in list(results.items()):

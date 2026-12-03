@@ -1,0 +1,43 @@
+# Egress PII redaction (S14) — 3 December 2026
+
+PM decision 2026-12-03: build egress redaction before Phase 4 (ADR-025). $0: no paid calls, no GPU.
+Code: `atlas/gateway/egress.py`, wired into `atlas/gateway/gateway.py`. Check: `scripts/egress_check.py`
+(raw numbers in `egress-check-2026-12-03.json`). Tests: `tests/test_egress.py`.
+
+## How it works
+1. **Scrub** every call leaving the box (Claude, Gemini; sync and batch): names, emails, phones and badge ids become
+   placeholders such as `[PERSON-1]`, stable across the turns of a tool loop. Sources: the 664-person directory
+   (accent-tolerant, so "Díaz" matches "Diaz") and the email/phone/badge patterns, for values not in the directory.
+   Internal ids (U00001, ATL-00001, INC-…) stay: the tools need them and they identify no one outside Halcyon.
+2. **Verify**: the scrubbed payload is searched for every directory value and the patterns. Any hit **blocks the call
+   before the network**. S14 is enforced by code, not by hope.
+3. **Restore**: replies and tool-call arguments get the real values back, on the box, so answers and tools still work.
+
+On by default in `gb10` and `hybrid` mode; off in `claude` mode (the measured current state). Judging is exempt.
+
+## Measured on the whole dataset (real outbound requests, as Atlas would build them)
+| Workload | Requests | With PII | Replaced | Blocked | Restore mismatches |
+|---|---|---|---|---|---|
+| W2 tickets | 2,000 | 1,449 | 1,375 names · 941 badges · 890 phones | 0 | 0 |
+| W4 incident bundles | 30 | 30 | 864 names | 0 | 0 |
+| W1 KB articles as context | 150 | 79 | 38 emails · 66 phones (the desk's own contacts) | 0 | 0 |
+| W3 directory records (tool results) | 664 | 664 | 1,298 names · 664 emails · 664 badges · 664 phones | 0 | 0 |
+| **Total** | **2,844** | **2,222** | | **0** | **0** |
+
+**Directory PII left after scrubbing: none.** A first pass left "John" (25) and "Mark" (16), which the filter had taken
+for ordinary words; fixed: words seen only inside email addresses no longer count, and a capitalised word-name is
+kept only as a sentence-initial verb ("Mark the ticket as resolved").
+
+## Verification
+- 176 tests pass, 4 skipped (the Postgres tests, passed separately today). 9 new egress tests, through the real
+  gateway and Anthropic SDK with the network mocked: nothing personal on the wire, reply restored, audit records the
+  counts; batches scrubbed and restored from the on-box map (file mode 600); judging exempt; claude mode unchanged;
+  a broken scrubber is blocked by the verifier.
+- Mutation check: disabling the scrub makes 2 tests fail.
+
+## Limits and open items
+1. Personal data that is neither in the directory nor in a known pattern (an unusual phone format, a customer's
+   name) is not caught. The verifier cannot see what it does not know.
+2. **Quality cost not measured yet:** Claude answering with placeholders may do slightly worse (e.g. greeting
+   "[PERSON-1]" before restoration). A small paid check would measure it; PM approval needed.
+3. The hybrid router itself (which workloads go to the cloud, and when) is still step 5.1.

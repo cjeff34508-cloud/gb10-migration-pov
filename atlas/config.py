@@ -61,6 +61,7 @@ class Settings:
     budget_cap_usd: float = 50.0  # PM decision 2026-11-30 (ADR-010)
     budget_warn_usd: float = 40.0
     local_only: bool = False  # kill switch: never call a cloud API
+    egress_redact: bool = False  # scrub personal data from every cloud call (ADR-025); default on in gb10/hybrid
     claude_models: dict[Workload, str] = field(default_factory=lambda: dict(CLAUDE_MODELS))
 
     def route(self, workload: Workload) -> tuple[str, str]:
@@ -97,6 +98,9 @@ def load(env: dict[str, str] | None = None) -> Settings:
         budget_cap_usd=cap,
         budget_warn_usd=warn,
         local_only=_flag(env.get("ATLAS_LOCAL_ONLY")),
+        egress_redact=(
+            _flag(env["ATLAS_EGRESS_REDACT"]) if "ATLAS_EGRESS_REDACT" in env else provider is not Provider.CLAUDE
+        ),
     )
     if settings.local_only and provider is Provider.CLAUDE:
         raise ConfigError("ATLAS_PROVIDER=claude contradicts ATLAS_LOCAL_ONLY=1")
