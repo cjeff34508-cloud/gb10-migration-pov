@@ -1,0 +1,18 @@
+{
+ "run": "eval-baseline-r1-w2-0",
+ "cap_usd": 0.25,
+ "spent_usd": 0.029485,
+ "calls": 1,
+ "halted": null,
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796320352.157,
+   "label": "batch msgbatch_011iYRbciGAAEqpfYFR9zSWz",
+   "outcome": "ok",
+   "usd": 0.029485,
+   "expected": false
+  }
+ ]
+}
