@@ -323,3 +323,13 @@ def test_removed_ticket_is_regenerated_even_if_its_job_id_was_done(tmp_path):
     by_record = runner.Job("J1", "t", "nemotron", "p", val, skip_if_done=False)
     assert runner.run([resumable], bk, tmp_path / "out", tmp_path / "raw", call=call, log=lambda m: None).done == 0
     assert runner.run([by_record], bk, tmp_path / "out", tmp_path / "raw", call=call, log=lambda m: None).done == 1
+
+
+def test_ticket_prompt_never_mentions_other_peoples_awareness():
+    """Regression (2026-12-02 review): the generator phrase "others ... don't know" leaked into ticket text."""
+    import inspect
+
+    from atlas.gen import tickets
+
+    src = inspect.getsource(tickets)
+    assert "don't know that" not in src and "they don't know" not in src

@@ -134,7 +134,7 @@ Runs may use the free tier (synthetic data only, ADR-009), but **the cost model 
 | Activity | Full plan | **Lean option** |
 |---|---|---|
 | Synthetic data generation | Claude Sonnet, ~$15 | **Gemini free, $0.** Also removes the "Claude-written data favours Claude" bias |
-| LLM judging | Claude Opus, ~$36 | **Gemini free (cross-family judge), $0**, validated against PM labels |
+| LLM judging | Claude Opus, ~$36 | **Split: half Claude, half Gemini free, fixed per item; 30-item overlap scored blind by the PM; stop above 15% disagreement (ADR-021)** |
 | Claude baseline | 3 repeats, ~$62 | 3 repeats on W2 (cheap) and W1; **1 repeat** on W3/W4, ~$30 |
 | Cloud latency baseline | ~$15 | Short sample, ~$5 |
 | Development / iteration | ~$60 | ~$20 (cache + small samples) |
@@ -155,7 +155,7 @@ Gemini $10 cap (free tier, expected $0).
 | Phase 5 hybrid escalations | small | ~$5 |
 | **Total** | | **~$40** (~$10 headroom) |
 | **With the baseline on Message Batches (−50%, ADR-010 update)** | | **≈ $30** |
-| Data generation (**Nemotron on GB10** ~70% + Gemini free ~20% + PM ~10%, ADR-011), judging, every test, all development | — | **$0** |
+| Data generation (**Nemotron on GB10** + Gemini free + engineer; no PM-written set, ADR-011 amendment), judging, every test, all development | — | **$0** |
 
 **Six cost controls, layered:**
 1. **PM approval before every paid run**, with a written estimate.
@@ -193,7 +193,7 @@ See [`STAKEHOLDERS.md`](STAKEHOLDERS.md). The PM approves every checkpoint. The 
 ## 7. Risks (top 5; full register in PLAN.md §7)
 1. **W4 (Opus-class) may not reach parity on one local model.** Mitigated by the per-workload decision rule.
 2. **Prompt injection through ticket text triggers a privileged tool.** Approval tokens are enforced in the tool executor, not the prompt; S10 is a hard gate.
-3. **Eval contamination** (Claude-generated data favours Claude). A PM-authored subset is reported separately.
+3. **Eval contamination** (Claude-generated data favours Claude). No item is Claude-written; scores are reported per author group (Nemotron, Gemini, engineer, Gemini PM-slot). There is **no PM-written set** (ADR-011 amendment): the PM's own input is the priority review and the blind overlap judging (ADR-021).
 4. **Unified-memory over-commit hangs the box.** util ≤ 0.6, pinned KV cache, `mem-guard` + `one-model-guard` before every model start.
 5. **Cloud spend.** Gateway-enforced cap.
 

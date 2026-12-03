@@ -1,0 +1,80 @@
+{"text": "How long does a new password have to be?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What's the rule for changing my password, is there an expiry?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How do I set up MFA on a new phone?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Can I use text messages for my MFA codes?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What happens if I type my password wrong too many times?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Who is allowed to use the VPN?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How often do laptops get replaced?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What do I do if I lose my badge?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How do I report a phishing email?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What's the guest Wi-Fi called?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How do I get a shared mailbox?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What are the service desk hours?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What should I do if my scanner won't connect to Wi-Fi?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How do I reboot a Zebra scanner?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What is the data classification for customer shipment data?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How early are accounts made for new hires?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "My laptop is slow, what can I try myself first?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "I'm locked out, how does unlocking work?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Is SMS allowed for MFA?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What printer model do we use for labels?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Explain the steps to reset MFA when I get a new phone.", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Where is the IT portal?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Can warehouse devices use the VPN?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What should I check before calling the desk about my printer?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "¿Cuántos caracteres debe tener la contraseña?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Cómo reporto un correo de phishing?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Qué hago si pierdo mi gafete?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Quién puede usar la VPN?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Cada cuánto cambian las laptops?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Cómo se llama la red Wi-Fi de visitas?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Qué hago si mi escáner no se conecta?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "¿Cuál es el horario de la mesa de ayuda?", "route": "W1", "author": "engineer", "language": "es"}
+{"text": "What is the policy for privileged access?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How do I request software?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What's the extension for the service desk?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Do passwords expire?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "How does the identity check for an MFA reset work?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What's the difference between HLC-OPS and HLC-GUEST?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Can I check my email on my personal phone?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "What is the lockout threshold?", "route": "W1", "author": "engineer", "language": "en"}
+{"text": "Please reset my MFA, I have a new phone.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Unlock my account please.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "I'm locked out, can you unlock me?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Open a ticket for my broken monitor.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Can you raise a ticket: my keyboard stopped working.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Is the VPN down right now?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Is WMS having problems at the moment?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Are there any outages going on?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Check if SSO is working right now.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Which laptop is registered to me?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "What devices do I have assigned?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Add a note to ATL-00001 that it started after the update.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "What's the status of my ticket ATL-00002?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Give me access to WMS-Admins for 4 hours.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Add me to the ERP-Finance group.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Anything down right now? My systems are slow.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Is the label printing service up?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Can you check whether the warehouse Wi-Fi has an outage?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Please log a ticket, Outlook keeps crashing.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "My scanner is dead, open a ticket and tell me if Wi-Fi is down.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Reset my password? No wait, reset my MFA.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "The dispatch system won't load, is it down for everyone?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Restablece mi MFA por favor, tengo teléfono nuevo.", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "Desbloquea mi cuenta, por favor.", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "¿Está caída la VPN?", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "Ábreme un ticket, mi monitor no prende.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "¿Hay alguna falla general ahorita?", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "¿Qué laptop tengo asignada?", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "Agrega una nota a mi ticket ATL-00003.", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "¿El WMS está fallando en este momento?", "route": "W3", "author": "engineer", "language": "es"}
+{"text": "Can you look up my account details?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Close my ticket ATL-00004, it's fixed.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Mark ATL-00005 as resolved.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Tell me if TMS is up right now.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Has the SSO outage been fixed yet?", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "I need my MFA reset now.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Unlock the account of my colleague Ana.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Show me which assets are at my site.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "File a request for privileged access for me, 2 hours.", "route": "W3", "author": "engineer", "language": "en"}
+{"text": "Check my account, am I locked?", "route": "W3", "author": "engineer", "language": "en"}

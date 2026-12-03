@@ -59,6 +59,9 @@ def main() -> int:
     apr.post("/api/login", json={"user_id": DESK, "screen": "approver"})
     queue = [a["id"] for a in apr.get("/api/approvals").json()]
     decided = apr.post(f"/api/approvals/{aid}", json={"approve": True}).json() if aid in queue else {}
+    if decided.get("status") == "pending":  # MFA reset: second approval (no manager on file → Identity Team, ADR-022)
+        apr.post("/api/login", json={"user_id": "IT0044", "screen": "approver"})
+        decided = apr.post(f"/api/approvals/{aid}", json={"approve": True}).json()
     rows.append(
         {"step": "approver screen", "pass": before == 1 and decided.get("status") == "approved", "queue": queue}
     )

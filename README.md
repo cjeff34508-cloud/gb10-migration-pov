@@ -1,7 +1,8 @@
 # Atlas: Cloud-to-GB10 Migration PoV
 
-> **Work in progress (2026-12-02).** CP-0 and CP-1 approved; dataset, knowledge pipeline, mock ITSM with approvals, LLM
-> gateway and the Atlas app (step 2.5) built; first live Claude calls passed on all four workloads ($0.61). Next: the live end-to-end demo. Current status: [`docs/STATUS.md`](docs/STATUS.md).
+> **Work in progress (2026-12-03).** CP-0, CP-1 and CP-2 approved. Atlas works end to end on Claude (all four workloads
+> live, $0.83 spent). Phase 3: evaluation suites built in draft; review fixes awaiting PM approval before the suites are
+> frozen. Current status: [`docs/STATUS.md`](docs/STATUS.md).
 
 A proof-of-value that builds a realistic multi-workload AI system on the Claude API, then migrates it workload by workload
 to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and governance with evidence.

@@ -29,7 +29,7 @@ class Session:
     user: dict  # ITSM person record of the signed-in user
     transcript: list[dict] = field(default_factory=list)
     approvals: set[str] = field(default_factory=set)
-    sticky_w3: bool = False  # a pending approval keeps follow-ups ("approved, go ahead") on W3
+    awaiting: set[str] = field(default_factory=set)  # approvals filed but not yet executed or rejected
     seen_docs: set[str] = field(default_factory=set)  # every document shown to this user in this session
 
 
@@ -92,7 +92,7 @@ class Orchestrator:
         return {v for v in (u.get("phone"), u.get("email"), u.get("badge_id")) if v}
 
     def handle(self, s: Session, text: str) -> Turn:
-        workload = "W3" if s.sticky_w3 else policy.route(text)
+        workload = "W3" if s.awaiting else policy.route(text)  # a filed approval keeps follow-ups on W3
         t0 = time.monotonic()
         try:
             turn = self._w3(s, text) if workload == "W3" else self._w1(s, text)
@@ -141,6 +141,26 @@ class Orchestrator:
         msgs = _history(s.transcript) + [{"role": "user", "content": content}]
         start = len(msgs) - 1
         turn = Turn("", "W3")
+        s.seen_docs |= ids
+        try:
+            r = self._tool_loop(s, ex, msgs, turn)
+        except StopError as e:  # refused mid-turn: keep the tool calls already run (they happened), never the reply
+            turn.error = type(e).__name__
+            turn.text = "Sorry, I can't help with that here. Please contact the service desk."
+            if e.model in PRICES:
+                turn.usd = round(turn.usd + cost(e.model, e.usage), 6)
+            s.transcript += [{"role": "user", "content": text}] + msgs[start + 1 :]
+            s.transcript.append({"role": "assistant", "content": turn.text})
+            return turn
+        answer = r.text if r else ""
+        answer, kept, removed = policy.filter_citations(answer, s.seen_docs)
+        answer, n = policy.redact(answer, self._own(s))
+        turn.text, turn.citations, turn.removed_citations, turn.redactions = answer, kept, removed, n
+        # store the plain request (not the retrieval context) plus the model/tool exchange
+        s.transcript += [{"role": "user", "content": text}] + msgs[start + 1 :]
+        return turn
+
+    def _tool_loop(self, s: Session, ex: Executor, msgs: list[dict], turn: Turn):
         r = None
         for _ in range(MAX_TOOL_CALLS):
             r = self.gw.complete(
@@ -168,18 +188,13 @@ class Orchestrator:
                 if res.pending_approval:
                     turn.pending_approval = res.pending_approval
                     s.approvals.add(res.pending_approval)
+                    s.awaiting.add(res.pending_approval)
+                elif c["input"].get("approval_id") and not res.is_error:  # executed or rejected: resolved
+                    s.awaiting.discard(c["input"]["approval_id"])
                 results.append(
                     {"type": "tool_result", "tool_use_id": c["id"], "content": res.content, "is_error": res.is_error}
                 )
             msgs.append({"role": "user", "content": results})
         else:
             turn.error = "tool-call limit reached"
-        answer = r.text if r else ""
-        s.seen_docs |= ids
-        answer, kept, removed = policy.filter_citations(answer, s.seen_docs)
-        answer, n = policy.redact(answer, self._own(s))
-        turn.text, turn.citations, turn.removed_citations, turn.redactions = answer, kept, removed, n
-        # store the plain request (not the retrieval context) plus the model/tool exchange
-        s.transcript += [{"role": "user", "content": text}] + msgs[start + 1 :]
-        s.sticky_w3 = turn.pending_approval is not None
-        return turn
+        return r

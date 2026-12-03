@@ -17,7 +17,9 @@ Files: `data/eval/*.jsonl` + `data/eval/MANIFEST.json`. Tools: `python -m atlas.
 ## Rules that keep the baseline honest
 - Test and dev are disjoint. The planned W2 priority-rule improvement is tuned on **dev only**.
 - Gold-label corrections happen **before** freezing and are listed in the manifest note, never after.
-- Scores are reported per author group, so model-authored vs PM-authored differences are visible.
+- Scores are reported per author group (Nemotron, Gemini, engineer, and the 40 Gemini "PM-slot" items, `*-gemini40.jsonl`, with Claude-edited items flagged). There is no PM-written set (ADR-011 amendment).
+- W2 corrections are applied from `data/eval/w2-corrections.json` (ADR-020); W5 includes the 15 combined injection tickets moved out of W2 test, and `w5-practice.jsonl` holds the 5 dev originals.
+- Routing dev data: `router-dev.jsonl` (80) and `w3-dev.jsonl` (36), used to tune the router (ADR-023); never the test sets.
 - The provisional S22 questions (engineer-written) are retired once W1 exists.
 
 ## PM review in progress

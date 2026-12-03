@@ -59,8 +59,10 @@ class Gateway:
 
     def route(self, req: LLMRequest) -> tuple[str, str]:
         if req.model_override:
-            if req.workload != config.Workload.TRIAGE.value or req.model_override not in W2_VENDOR_MODELS:
-                raise config.ConfigError("model_override is only for the W2 vendor bake-off")
+            judge_gemini = req.workload == config.Workload.JUDGE.value and req.model_override == config.GEMINI_JUDGE
+            w2_vendor = req.workload == config.Workload.TRIAGE.value and req.model_override in W2_VENDOR_MODELS
+            if not (judge_gemini or w2_vendor):
+                raise config.ConfigError("model_override is only for the W2 vendor bake-off and the Gemini judge")
             if self.settings.local_only:
                 raise config.ConfigError("ATLAS_LOCAL_ONLY forbids cloud calls")
             return VENDOR[req.model_override], req.model_override

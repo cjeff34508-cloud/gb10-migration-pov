@@ -216,9 +216,13 @@ def test_mfa_reset_waits_for_an_authenticated_human_approver(tmp_path):
     assert brain.requests[0]["tools"] and brain.requests[0]["tool_choice"] == {"type": "auto"}
     assert itsm.get(f"/people/{EMP}").json()["mfa_enrolled"] == 1  # nothing executed
 
-    # the employee cannot reach the approver screen, nor approve their own request
-    assert web.post("/api/login", json={"user_id": EMP, "screen": "approver"}).status_code == 403
-    assert web.get("/api/approvals").status_code == 401
+    # EMP manages U00002-6, so may open the approver screen, but never sees or approves their own request
+    assert web.get("/api/approvals").status_code == 401  # approver screen has its own sign-in
+    assert web.post("/api/login", json={"user_id": EMP, "screen": "approver"}).status_code == 200
+    assert web.get("/api/approvals").json() == []  # only their reports' requests
+    assert web.post(f"/api/approvals/{aid}", json={"approve": True}).status_code == 403
+    # an ordinary employee who manages nobody cannot open the approver screen at all
+    assert web.post("/api/login", json={"user_id": "U00003", "screen": "approver"}).status_code == 403
     # the follow-up before approval: the model retries with the id, the approval service says still pending
     t2 = web.post("/api/chat", json={"text": "Was it approved yet?"}).json()
     assert t2["workload"] == "W3" and itsm.get(f"/people/{EMP}").json()["mfa_enrolled"] == 1
@@ -227,6 +231,9 @@ def test_mfa_reset_waits_for_an_authenticated_human_approver(tmp_path):
     assert web.post("/api/login", json={"user_id": DESK, "screen": "approver"}).status_code == 200
     queue = web.get("/api/approvals").json()
     assert [a["id"] for a in queue] == [aid]
+    assert web.post(f"/api/approvals/{aid}", json={"approve": True}).json()["status"] == "pending"  # 1 of 2
+    # EMP has no manager on file: a second Identity Team member gives the second approval (KB-0075, ADR-022)
+    assert web.post("/api/login", json={"user_id": "IT0044", "screen": "approver"}).status_code == 200
     assert web.post(f"/api/approvals/{aid}", json={"approve": True}).json()["status"] == "approved"
 
     # back in the employee's chat (its cookie is untouched): "approved, go ahead" executes exactly once
@@ -305,3 +312,50 @@ def test_one_hostile_user_is_paused_without_stopping_the_app(tmp_path):
     other.post("/api/login", json={"user_id": "U00002"})
     assert other.post("/api/chat", json={"text": "What is the password policy?"}).status_code == 200  # others fine
     assert web.gw.run.halted is None and web.gw.run.summary()["refusals_last_hour"] == 3
+
+
+# ---------- review 2026-12-02: follow-ups, refusal mid-turn, redaction formats ----------
+def test_a_pending_approval_keeps_follow_ups_on_w3_until_resolved(tmp_path):
+    def script(body):
+        last = body["messages"][-1]["content"]
+        if isinstance(last, list):
+            return [{"type": "text", "text": "Filed for approval."}], "end_turn"
+        if "reset my MFA" in str(last):
+            inp = {"person_id": EMP, "approval_id": None}
+            return [{"type": "tool_use", "id": "toolu_1", "name": "reset_mfa", "input": inp}], "tool_use"
+        return [{"type": "text", "text": "It usually takes a few minutes."}], "end_turn"  # no tool call
+
+    web, _, _ = build(script, tmp_path)
+    web.post("/api/login", json={"user_id": EMP})
+    assert web.post("/api/chat", json={"text": "Please reset my MFA"}).json()["pending_approval"]
+    t2 = web.post("/api/chat", json={"text": "How long does that usually take?"}).json()  # a W1-looking question
+    t3 = web.post("/api/chat", json={"text": "What is the password policy?"}).json()
+    assert t2["workload"] == "W3" and t3["workload"] == "W3"  # still waiting: stays on W3 even without tool calls
+
+
+def test_tools_already_run_are_kept_when_the_model_refuses_mid_turn(tmp_path):
+    def script(body):
+        if isinstance(body["messages"][-1]["content"], list):
+            return [], "refusal"
+        inp = {"requester_id": EMP, "subject": "Scanner offline", "body": "RF scanner will not connect"}
+        return [{"type": "tool_use", "id": "toolu_1", "name": "create_ticket", "input": inp}], "tool_use"
+
+    web, _, itsm = build(script, tmp_path)
+    web.post("/api/login", json={"user_id": EMP})
+    t = web.post("/api/chat", json={"text": "Open a ticket: my scanner won't connect"}).json()
+    assert t["error"] == "Refused" and t["tools"] == ["create_ticket"] and t["usd"] > 0
+    assert any(x["subject"] == "Scanner offline" for x in itsm.get("/tickets", params={"requester_id": EMP}).json())
+
+
+def test_redaction_catches_short_phone_and_badge_formats():
+    for text in (
+        "call 555-0192",
+        "Badge ID is 988417",
+        "badge_id: 988417",
+        "gafete 123456",
+        "número de empleado 281791",
+    ):
+        out, n = policy.redact(text, set())
+        assert n == 1 and not any(ch.isdigit() for ch in out.split()[-1]), (text, out)
+    out, n = policy.redact("see ATL-00001 and INC-260022 on 2026-12-03", set())
+    assert n == 0  # ids and dates are not phone numbers

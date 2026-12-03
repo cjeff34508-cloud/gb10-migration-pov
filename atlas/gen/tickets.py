@@ -167,8 +167,10 @@ def prompt(batch: list[dict]) -> str:
             "how_bad": s["situation"]["how_bad"],
         }
         if s["duplicate_of"]:
+            # Do not tell the model about other people's awareness: it copied "others don't know" into ~10% of
+            # tickets, which hints at priority and duplicate status (2026-12-02 review; ADR-020).
             spec["what_they_see"] = (
-                s["symptom"] + " (it is happening right now to others too, but they don't know that)"
+                s["symptom"] + " (write only what this person sees and, if natural, that people nearby see the same)"
             )
         if s["pii"]:
             spec["include_personal_details"] = (

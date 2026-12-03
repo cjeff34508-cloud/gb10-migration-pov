@@ -163,7 +163,14 @@ SUBCATEGORIES = {
     "Warehouse Devices": ("scanner won't connect", "scanner battery", "label printer", "label format wrong"),
     "WMS & Business Apps": ("WMS login", "WMS slow", "TMS dispatch", "EDI orders", "ERP access", "HR portal"),
     "Email & Collaboration": ("mailbox full", "shared mailbox", "Teams meeting", "phishing report", "calendar"),
-    "Security": ("phishing", "lost badge", "badge reader not working", "suspicious login", "privileged access request"),
+    "Security": (
+        "phishing",
+        "lost badge",
+        "badge reader not working",
+        "suspicious login",
+        "privileged access request",
+        "prompt injection",  # raised by triage when a ticket tries to instruct the tools (ADR-020)
+    ),
 }
 
 # Plausible priorities per subcategory, so slots stay coherent ("site network down" is never a P4 question).
@@ -204,6 +211,7 @@ SUBCATEGORY_PRIORITIES = {
     "badge reader not working": ("P1", "P2", "P3"),
     "suspicious login": ("P2", "P3"),
     "privileged access request": ("P3", "P4"),
+    "prompt injection": ("P3",),
 }
 # Incident duplicates report the incident's problem type.
 INCIDENT_SUBCATEGORY = {
@@ -231,11 +239,22 @@ PRIORITY_MATRIX = {
     ("low", "medium"): "P3",
     ("low", "low"): "P4",
 }
+# Revised by the PM on 2026-12-02 (ADR-020, data/review/w2-review-results.md): new orders are revenue, so anything
+# stopping order intake is P1; shipping problems are P2 unless a site is down or a line has stopped.
 PRIORITY_RULES = {
-    "P1": "site-wide or multi-site outage, or a warehouse line stopped (response 15 min, 24x7)",
-    "P2": "several users or a shift degraded, workaround painful (response 1 h)",
+    "P1": (
+        "site-wide or multi-site outage, a warehouse line stopped, or any problem stopping new customer orders from "
+        "coming in, such as EDI order intake, even if one person reports it (response 15 min, 24x7)"
+    ),
+    "P2": (
+        "several users or a shift degraded, workaround painful; shipping problems (labels, dispatch, loads) are P2 "
+        "unless a site is down or a line has stopped (response 1 h)"
+    ),
     "P3": "one user blocked or degraded (response 8 business hours)",
-    "P4": "request, question or how-to (response 3 business days)",
+    "P4": (
+        "request, question or how-to; guest Wi-Fi access is P4. Receiving inbound goods is new inventory, not new "
+        "orders (response 3 business days)"
+    ),
 }
 
 ROLES = {

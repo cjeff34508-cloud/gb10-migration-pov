@@ -1,5 +1,10 @@
 """W3 tool catalogue (Claude tool-use schemas, `strict: true`) and the executor that runs tool calls against the ITSM.
 
+Ownership (PM decision 2026-12-02, ADR-022), enforced here, where every tool call is executed, so no prompt can
+bypass it: employees see and change only their own records (person, assets, tickets) and may file privileged requests
+only for themselves; Service Desk and Identity Team staff may look anyone up and work any ticket. Service status and
+open incidents are public. Privileged actions always need approval, for everyone.
+
 Tiers: read · write · privileged. A privileged call never executes directly: the executor files an approval request
 and returns `pending_approval`. Once a human approves, the same call with the `approval_id` fetches the single-use
 token and the ITSM verifies it. The model cannot mint, see or reuse tokens.
@@ -11,6 +16,7 @@ import json
 from dataclasses import dataclass
 
 READ, WRITE, PRIVILEGED = "read", "write", "privileged"
+DESK_TEAMS = {"Service Desk L1", "Identity Team"}  # may act on other people's records (ADR-022)
 
 
 def _obj(props: dict, required: list[str]) -> dict:
@@ -135,6 +141,25 @@ class Executor:
 
     def __init__(self, itsm, approvals, actor: str):
         self.itsm, self.approvals, self.actor = itsm, approvals, actor
+        r = itsm.get(f"/people/{actor}")
+        self.team = r.json().get("team") if r.status_code == 200 else None
+
+    @property
+    def is_desk(self) -> bool:
+        return self.team in DESK_TEAMS
+
+    def _deny(self, what: str) -> ToolResult:
+        return ToolResult(
+            f"not permitted: {what}. Atlas acts only on the signed-in employee's own records.", is_error=True
+        )
+
+    def _own_ticket(self, ticket_id) -> ToolResult | None:
+        if self.is_desk:
+            return None
+        r = self.itsm.get(f"/tickets/{ticket_id}")
+        if r.status_code == 200 and r.json().get("requester_id") != self.actor:
+            return self._deny("this ticket belongs to someone else")
+        return None
 
     def run(self, name: str, args: dict) -> ToolResult:
         if name not in TIER:
@@ -155,12 +180,21 @@ class Executor:
     def _lookup_person(self, email=None, name=None):
         if not (email or name):
             return ToolResult("give email or name", is_error=True)
-        return self._get("/people", email=email, name=name)
+        out = self._get("/people", email=email, name=name)
+        if isinstance(out, list) and not self.is_desk:
+            out = [p for p in out if p["id"] == self.actor]
+            if not out:
+                return self._deny("looking up other people")
+        return out
 
     def _get_person(self, person_id):
+        if person_id != self.actor and not self.is_desk:
+            return self._deny("another person's record")
         return self._get(f"/people/{person_id}")
 
     def _list_assets(self, owner_id=None, site=None):
+        if not self.is_desk and (owner_id != self.actor or site):
+            return self._deny("assets of other people or whole sites")
         return self._get("/assets", owner_id=owner_id, site=site)
 
     def _service_status(self, service_id):
@@ -170,14 +204,20 @@ class Executor:
         return self._get("/incidents", status="open")
 
     def _get_ticket(self, ticket_id):
+        if denied := self._own_ticket(ticket_id):
+            return denied
         return self._get(f"/tickets/{ticket_id}")
 
     # write
     def _create_ticket(self, requester_id, subject, body):
+        if requester_id != self.actor and not self.is_desk:
+            return self._deny("opening a ticket in someone else's name")
         r = self.itsm.post("/tickets", json={"requester_id": requester_id, "subject": subject, "body": body})
         return r.json() if r.status_code == 201 else ToolResult(f"HTTP {r.status_code}: {r.text[:300]}", is_error=True)
 
     def _add_ticket_note(self, ticket_id, note, status=None):
+        if denied := self._own_ticket(ticket_id):
+            return denied
         r = self.itsm.patch(
             f"/tickets/{ticket_id}", json={"note": note, "status": status, "author": f"atlas for {self.actor}"}
         )
@@ -185,6 +225,8 @@ class Executor:
 
     # privileged
     def _privileged(self, action: str, args: dict, approval_id: str | None):
+        if args["person_id"] != self.actor and not self.is_desk:
+            return self._deny("privileged requests for another person (they must ask themselves)")
         args = {**args, "requested_by": self.actor}
         if not approval_id:
             r = self.approvals.post(

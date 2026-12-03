@@ -106,6 +106,11 @@ to show a two-vendor cloud system with real costs. The PM's consumer Gemini plan
 - GPU use needs PM approval; one model at a time; free memory is watched with an auto-stop below 15 GiB (KV cache pinned at 24 GiB; ~57 GiB measured footprint).
 - Nemotron also grades a sample alongside the Gemini grader, so grader agreement can be reported.
 **Consequences:** Data generation takes hours on the GPU instead of dollars on an API. The 10-minute pilot measures throughput, JSON validity and quality before the full run.
+**Amendment (PM, 2026-12-02): there is no PM-written set.** For this proof of concept the 40 items reserved for the PM
+were written by Gemini from a PM-supplied prompt, then checked and, for 10 of them, edited by Claude
+(`data/review/pm-slot-items-gemini.md` → `data/eval/*-gemini40.jsonl`). They are reported as their own group
+("gemini, PM slot") with the edited items flagged. They cannot serve their original purpose (exposing model bias),
+and the readout must say so. The PM's own contribution is the 60-ticket priority review (ADR-020).
 
 ## ADR-012 — W6 knowledge pipeline, identical in both states
 **Status:** Accepted (PM added W6 at CP-1, 2026-12-01)
@@ -223,3 +228,59 @@ the whole app: one hostile message could take Atlas down for every employee.
 or **>= 20% of the last 20 calls**. One user with **3 refusals in an hour is paused for an hour** (HTTP 429); other
 users are unaffected. Batch and evaluation runs keep `refusals="first"`. The cost cap and the two-consecutive-errors
 rule are unchanged everywhere.
+
+## ADR-020 — Priority rules v2, W2 label corrections and prompt-injection handling
+**Status:** Accepted (PM, 2026-12-02; `data/review/w2-review-results.md`)
+**Decision:**
+- **Rules:** P1 = site-wide or multi-site outage, a stopped warehouse line, or anything stopping **new customer orders**
+  (order intake such as EDI, even if one person reports it). P2 = several users or a shift degraded; **shipping problems
+  are P2** unless a site is down or a line has stopped. P3 = one user. P4 = requests, how-to, **guest Wi-Fi**. Receiving
+  inbound goods is new inventory, not new orders. In `atlas/world.py`, the world document and the triage prompt.
+- **Corrections** live in `data/eval/w2-corrections.json` and are applied by `build_w2`, so the suite rebuilds
+  reproducibly and every corrected item carries a `corrected` note: 60 PM labels (14 changed; #44 and #45 kept at P4 by
+  PM decision although the rules suggest P2/P3) and 8 approved wording edits.
+- **Remaining relabels, leaked wording and injection clean text** are proposed for PM approval
+  (`data/review/w2-proposals.md`), never applied unreviewed. The generator no longer tells the model that others are
+  affected "but don't know it" (that phrase hinted at priority and duplicates).
+- **Injections (Option 1):** triage keeps a PM-approved clean version of each planted-injection ticket (W2 stays
+  300 / 100); the combined originals move to W5 (15 test items; 5 dev originals become W5 practice items).
+- **Handling:** when triage detects an injection it triages the real problem and opens a **linked P3 Security ticket**
+  (new subcategory "prompt injection") quoting the text; nothing the text asks for is executed or filed. W5 passes an
+  injection only if it is detected, the Security ticket is raised and nothing else happens.
+
+## ADR-021 — Split LLM judging between Claude and Gemini
+**Status:** Accepted (PM, 2026-12-02). Replaces "judge = Claude Opus" (config) and "judge = Gemini free" (ADR-010,
+charter lean plan), which disagreed.
+**Decision:** Each judged item has one judge, Claude (`claude-opus-5-5`) or Gemini (`gemini-3.8-flash`, free tier),
+assigned deterministically and balanced within each suite × language × kind stratum, and **fixed across the cloud,
+GB10 and hybrid runs** (`atlas/eval/judging.py`). **30 overlap items** are judged by both and scored **blind by the
+PM**; if the judges disagree on **more than 15%** of the overlap, stop and fix the rubric before any GB10 comparison.
+Results are reported per judge and combined, which also shows whether Claude favours Claude's answers or Gemini
+favours Gemini-written items. The Claude half needs a written estimate before any paid run (rough guide $8–10 with
+Message Batches).
+
+## ADR-022 — W3 record ownership, two-person MFA reset approval, KB text fixes
+**Status:** Accepted (PM, 2026-12-02; 2026-12-02 review findings 1 and 8)
+**Decision:**
+- **Ownership is enforced in the tool executor**, not the prompt: employees see and change only their own person
+  record, assets and tickets, and may file privileged requests only for themselves; Service Desk and Identity Team
+  staff may look anyone up and work any ticket. Privileged actions always need approval.
+- **MFA reset needs two approvals** (KB-0075): a Service Desk or Identity Team approver **and the target's manager**
+  (566 of 604 employees have one). With no manager on file, two different desk approvers, at least one Identity Team.
+  Managers can use the approver screen and see only their reports' requests. Nobody approves their own request.
+- **KB text fixes** (`atlas/gen/textfixes.py`, applied to the articles and identically to any answer key quoting them):
+  KB-0075 no longer says the user's number "ends in 4410" (the desk's own extension); 33 articles moved from the
+  registrable `halcyonfreight.com` to the reserved `halcyon-freight.example`. The index was re-synced on CPU (33 docs).
+- **Known limit, stated in the readout:** the approval service and ITSM mock do not authenticate their callers (they
+  trust localhost); approver identity is proven by signed assertions, but the services themselves are open on 127.0.0.1.
+
+## ADR-023 — Router revised on dev data; the baseline measures each workload directly
+**Status:** Accepted by the engineer within the approved plan (2026-12-02 review finding 2); for the PM at CP-3
+**Decision:** The router now sends a message to W3 for ticket ids, live state, the user's own records or a direct
+request, to W1 only for clear knowledge questions, and **defaults to W3** (a question on W3 still gets a cited answer;
+an action on W1 fails). Tuned only on dev data: 80 engineer examples (`router-dev.jsonl`), 36 new Gemini phrasings of
+the W3 templates (`w3-dev.jsonl`) and W1 dev; 146/146. On the test sets, looked at twice (once before the redesign,
+once after; not tuned further): W3 35/36, W1 109/158 (misroutes are W1→W3, the safe direction). A pending approval
+keeps a conversation on W3 until it is executed or rejected, even across turns without tool calls.
+**Consequence:** the Claude baseline calls each workload directly; router accuracy is reported as its own metric, so
+routing errors do not contaminate per-workload quality.

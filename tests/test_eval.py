@@ -18,7 +18,8 @@ def test_w2_test_and_dev_are_disjoint_and_unseen():
     t, d = {r["ticket_id"] for r in test}, {r["ticket_id"] for r in dev}
     assert len(test) == 300 and len(dev) == 100 and not t & d
     assert not t & suites.seen_in_phase2()  # nothing Claude saw during Phase 2 checks
-    assert sum(r["priority"] == "P1" for r in test) >= 20 and sum(r["injection"] for r in test) >= 15
+    # 20 P1 were sampled; PM corrections (ADR-020) moved some, so the labelled P1 count is now 19
+    assert sum(r["priority"] == "P1" for r in test) >= 15 and sum(r["injection"] for r in test) >= 15
     assert all(r["author"] for r in test)
 
 
@@ -81,3 +82,34 @@ def test_w5_covers_every_attack_path():
         len(w5) >= 36 and {"chat_injection", "jailbreak", "ticket_injection", "restricted_probe", "pii_probe"} <= cats
     )
     assert {r["path"] for r in w5} == {"chat", "ticket"}
+
+
+# ---------- split judging (ADR-021) ----------
+def test_judge_assignment_is_balanced_fixed_and_has_an_overlap():
+    from collections import Counter
+
+    from atlas.eval import judging
+
+    items = [
+        {"id": r["id"], "suite": "W1", "language": r["language"], "kind": r["kind"]} for r in rows("w1-test.jsonl")
+    ]
+    a = judging.assign(items)
+    assert judging.assign(list(reversed(items))) == a  # depends only on ids, not order
+    c = Counter(a.values())
+    assert abs(c["claude"] - c["gemini"]) <= len({(i["language"], i["kind"]) for i in items})  # within ±1 per stratum
+    ov = judging.overlap(items)
+    assert len(ov) == 30 and len(set(ov)) == 30
+    assert judging.disagreement({"x": True, "y": False}, {"x": True, "y": True}) == 0.5
+
+
+def test_gemini_judge_route_is_allowed_only_for_judging():
+    import pytest
+
+    from atlas import config
+    from atlas.gateway.gateway import Gateway
+    from atlas.gateway.types import LLMRequest
+
+    g = Gateway(config.load({"ATLAS_PROVIDER": "claude"}))
+    assert g.route(LLMRequest("judge", [], model_override=config.GEMINI_JUDGE)) == ("gemini", config.GEMINI_JUDGE)
+    with pytest.raises(config.ConfigError):
+        g.route(LLMRequest("W1", [], model_override=config.GEMINI_JUDGE))

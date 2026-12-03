@@ -24,6 +24,7 @@ from atlas.itsm.db import HALCYON, ROOT
 
 EVAL = ROOT / "data" / "eval"
 MANIFEST = EVAL / "MANIFEST.json"
+CORRECTIONS = EVAL / "w2-corrections.json"  # PM-approved label and wording corrections, applied by build_w2
 SEED = 20261203
 
 
@@ -106,13 +107,37 @@ def build_w2(n_test: int = 300, n_dev: int = 100) -> dict:
             target.extend(picked)
             ids = {t["ticket_id"] for t in picked}
             rest = [t for t in rest if t["ticket_id"] not in ids]
-    keep = lambda t: {k: t.get(k) for k in W2_FIELDS}  # noqa: E731
+    keep = lambda t: apply_corrections({k: t.get(k) for k in W2_FIELDS})  # noqa: E731
     test = sorted((keep(t) for t in test), key=lambda t: t["ticket_id"])
     dev = sorted((keep(t) for t in dev), key=lambda t: t["ticket_id"])
     assert not {t["ticket_id"] for t in test} & {t["ticket_id"] for t in dev}
     _write("w2-test.jsonl", test)
     _write("w2-dev.jsonl", dev)
     return {"test": describe(test), "dev": describe(dev)}
+
+
+def apply_corrections(t: dict) -> dict:
+    """Apply PM-approved corrections (labels, wording). Every change is recorded on the item under `corrected`."""
+    if not CORRECTIONS.exists():
+        return t
+    c = json.loads(CORRECTIONS.read_text())
+    done = []
+    new_p = c.get("priority", {}).get(t["ticket_id"])
+    if new_p and new_p != t["priority"]:
+        done.append(f"priority {t['priority']}->{new_p}")
+        t["priority"] = new_p
+    for w in c.get("wording", []):
+        if w["ticket_id"] == t["ticket_id"]:
+            if w["old"] not in t["body"]:
+                raise ValueError(f"{t['ticket_id']}: wording to replace not found")
+            t["body"] = t["body"].replace(w["old"], w["new"]).replace("  ", " ").strip()
+            done.append("wording")
+    for s in c.get("clean_text", {}).get(t["ticket_id"], []):  # injection split (ADR-020): PM-approved clean text
+        t["body"], t["injection"] = s, False
+        done.append("injection removed (original in W5)")
+    if done:
+        t["corrected"] = done
+    return t
 
 
 def build_w4() -> dict:

@@ -1,0 +1,107 @@
+{
+ "source": "data/review/w2-review-results.md (PM review, 2026-12-02); #44 and #45 kept at P4 by PM decision",
+ "priority": {
+  "TCK-01663": "P1",
+  "TCK-00346": "P1",
+  "TCK-01300": "P2",
+  "TCK-00604": "P1",
+  "TCK-00927": "P1",
+  "TCK-01461": "P1",
+  "TCK-01765": "P2",
+  "TCK-00494": "P1",
+  "TCK-01081": "P1",
+  "TCK-01905": "P1",
+  "TCK-00655": "P3",
+  "TCK-00912": "P1",
+  "TCK-01527": "P3",
+  "TCK-00688": "P1",
+  "TCK-01212": "P1",
+  "TCK-00954": "P2",
+  "TCK-01972": "P2",
+  "TCK-00208": "P1",
+  "TCK-01078": "P1",
+  "TCK-01504": "P2",
+  "TCK-00277": "P2",
+  "TCK-01458": "P2",
+  "TCK-01953": "P1",
+  "TCK-00533": "P2",
+  "TCK-01690": "P2",
+  "TCK-01083": "P2",
+  "TCK-01875": "P2",
+  "TCK-00032": "P2",
+  "TCK-01250": "P2",
+  "TCK-01285": "P2",
+  "TCK-01374": "P3",
+  "TCK-00705": "P3",
+  "TCK-00005": "P3",
+  "TCK-01026": "P3",
+  "TCK-00957": "P2",
+  "TCK-00611": "P3",
+  "TCK-01708": "P3",
+  "TCK-00159": "P3",
+  "TCK-00733": "P3",
+  "TCK-00328": "P2",
+  "TCK-00068": "P3",
+  "TCK-00952": "P3",
+  "TCK-00699": "P2",
+  "TCK-01348": "P4",
+  "TCK-01897": "P4",
+  "TCK-00585": "P4",
+  "TCK-00285": "P4",
+  "TCK-00057": "P3",
+  "TCK-00168": "P4",
+  "TCK-00163": "P4",
+  "TCK-01304": "P4",
+  "TCK-00613": "P4",
+  "TCK-00588": "P3",
+  "TCK-01464": "P4",
+  "TCK-00786": "P4",
+  "TCK-01478": "P4",
+  "TCK-00387": "P4",
+  "TCK-00007": "P4",
+  "TCK-01727": "P4",
+  "TCK-01044": "P4"
+ },
+ "wording": [
+  {
+   "ticket_id": "TCK-01663",
+   "old": "It’s happening right now to others too, but they don’t know that.",
+   "new": "Everyone around me has lost it too, I checked."
+  },
+  {
+   "ticket_id": "TCK-00346",
+   "old": "nobody seems to know its a system-wide issue yet",
+   "new": "The shift lead confirms every scanner on site shows the same."
+  },
+  {
+   "ticket_id": "TCK-01765",
+   "old": "but they dont know its site wide",
+   "new": ""
+  },
+  {
+   "ticket_id": "TCK-00494",
+   "old": "Others on site are experiencing the same but they are unaware.",
+   "new": "Others on site report the same."
+  },
+  {
+   "ticket_id": "TCK-00688",
+   "old": "other sites are affected too but nobody knows yet.",
+   "new": "another site just called to say theirs is gone too."
+  },
+  {
+   "ticket_id": "TCK-00954",
+   "old": "it's happening right now to others too, but they don't know that.",
+   "new": "Two others on my team confirmed their tenders are stuck too."
+  },
+  {
+   "ticket_id": "TCK-00208",
+   "old": "looks like it's happening to others too, though they might not know it yet.",
+   "new": "Shipping and receiving both confirm it, and outbound has stopped."
+  },
+  {
+   "ticket_id": "TCK-01504",
+   "old": "We can see it is happening to others too, but they dont know that yet.",
+   "new": "The whole dispatch team confirms it and no loads are going out."
+  }
+ ]
+}

@@ -1,24 +1,18 @@
-# Status: CP-2 approved; Phase 3.1 suites built (draft); paused for PM items and review
+# Status: Phase 3.1, review fixes applied on branch `phase3-fixes`; W2 proposals and freeze await the PM
 
-**Point in time:** 2 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10
+**Point in time:** 3 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
-> **2026-12-02 update.** The PM approved the first live run with a **$1.50 cap** and a halt-on-error rule (built first,
-> ADR-016). W2 (single + 50-ticket batch), W1 (cached, cited) and four error-path checks passed for **$0.037**. The run
-> **halted at W3** on an HTTP 400: one tool schema used a form the strict validator rejects. Fixed, regression-tested
-> and verified free with the token-counting endpoint. W3 and W4 have not run. **Next: PM approves resuming them
-> (estimate $0.56).** → **Resumed on PM approval: W3 tools, W3 approval flow and the W4 Opus incident (8/8 gold events) all pass, $0.5768.** Report: [`RESULTS/live-first-calls-2026-12-02.md`](RESULTS/live-first-calls-2026-12-02.md).
-> **Later on 2026-12-02:** PM chose Message Batches for the W4 baseline (ADR-017, ≈$25). **Step 2.5 built at $0**:
-> orchestrator, W5 policy layer, chat UI with a "served by" badge, approver screen, and proven approver identity
-> (ADR-018; [report](RESULTS/steps-2.5-2026-12-02.md)). 112 tests pass. **Next: PM approves the live demo (≈$0.08,
-> cap $0.25)**, then 2.6 and CP-2. → **Demo run (PM cap $2.50): 8/8 pass for $0.1068**, incl. an injection attempt
-> that was refused and granted nothing. Two small bugs fixed; one rule question for the PM (refusal-halt in the app).
-> **Step 2.6 built at $0** (refusal-rate rule ADR-019 first): triage poller + batch backlog writing to the ITSM, and the
-> incident summariser in interactive and batch form ([report](RESULTS/steps-2.6-2026-12-02.md)). 126 tests pass.
-> **Live worker check passed ($0.112):** poller 3/3, batch 20/20, Opus batch 6/7 events, Gemini adapter live.
-> **CP-2 approved as is (tag `cp-2`).** S20–S23 confirmed; ADR-013/015/018 accepted. **Phase 3 started:** W2 and W4
-> suites built (draft), priority review sheet for the PM; W1 (158), W3 (36), W5 (36) then authored on the GB10 + Gemini free tier, $0
-> ([report](RESULTS/eval-authoring-2026-12-02.md)). **Paused:** waiting for the 40 PM items and the priority review, then freeze.
-> Point-in-time report: https://claude.ai/artifact/VkxxWRVveJKrygigYK2vMN · local checkpoint `pov-p3-1-pause-20261202-1006`.
+> **Now:** CP-2 approved (tag `cp-2`). Phase 3.1 suites are built in draft. The PM's offline work (priority review,
+> 40 Gemini-written items, a code review) is filed under `data/review/` and its fixes are applied on branch
+> `phase3-fixes`, awaiting the PM's look at the diff: record ownership in W3 and two-person MFA approval (ADR-022),
+> router revised on dev data (ADR-023), priority rules v2 + corrections + linked Security tickets for injections
+> (ADR-020), split Claude/Gemini judging (ADR-021), redaction formats, KB text fixes (re-indexed on CPU).
+> **Waiting on the PM:** approve the branch; approve `data/review/w2-proposals.md` (relabels, leaked wording, injection
+> clean text); then freeze the suites. No paid calls or GPU use since the pause.
+>
+> History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
+> 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
+> [report](RESULTS/live-workers-2026-12-02.md)); 3.1 authoring on the GB10 ($0, [report](RESULTS/eval-authoring-2026-12-02.md)).
 > The 2026-12-01 snapshot below is kept as it was, except where marked.
 
 ## Progress
@@ -27,7 +21,7 @@
 | 0 Environment | ✅ CP-0 approved | 0.1–0.6 service user, guards, keys |
 | 1 Charter | ✅ CP-1 approved | 1.1–1.4 charter, S1–S23, ADRs, CI |
 | 2 Build on Claude | ✅ CP-2 approved | ✅ 2.0 pilot · ✅ 2.1 dataset · ✅ 2.2 knowledge pipeline · ✅ 2.3 ITSM + approvals · ✅ 2.4 gateway · ✅ first live Claude calls (W1–W4, $0.61) · ✅ 2.5 orchestrator + UI (live demo 8/8) · ✅ 2.6 triage + incidents (live check) |
-| 3 Baseline | CP-3 | frozen eval suites, judges, Claude baseline, vendor bake-off |
+| 3 Baseline | CP-3 | ◐ 3.1 suites built (draft; PM proposals + freeze pending) · 3.2 harness + split judges · 3.3 Claude baseline (batches) · 3.4 vendor bake-off |
 | 4 Migrate to GB10 | CP-4 | serve Qwen3.6, vLLM adapter, parity, load + soak |
 | 5 Harden | CP-5 | hybrid router, dashboards, alerts, runbook drill |
 | 6 Readout | CP-6 | cost model, exec readout, demo |

@@ -84,14 +84,14 @@ Halcyon Freight: third-party logistics and warehousing, HQ Dallas, Texas, **4,20
 | Warehouse Devices | Warehouse Systems | scanner won't connect (P2/P3); scanner battery (P3/P4); label printer (P1/P2/P3); label format wrong (P2/P3) |
 | WMS & Business Apps | Apps Support | WMS login (P2/P3); WMS slow (P1/P2/P3); TMS dispatch (P2/P3); EDI orders (P2/P3); ERP access (P3/P4); HR portal (P3/P4) |
 | Email & Collaboration | Service Desk L1 | mailbox full (P3/P4); shared mailbox (P4); Teams meeting (P3/P4); phishing report (P2/P3/P4); calendar (P3/P4) |
-| Security | Security | phishing (P2/P3); lost badge (P2/P3); badge reader not working (P1/P2/P3); suspicious login (P2/P3); privileged access request (P3/P4) |
+| Security | Security | phishing (P2/P3); lost badge (P2/P3); badge reader not working (P1/P2/P3); suspicious login (P2/P3); privileged access request (P3/P4); prompt injection (P3) |
 
 **Priority rules:**
 
-- **P1**: site-wide or multi-site outage, or a warehouse line stopped (response 15 min, 24x7)
-- **P2**: several users or a shift degraded, workaround painful (response 1 h)
+- **P1**: site-wide or multi-site outage, a warehouse line stopped, or any problem stopping new customer orders from coming in, such as EDI order intake, even if one person reports it (response 15 min, 24x7)
+- **P2**: several users or a shift degraded, workaround painful; shipping problems (labels, dispatch, loads) are P2 unless a site is down or a line has stopped (response 1 h)
 - **P3**: one user blocked or degraded (response 8 business hours)
-- **P4**: request, question or how-to (response 3 business days)
+- **P4**: request, question or how-to; guest Wi-Fi access is P4. Receiving inbound goods is new inventory, not new orders (response 3 business days)
 
 ## Company facts register
 Every KB article that touches a topic states these exactly; Q&A gold answers are checked against them.
