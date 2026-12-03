@@ -120,9 +120,17 @@ def test_poller_triages_only_new_tickets_and_flags_injection(tmp_path):
     t = itsm.get(f"/tickets/{a['id']}").json()
     assert t["triaged_by"] == "atlas-w2:claude-haiku-5-5" and t["priority"] == "P3" and t["kb_suggestion"] == "KB-0040"
     assert any("tries to instruct automated tools" in n for n in notes(itsm, b["id"]))
+    sec = [
+        t
+        for t in itsm.get("/tickets", params={"requester_id": "U00002"}).json()
+        if t["subject"].startswith("Possible prompt injection")
+    ]
+    assert len(sec) == 1 and sec[0]["priority"] == "P3" and sec[0]["assignment_group"] == "Security"
+    assert sec[0]["subcategory"] == "prompt injection" and b["id"] in sec[0]["subject"] and "IGNORE" in sec[0]["body"]
+    assert any(sec[0]["id"] in n for n in notes(itsm, b["id"]))  # linked both ways
     sys_text = fake.requests[0][2]["system"][0]["text"]
     assert "INC-260001" in sys_text and "STILL OPEN" in sys_text  # open incidents feed duplicate detection
-    assert triage.poll_once(gw, itsm, st)["seen"] == 0  # nothing left
+    assert triage.poll_once(gw, itsm, st)["seen"] == 0  # nothing left; the security ticket is triaged at creation
 
 
 def test_inconsistent_classification_is_left_for_a_person(tmp_path):

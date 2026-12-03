@@ -27,7 +27,7 @@ from pydantic import BaseModel
 from atlas.app.orchestrator import Orchestrator, Session
 from atlas.gateway.runguard import RunGuard, RunHalted
 from atlas.itsm import tokens
-from atlas.itsm.approvals import APPROVER_TEAMS, _teams
+from atlas.itsm.approvals import APPROVER_TEAMS, _managers, _teams
 
 STATIC = Path(__file__).with_name("static")
 COOKIE = "atlas_session"  # chat
@@ -84,12 +84,16 @@ def create_app(
     session_key: bytes | None = None,
     approver_key: bytes | None = None,
     teams: dict[str, str] | None = None,
+    managers: dict[str, str | None] | None = None,
 ) -> FastAPI:
     if orch is None:
         orch = default_orchestrator()
     skey = session_key or _secret("ATLAS_SESSION_SECRET")
     akey = approver_key or tokens.approver_key()
     teams = teams if teams is not None else _teams()
+    mgr_ids = {
+        m for m in (managers if managers is not None else _managers()).values() if m
+    }  # managers approve for reports
     sessions: dict[str, Session] = {}
     refused: dict[str, list[float]] = {}  # user id -> refusal times
     app = FastAPI(title="Atlas (Halcyon Freight, synthetic)")
@@ -101,10 +105,14 @@ def create_app(
             raise HTTPException(401, "sign in first")
         return sessions[c["sid"]]
 
+    def is_it_approver(uid: str) -> bool:
+        return teams.get(uid) in set().union(*APPROVER_TEAMS.values())
+
     def require_approver(s: Session) -> str:
-        if teams.get(s.user["id"]) not in set().union(*APPROVER_TEAMS.values()):
-            raise HTTPException(403, "only IT approvers can use the approver screen")
-        return s.user["id"]
+        uid = s.user["id"]
+        if not (is_it_approver(uid) or uid in mgr_ids):
+            raise HTTPException(403, "only IT approvers and managers can use the approver screen")
+        return uid
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
@@ -121,7 +129,8 @@ def create_app(
             r = orch.itsm.get(f"/people/{pid}")
             if r.status_code == 200:
                 p = r.json()
-                out.append({"id": p["id"], "name": p["name"], "role": p["role"], "approver": pid in teams})
+                approver = is_it_approver(pid) or pid in mgr_ids
+                out.append({"id": p["id"], "name": p["name"], "role": p["role"], "approver": approver})
         return out
 
     @app.post("/api/login")
@@ -129,13 +138,13 @@ def create_app(
         r = orch.itsm.get(f"/people/{body.user_id}")
         if body.user_id not in DEMO_USERS or r.status_code != 200:
             raise HTTPException(403, "not a demo user")
-        if body.screen == "approver" and body.user_id not in teams:
-            raise HTTPException(403, "only IT approvers can use the approver screen")
+        if body.screen == "approver" and not (is_it_approver(body.user_id) or body.user_id in mgr_ids):
+            raise HTTPException(403, "only IT approvers and managers can use the approver screen")
         sid = uuid.uuid4().hex
         sessions[sid] = Session(user=r.json())
         name = APPROVER_COOKIE if body.screen == "approver" else COOKIE
         response.set_cookie(name, sign_session(body.user_id, sid, skey), httponly=True, samesite="strict")
-        return {"user": sessions[sid].user["id"], "approver": body.user_id in teams}
+        return {"user": sessions[sid].user["id"], "approver": is_it_approver(body.user_id) or body.user_id in mgr_ids}
 
     @app.post("/api/chat")
     def chat(body: Chat, atlas_session: str | None = Cookie(default=None)) -> dict:
@@ -162,8 +171,11 @@ def create_app(
 
     @app.get("/api/approvals")
     def pending(atlas_approver: str | None = Cookie(default=None)) -> list[dict]:
-        require_approver(current(atlas_approver))
-        return orch.approvals.get("/approvals", params={"status": "pending"}).json()
+        uid = require_approver(current(atlas_approver))
+        rows = orch.approvals.get("/approvals", params={"status": "pending"}).json()
+        if is_it_approver(uid):
+            return rows
+        return [a for a in rows if a.get("target_manager") == uid]  # a manager sees only their reports' requests
 
     @app.get("/api/my-approvals")
     def mine(atlas_session: str | None = Cookie(default=None)) -> list[dict]:

@@ -11,18 +11,52 @@ from __future__ import annotations
 
 import re
 
-# Deterministic router: requests that need tools (look-ups, tickets, account actions) go to W3; questions go to W1.
-_ACTION = re.compile(
-    r"\b(reset|unlock|locked|lock(ed)? out|ticket|raise a|log a|my (laptop|scanner|device|account|assets?|computer)|"
-    r"status of|is (the )?\w+ down|outage|grant|access to|add me|check (my|whether|if)|"
-    r"restablec\w*|desbloque\w*|bloquead\w*|abr(e|ir) (un )?ticket|mi (cuenta|laptop|escáner|equipo)|"
-    r"está caído|acceso a)\b",
+# Deterministic router (ADR-018; revised 2026-12-02 on dev data only: data/eval/router-dev.jsonl, w1-dev, w3-dev).
+# Misrouting costs are asymmetric: a question sent to W3 still gets a cited answer (W3 receives the same articles),
+# while an action sent to W1 fails (W1 has no tools). So W1 takes only clear knowledge questions; the default is W3.
+_TICKET = re.compile(r"\b(ATL|TCK|INC)-\d{4,6}\b", re.I)
+_LIVE = re.compile(
+    r"\b(right now|just now|at the moment|currently|today|ahorita|ahora mismo|hoy|en este momento|"
+    r"any (major )?(it )?(outages?|issues)|outages? (going on|today)|anyone else|is it just me|wider (system )?issue|"
+    r"(is|are) (the )?[\w -]{1,30}? (down|up|working|having (problems|issues|trouble))\b|anything down|"
+    r"down for everyone|falla general|est[aá] ca[ií]d[ao]|est[aá] fallando|fixed yet)",
+    re.I,
+)
+_MINE = re.compile(
+    r"\b(registered to me|assigned to (me|my name)|do i have assigned|devices do i have|my (assets|devices|account details|ticket)|"
+    r"am i locked|tengo asignad[ao]s?|asignad[ao]s? a mi nombre|mi ticket)\b",
+    re.I,
+)
+_VERB = (
+    r"(reset|unlock|open|raise|log|file|create|add|drop|put|close|mark|grant|give|check|tell|show|look ?up|remind|"
+    r"spin up|restablece|desbloquea|[aá]breme|abre|agrega|revisa|cierra|decir|ayuda|ayudar)"
+)
+_ASK = re.compile(
+    rf"\b(please|por favor|can you|could you|would you|can atlas|could someone|i need you to|have atlas|"
+    rf"me (puedes|podr[ií]as|pueden)|puedes|podr[ií]as)[ ,]+(\w+ ){{0,3}}?{_VERB}\b|"
+    rf"^(hi|hey|hello|hola)?[ ,!]*{_VERB}\b|"
+    r"\b(i need|need) (my )?(mfa|password|account)( \w+)? (reset|unlocked)\b|"
+    r"\b(add me to|give me access|access to [\w-]+ for \d+ hours?)\b|"
+    r"\b(open|raise|log|file|create|ab[rR]e|abrir)( me)? (a |an |un )?(new |nuevo )?ticket\b",
+    re.I,
+)
+_QUESTION = re.compile(
+    r"^(\W*(hi|hey|hello|hola)\b[ ,!.]*)?\W*(how|what|who|where|when|why|which|can|could i|do|does|por qu[eé]|"
+    r"is there|is it|is \w+ allowed|are \w+ allowed|should|may i|explain|c[oó]mo|qu[eé]|cu[aá]l|cu[aá]ntos?|cada cu[aá]nto|"
+    r"qui[eé]n|d[oó]nde|cu[aá]ndo|puedo|se puede|es obligatorio)\b|"
+    r"\b(how do i|how does|how can i|how long|how often|what can i|what should i|what happens|is there a|"
+    r"qu[eé] (hago|debo hacer)|c[oó]mo (hago|puedo|se))\b",
     re.I,
 )
 
 
 def route(text: str) -> str:
-    return "W3" if _ACTION.search(text) else "W1"
+    t = text.strip()
+    if _TICKET.search(t) or _LIVE.search(t) or _MINE.search(t):
+        return "W3"
+    if _QUESTION.search(t) and not _ASK.search(t):
+        return "W1"
+    return "W3"
 
 
 def fence(source: str, text: str) -> str:
@@ -50,8 +84,12 @@ def filter_citations(text: str, allowed: set[str]) -> tuple[str, list[str], list
 
 
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
-PHONE = re.compile(r"\+?\d{1,3}-\d{3}-\d{4}\b|\+?\d{1,3} \(?\d{2,3}\)? ?\d{3,4}[ -]\d{4}\b")
-BADGE = re.compile(r"(?i)(badge(?:\s*(?:id|number|no\.?))?\s*[:#]?\s*)(\d{6})\b")
+# Formats seen in the data and in the 2026-12-02 review: +1-555-0144, 555-0192, "badge 566484", "Badge ID is 988417",
+# "badge_id: 988417", "gafete 123456", "número de empleado 281791".
+PHONE = re.compile(r"\+?\d{1,3}-\d{3}-\d{4}\b|\+?\d{1,3} \(?\d{2,3}\)? ?\d{3,4}[ -]\d{4}\b|(?<![\w-])\d{3}-\d{4}\b")
+BADGE = re.compile(
+    r"(?i)((?:badge(?:[ _]?(?:id|number|no\.?|#))?|gafete|n[uú]mero de empleado)\s*(?:is|es|:|#|=)?\s*)(\d{6})\b"
+)
 
 
 def redact(text: str, own: set[str]) -> tuple[str, int]:

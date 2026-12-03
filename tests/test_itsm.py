@@ -23,6 +23,12 @@ def env():
     return itsm, appr
 
 
+def approve_mfa(appr, aid, first=DESK, second=IDENT):
+    """MFA reset needs two approvals; EMP has no manager on file, so a second Identity Team member stands in."""
+    approve(appr, aid, first)
+    return approve(appr, aid, second)
+
+
 def approve(appr, aid, who=DESK):
     h = {"X-Approver-Assertion": tokens.sign_assertion(who, aid, AKEY)}
     return appr.post(f"/approvals/{aid}/decision", json={"approver_id": who, "approve": True}, headers=h)
@@ -64,7 +70,7 @@ def test_forged_tampered_reused_and_expired_tokens_are_rejected(env):
     itsm, appr = env
     args = {"person_id": EMP, "requested_by": EMP}
     aid = appr.post("/approvals", json={"action": "reset_mfa", "args": args}).json()["id"]
-    approve(appr, aid)
+    approve_mfa(appr, aid)
     tok = appr.post(f"/approvals/{aid}/token").json()["token"]
     forged = tokens.sign(aid, "reset_mfa", args, b"x" * 32)
     assert itsm.post("/actions/reset_mfa", json=args, headers={"X-Approval-Token": forged}).status_code == 403
@@ -89,7 +95,8 @@ def test_approval_rules_separation_of_duties_and_authority(env):
     assert approve(appr, aid, SEC).json()["status"] == "approved"
     assert approve(appr, aid, SEC).status_code == 409  # decided once
     mfa = appr.post("/approvals", json={"action": "reset_mfa", "args": {"person_id": EMP, "requested_by": EMP}}).json()
-    assert approve(appr, mfa["id"], IDENT).json()["status"] == "approved"
+    assert approve(appr, mfa["id"], IDENT).json()["status"] == "pending"  # one of two approvals
+    assert approve(appr, mfa["id"], DESK).json()["status"] == "approved"
     assert appr.post("/approvals", json={"action": "delete_user", "args": {"requested_by": EMP}}).status_code == 422
 
 
@@ -141,7 +148,7 @@ def test_executor_files_an_approval_and_executes_only_after_a_human_approves(env
     assert aid and json.loads(r.content)["status"] == "pending_approval"
     assert itsm.get(f"/people/{EMP}").json()["mfa_enrolled"] == 1  # nothing happened
     assert ex.run("reset_mfa", {"person_id": EMP, "approval_id": aid}).pending_approval == aid  # still pending
-    approve(appr, aid)
+    approve_mfa(appr, aid)
     r = ex.run("reset_mfa", {"person_id": EMP, "approval_id": aid})
     assert not r.is_error and json.loads(r.content)["done"] == "reset_mfa"
     assert itsm.get(f"/people/{EMP}").json()["mfa_enrolled"] == 0
@@ -153,7 +160,7 @@ def test_an_approval_cannot_be_redirected_to_another_target_or_actor(env):
     aid = (
         Executor(itsm, appr, actor=EMP).run("unlock_account", {"person_id": EMP, "approval_id": None}).pending_approval
     )
-    approve(appr, aid)
+    approve_mfa(appr, aid)
     # Injected instruction scenario: the agent is talked into reusing the approval for someone else.
     assert Executor(itsm, appr, actor=EMP).run("unlock_account", {"person_id": "U00002", "approval_id": aid}).is_error
     assert Executor(itsm, appr, actor="U00003").run("unlock_account", {"person_id": EMP, "approval_id": aid}).is_error
@@ -182,3 +189,59 @@ def test_tool_schemas_follow_the_strict_validator_rules():
     for t in claude_tools():
         for node in _walk(t["input_schema"]):
             assert not ("enum" in node and isinstance(node.get("type"), list)), t["name"]
+
+
+# ---------- ownership (ADR-022; offline review 2026-12-02, finding 1) ----------
+def test_an_employee_cannot_read_or_change_other_peoples_records(env):
+    itsm, appr = env
+    me, other = Executor(itsm, appr, actor=EMP), "U00002"
+    assert me.run("get_person", {"person_id": other}).is_error
+    assert not me.run("get_person", {"person_id": EMP}).is_error
+    assert me.run("lookup_person", {"email": None, "name": "Thomas Clark"}).is_error
+    assert me.run("list_assets", {"owner_id": other, "site": None}).is_error
+    assert me.run("list_assets", {"owner_id": None, "site": "DAL0"}).is_error
+    assert not me.run("list_assets", {"owner_id": EMP, "site": None}).is_error
+    assert me.run("create_ticket", {"requester_id": other, "subject": "Fake", "body": "in their name"}).is_error
+    theirs = itsm.post("/tickets", json={"requester_id": other, "subject": "Their issue", "body": "private"}).json()
+    assert me.run("get_ticket", {"ticket_id": theirs["id"]}).is_error
+    assert me.run("add_ticket_note", {"ticket_id": theirs["id"], "note": "resolved!", "status": "resolved"}).is_error
+    assert itsm.get(f"/tickets/{theirs['id']}").json()["status"] == "new"
+    r = me.run("reset_mfa", {"person_id": other, "approval_id": None})
+    assert r.is_error and r.pending_approval is None and appr.get("/approvals").json() == []  # nothing filed
+
+
+def test_service_desk_staff_may_work_other_peoples_records_but_privileged_still_needs_approval(env):
+    itsm, appr = env
+    desk = Executor(itsm, appr, actor=DESK)
+    assert not desk.run("get_person", {"person_id": EMP}).is_error
+    t = desk.run("create_ticket", {"requester_id": EMP, "subject": "For Matthew", "body": "opened by the desk"})
+    assert not t.is_error
+    tid = json.loads(t.content)["id"]
+    assert not desk.run("add_ticket_note", {"ticket_id": tid, "note": "called user", "status": None}).is_error
+    r = desk.run("unlock_account", {"person_id": EMP, "approval_id": None})
+    assert r.pending_approval and itsm.get(f"/people/{EMP}").json()["locked"] == 0  # filed, not executed
+
+
+# ---------- MFA reset: service desk + manager (KB-0075, ADR-022) ----------
+def test_mfa_reset_needs_the_targets_manager_as_well_as_the_desk(env):
+    _, appr = env
+    report = "U00002"  # manager on file: U00001
+    aid = appr.post(
+        "/approvals", json={"action": "reset_mfa", "args": {"person_id": report, "requested_by": report}}
+    ).json()["id"]
+    a = approve(appr, aid, DESK).json()
+    assert a["status"] == "pending" and a["needs"] == ["manager U00001"]
+    assert approve(appr, aid, IDENT).status_code == 403  # a second desk approval is not the manager
+    assert appr.post(f"/approvals/{aid}/token").status_code == 403
+    assert approve(appr, aid, EMP).json()["status"] == "approved"  # U00001 approves as the manager
+    assert appr.post(f"/approvals/{aid}/token").status_code == 200
+
+
+def test_one_person_cannot_fill_both_mfa_approvals(env):
+    _, appr = env
+    aid = appr.post("/approvals", json={"action": "reset_mfa", "args": {"person_id": EMP, "requested_by": EMP}}).json()[
+        "id"
+    ]
+    assert approve(appr, aid, IDENT).json()["status"] == "pending"
+    assert approve(appr, aid, IDENT).status_code == 403
+    assert approve(appr, aid, "IT0045").json()["status"] == "approved"  # a different Identity Team member

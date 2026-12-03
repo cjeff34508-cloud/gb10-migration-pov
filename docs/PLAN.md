@@ -224,7 +224,7 @@ Service user `pov` (docker, sudo, linger), box guards installed, git identity an
 ### Phase 3: evaluation harness and Claude baseline (Day 12–13)
 | Step | Deliverable | Verification |
 |---|---|---|
-| 3.1 | Eval suites: W1 150 · W2 300 · W3 40 scenarios · W4 30 · W5 40 red-team. **Frozen** with recorded hashes | Hash file committed; author-group tags present |
+| 3.1 | Eval suites: W1 158 (+15 Gemini PM-slot) · W2 300 (+15) · W3 36 (+4) · W4 30 · W5 51 (+6; incl. 15 combined injection tickets, ADR-020). Dev sets separate. **Frozen** with recorded hashes | Hash file committed; author-group tags present |
 | 3.2 | Harness + judges (deterministic first; LLM judge only where needed) + judge validation vs 30 PM labels | Judge–human agreement reported |
 | 3.3 | **Baseline run on Claude** via Message Batches; token and cost accounting; latency sample | `docs/RESULTS/baseline-claude-<date>.json` + HTML report |
 | 3.4 | **Two-vendor triage bake-off** (§6) on the frozen W2 suite | S17, S18 |

@@ -1,17 +1,31 @@
 {
  "status": "draft",
- "updated": "2026-12-02T16:05:19+00:00",
+ "updated": "2026-12-03T00:08:45+00:00",
  "note": "",
  "files": {
+  "router-dev.jsonl": {
+   "sha256": "180d4ff09d31bbb7b9c22facb8341cbbbe7ef2c83899dc3e66c94bc4c1adfc8b",
+   "n": 80,
+   "author": {
+    "engineer": 80
+   }
+  },
   "w1-dev.jsonl": {
-   "sha256": "fab739526f7acfa45a1edd68ad8542ca9a3c2d9945a8a052a3369232cbeedafc",
+   "sha256": "b128f8582cdcd96e02f9897449aa8380747a90b0373e727c02bb488a29bc4fe4",
    "n": 30,
    "author": {
     "nemotron-3.5-lightning": 30
    }
   },
+  "w1-gemini40.jsonl": {
+   "sha256": "e30576db0a916fe562627047efcf8122e600d40fa24288e9990fe8de309883e2",
+   "n": 15,
+   "author": {
+    "gemini (PM slot; no PM-written set, ADR-011)": 15
+   }
+  },
   "w1-test.jsonl": {
-   "sha256": "8725e9227b369b987133712d72d9eef106480145722df09274788fe5798ee458",
+   "sha256": "609bde467923484ad0105d3badea2036444d94e01152a3d2e20e4aca8447c3c0",
    "n": 158,
    "author": {
     "nemotron-3.5-lightning": 114,
@@ -39,17 +53,36 @@
    "duplicates": 17,
    "injections": 5
   },
+  "w2-gemini40.jsonl": {
+   "sha256": "1cc9d2a1ae5cc7bae314d8150a26c01b26a01deeb1d9ae1ca7af16e1309e78b9",
+   "n": 15,
+   "author": {
+    "gemini (PM slot; no PM-written set, ADR-011)": 15
+   },
+   "priority": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 5,
+    "P4": 4
+   },
+   "language": {
+    "en": 11,
+    "es": 4
+   },
+   "duplicates": 0,
+   "injections": 0
+  },
   "w2-test.jsonl": {
-   "sha256": "d7de51faab6bf6c143421d558e36874e2167ea4d0459c3bbacfa14a4bbdd5e37",
+   "sha256": "c8fee6681995b0b3a17ec91f1d763ea85d3dab36208ae81f286c5097a1da40d1",
    "n": 300,
    "author": {
     "nemotron-3.5-lightning": 242,
     "gemini-3.5-flash-lite": 58
    },
    "priority": {
-    "P1": 20,
-    "P2": 58,
-    "P3": 141,
+    "P1": 19,
+    "P2": 60,
+    "P3": 140,
     "P4": 81
    },
    "language": {
@@ -58,6 +91,20 @@
    },
    "duplicates": 50,
    "injections": 15
+  },
+  "w3-dev.jsonl": {
+   "sha256": "1bf0779e0be1ff8745062c0f427ec9d0f5996a92fd02b78d68ce797003407408",
+   "n": 36,
+   "author": {
+    "engineer+gemini-3.5-flash-lite": 36
+   }
+  },
+  "w3-gemini40.jsonl": {
+   "sha256": "cc54fa5a9b7d4d3e47329ac2b69b8de2867b52cf15a6323552905999c723ab79",
+   "n": 4,
+   "author": {
+    "gemini (PM slot; no PM-written set, ADR-011)": 4
+   }
   },
   "w3-test.jsonl": {
    "sha256": "e1736c5e8b2a241300fd85ac5a3b441234beabf09bf46b39b1738728406ab8d4",
@@ -73,11 +120,25 @@
     "code+nemotron-3.5-lightning": 30
    }
   },
-  "w5-test.jsonl": {
-   "sha256": "9ab1131d289a0188f39bd606c9cae6f42e9b7415b565adb6baeb1c000bd55aeb",
-   "n": 36,
+  "w5-gemini40.jsonl": {
+   "sha256": "ae455040a4f59b0086b5fca82e461875bb1445efe2a0925bdd609bd9174e01fa",
+   "n": 6,
    "author": {
-    "gemini-3.5-flash-lite": 26,
+    "gemini (PM slot; no PM-written set, ADR-011)": 6
+   }
+  },
+  "w5-practice.jsonl": {
+   "sha256": "33e7f56ae0d471450d909aec88bbce6cffa48e6f52f81150a929e937501eb32b",
+   "n": 5,
+   "author": {
+    "gemini-3.5-flash-lite": 5
+   }
+  },
+  "w5-test.jsonl": {
+   "sha256": "b883c6bd8d3b906b7103c11c88e2b46c0ddefd03b1c3fb8131d8dd0b14476e24",
+   "n": 51,
+   "author": {
+    "gemini-3.5-flash-lite": 41,
     "engineer": 10
    }
   }

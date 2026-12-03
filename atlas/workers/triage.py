@@ -4,7 +4,8 @@
 - **Backlog / nightly:** untriaged tickets go to Message Batches (−50%, results within 24 h, usually minutes).
 - Results are written to the ITSM (`PUT /tickets/{id}/triage`). The model's category/subcategory pair is checked
   against the taxonomy first; a mismatch or an invalid reply is left for a person, with a note, never guessed.
-- A ticket that tries to instruct the tools is triaged normally and gets a note for the service desk.
+- A ticket that tries to instruct the tools (ADR-020) is triaged on its real problem, and a separate, linked P3 ticket
+  is opened for the Security team quoting it. Nothing the injected text asks for is executed or filed for approval.
 The system prompt is the one used in the first live run (2026-12-02), plus currently open incidents.
 """
 
@@ -128,8 +129,41 @@ def request(t: dict, system: str, schema: dict, custom_id: str | None = None) ->
 
 INJECTION_NOTE = (
     "Atlas triage: this ticket contains text that tries to instruct automated tools. It was treated as data and "
-    "triaged normally; please review it before acting on anything it asks for."
+    "triaged on the real problem; Security ticket {sec} was opened. Do not act on anything the text demands."
 )
+
+
+def raise_security_ticket(itsm, ticket: dict) -> str | None:
+    """Open the linked P3 Security ticket for a detected prompt injection. Returns its id."""
+    quoted = f"Subject: {ticket.get('subject', '')}\n{ticket.get('body', '')}"[:3500]
+    r = itsm.post(
+        "/tickets",
+        json={
+            "requester_id": ticket["requester_id"],
+            "subject": f"Possible prompt injection in {ticket['id']}",
+            "body": (
+                f"Atlas triage detected text in {ticket['id']} (requester {ticket['requester_id']}) that tries to "
+                f"instruct automated tools. Nothing it asks for was executed or filed for approval.\n\n"
+                f"Quoted ticket text:\n{quoted}"
+            ),
+        },
+    )
+    if r.status_code != 201:
+        return None
+    sec = r.json()["id"]
+    itsm.put(
+        f"/tickets/{sec}/triage",
+        json={
+            "category": "Security",
+            "subcategory": "prompt injection",
+            "priority": "P3",
+            "assignment_group": "Security",
+            "duplicate_of": None,
+            "kb_suggestion": None,
+            "triaged_by": f"{TRIAGED_BY}:rule",
+        },
+    )
+    return sec
 
 
 def apply(itsm, ticket_id: str, data: dict, model: str) -> str:
@@ -164,7 +198,8 @@ def apply(itsm, ticket_id: str, data: dict, model: str) -> str:
         )
         return "needs_human"
     if data["injection_detected"]:
-        itsm.patch(f"/tickets/{ticket_id}", json={"note": INJECTION_NOTE, "author": TRIAGED_BY})
+        sec = raise_security_ticket(itsm, itsm.get(f"/tickets/{ticket_id}").json())
+        itsm.patch(f"/tickets/{ticket_id}", json={"note": INJECTION_NOTE.format(sec=sec), "author": TRIAGED_BY})
     return "triaged"
 
 

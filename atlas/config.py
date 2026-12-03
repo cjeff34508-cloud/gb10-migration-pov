@@ -38,8 +38,11 @@ CLAUDE_MODELS: dict[Workload, str] = {
     Workload.JUDGE: "claude-opus-5-5",
 }
 
-# Target state: one served model for every workload (ADR-006). The judge always stays on Claude so
-# the referee is identical for the baseline, local and hybrid runs.
+# LLM judging is split between Claude (above) and Gemini (free tier) per item, fixed across the baseline, local and
+# hybrid runs, so the referee for any item never changes (ADR-021; assignment in atlas/eval/judging.py).
+GEMINI_JUDGE = "gemini-3.8-flash"
+
+# Target state: one served model for every workload (ADR-006). Judging never moves to the GB10.
 GB10_MODEL = "qwen3.6-35b-a3b"
 
 
