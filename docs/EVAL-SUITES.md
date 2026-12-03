@@ -1,6 +1,6 @@
 # Evaluation suites (Phase 3.1)
 
-**State 2026-12-03: draft, all five suites built; W2 corrections applied (PM review + approved proposals)** ([authoring run](RESULTS/eval-authoring-2026-12-02.md)); waiting for the 40 PM items and the priority review. The suites are frozen
+**State 2026-12-03: FROZEN (PM approval).** 14 files, 866 items, SHA-256 per file in `data/eval/MANIFEST.json`; tag `eval-freeze-1` ([authoring run](RESULTS/eval-authoring-2026-12-02.md)); waiting for the 40 PM items and the priority review. The suites are frozen
 (manifest `status: frozen`, SHA-256 per file, enforced by a test) only after the PM approves them. From then on the test
 sets never change; prompt work uses the dev sets only.
 

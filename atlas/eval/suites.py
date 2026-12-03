@@ -32,7 +32,16 @@ def _jsonl(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
 
 
+class Frozen(RuntimeError):
+    pass
+
+
 def _write(name: str, rows: list[dict]) -> Path:
+    """Refuses to overwrite a frozen suite file: changes need a new, PM-approved manifest version."""
+    if MANIFEST.exists() and EVAL == MANIFEST.parent:
+        m = json.loads(MANIFEST.read_text())
+        if m["status"] == "frozen" and name in m["files"]:
+            raise Frozen(f"{name} is frozen (manifest {m['updated']}); unfreeze only with PM approval")
     EVAL.mkdir(parents=True, exist_ok=True)
     p = EVAL / name
     p.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))

@@ -1,7 +1,7 @@
 {
- "status": "draft",
- "updated": "2026-12-03T00:34:37+00:00",
- "note": "",
+ "status": "frozen",
+ "updated": "2026-12-03T00:35:57+00:00",
+ "note": "Frozen by PM approval 2026-12-03. W2: 60 PM labels (14 changed) + 8 wording edits; 82 approved relabels P3->P2; 24 leaked-wording fixes; 20 injection clean texts (originals in W5). W1/W3/W5 authored by Nemotron (GB10), Gemini free and the engineer; 40 Gemini PM-slot items (no PM-written set, ADR-011). Changes now need a new manifest version approved by the PM.",
  "files": {
   "router-dev.jsonl": {
    "sha256": "180d4ff09d31bbb7b9c22facb8341cbbbe7ef2c83899dc3e66c94bc4c1adfc8b",
