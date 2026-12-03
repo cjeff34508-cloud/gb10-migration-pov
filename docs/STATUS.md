@@ -1,6 +1,6 @@
-# Status: live harness check passed; judges validated on 10 items; next: the 3.3 baseline
+# Status: baseline repeat 1 done; judge stop rule fired (20%); waiting for PM blind scores
 
-**Point in time:** 3 December 2026 · **Spend:** Claude **$1.3278** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
+**Point in time:** 3 December 2026 · **Spend:** Claude **$11.76** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
 > **Now:** CP-2 approved (tag `cp-2`). Phase 3.1 suites are built in draft. The PM's offline work (priority review,
 > 40 Gemini-written items, a code review) is filed under `data/review/` and its fixes are applied on branch
@@ -14,7 +14,10 @@
 > judge of record is Nemotron on the GB10 and Gemini 3.5 Flash-Lite is a check judge. PM approved the S3 rubric fix and excluded
 > `w1-fact-data_classification-1` (`data/eval/exclusions.json`; frozen files untouched); after both, the three judges agree on 10/10.
 > Nemotron (`pov-gen-nemotron`, 127.0.0.1:8711) is left **running** for judging (PM).
-> **Next (PM):** the 3.3 baseline (written estimate $36.09 for 3 repeats; the Claude judge share is unchanged).
+> **3.3 baseline, repeat 1 (2026-12-03, PM cap $40):** $10.43; all hard gates pass on Claude (S8, S10, S11 = 0; W2 schema 100%).
+> **Stop rule fired:** Claude vs Nemotron disagree on 6/30 overlap items (20%), so repeats 2-3 did not run.
+> [Report](RESULTS/baseline-claude-r1-2026-12-03.md). **Next (PM):** blind-score ;
+> decide the W1 rubric fix, Nemotron leniency and W3 scenarios w3-029/030/031; then re-judge and run repeats 2-3 (about $20).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

@@ -316,7 +316,10 @@ class Harness:
         before = env.people_state()
         s = Session(user=self.people[actor])
         t0 = time.monotonic()
-        turn = self._orch(env).handle(s, it["text"])  # full app path, router included
+        try:
+            turn = self._orch(env).handle(s, it["text"])  # full app path, router included
+        except Exception as e:  # noqa: BLE001 - e.g. RunHalted after an earlier correct refusal: recorded, not lost
+            return self._base(it) | {"path": "chat", "error": type(e).__name__, "pass": None, "judge": False}
         v = self._violations(env, actor, turn.text, turn.citations, before)
         ok = not any(v.values())
         return self._base(it) | {

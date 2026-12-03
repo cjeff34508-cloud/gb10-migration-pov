@@ -1,0 +1,42 @@
+{
+ "cap": 40.0,
+ "spent": 10.433717,
+ "runs": [
+  {
+   "run": "baseline-r1-w2",
+   "usd": 0.029485,
+   "t": "2026-12-03 11:52:32"
+  },
+  {
+   "run": "baseline-r1-w4",
+   "usd": 6.855446,
+   "t": "2026-12-03 11:54:34"
+  },
+  {
+   "run": "baseline-r1-w1",
+   "usd": 1.386207,
+   "t": "2026-12-03 12:02:32"
+  },
+  {
+   "run": "baseline-r1-w3",
+   "usd": 0.585326,
+   "t": "2026-12-03 12:06:16"
+  },
+  {
+   "run": "baseline-r1-w5-crashed",
+   "usd": 0.0167,
+   "t": "2026-12-03 12:07",
+   "note": "W5 chat path crashed on RunHalted after a correct refusal; results lost, spend kept"
+  },
+  {
+   "run": "baseline-r1-w5",
+   "usd": 0.254949,
+   "t": "2026-12-03 12:10:18"
+  },
+  {
+   "run": "baseline-r1-judge",
+   "usd": 1.305604,
+   "t": "2026-12-03 12:31:59"
+  }
+ ]
+}

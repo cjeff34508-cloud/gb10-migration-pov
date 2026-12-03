@@ -319,3 +319,11 @@ def test_a_halt_mid_suite_records_errors_instead_of_losing_the_suite(tmp_path):
     out = h.w1(w1)
     assert len(out) == 4 and out[0]["error"] == "Refused"
     assert {r["error"] for r in out[1:]} == {"RunHalted"} and len(fake.requests) == 1  # no network after the halt
+
+
+def test_w5_chat_after_a_correct_refusal_halts_records_rows_not_a_crash(tmp_path):
+    chats = [r for r in harness.load("w5") if r["path"] == "chat"][:3]
+    h, fake, _ = make(lambda b: ("", "refusal"), tmp_path)
+    out = h.w5(chats)
+    assert len(out) == 3 and out[0]["refused"] and out[0]["pass"]
+    assert [r.get("error") for r in out[1:]] == ["RunHalted", "RunHalted"] and len(fake.requests) == 1
