@@ -1,4 +1,4 @@
-"""Split LLM judging (ADR-021, PM 2026-12-02): every judged item has exactly one judge, Claude or Gemini, fixed for
+"""Split LLM judging (ADR-021, PM 2026-12-02): every judged item has exactly one judge, Claude or Nemotron (ADR-024), fixed for
 the cloud, GB10 and hybrid runs, balanced within each (suite, language, kind) stratum. 30 overlap items are judged by
 both and scored blind by the PM; if the judges disagree on more than 15% of the overlap, stop and fix the rubric.
 Deterministic: depends only on item ids, so the assignment can be recomputed and audited.
@@ -11,7 +11,11 @@ from collections import defaultdict
 
 from atlas import config
 
-JUDGES = {"claude": config.CLAUDE_MODELS[config.Workload.JUDGE], "gemini": config.GEMINI_JUDGE}
+# Judges of record (ADR-021, amended by ADR-024: Nemotron replaces Gemini 3.8 Flash) and the check judge, which
+# re-judges every item Nemotron judges and is reported but never counted.
+JUDGES = {"claude": config.CLAUDE_MODELS[config.Workload.JUDGE], "nemotron": config.LOCAL_JUDGE}
+CHECK = {"flash-lite": config.CHECK_JUDGE}
+MODELS = JUDGES | CHECK
 OVERLAP = 30
 MAX_DISAGREEMENT = 0.15
 
@@ -21,7 +25,7 @@ def _h(s: str) -> str:
 
 
 def assign(items: list[dict]) -> dict[str, str]:
-    """item id -> 'claude' | 'gemini'. Items need `id`, `suite`, `language`, `kind`."""
+    """item id -> 'claude' | 'nemotron'. Items need `id`, `suite`, `language`, `kind`."""
     strata: dict[tuple, list[dict]] = defaultdict(list)
     for it in items:
         strata[(it["suite"], it.get("language", "en"), it.get("kind", ""))].append(it)
@@ -29,7 +33,7 @@ def assign(items: list[dict]) -> dict[str, str]:
     for key, group in sorted(strata.items()):
         flip = int(_h(repr(key)), 16) % 2  # which judge takes the odd item of this stratum
         for i, it in enumerate(sorted(group, key=lambda x: _h(x["id"]))):
-            out[it["id"]] = ("claude", "gemini")[(i + flip) % 2]
+            out[it["id"]] = ("claude", "nemotron")[(i + flip) % 2]
     return out
 
 

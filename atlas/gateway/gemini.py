@@ -36,9 +36,18 @@ BACKOFF_S = (5, 20, 60)
 
 
 class GeminiAdapter:
-    def __init__(self, transport=_http, key: str | None = None, sleep=time.sleep, backoff=BACKOFF_S):
+    def __init__(
+        self,
+        transport=_http,
+        key: str | None = None,
+        sleep=time.sleep,
+        backoff=BACKOFF_S,
+        url: str = URL,
+        extra: dict | None = None,
+    ):
         self.transport, self.sleep, self.backoff = transport, sleep, backoff
-        self._key = key
+        self._key = key  # "" = no auth (a local server bound to 127.0.0.1)
+        self.url, self.extra = url, extra or {}
 
     def key(self) -> str:
         if self._key is None:
@@ -54,7 +63,7 @@ class GeminiAdapter:
             raise ValueError("the Gemini adapter serves W2 (no tools)")
         msgs = [{"role": "system", "content": req.system}] if req.system else []
         msgs += [{"role": m["role"], "content": _text(m["content"])} for m in req.messages]
-        body = {"model": model, "messages": msgs, "max_tokens": req.max_tokens, "temperature": 0}
+        body = {"model": model, "messages": msgs, "max_tokens": req.max_tokens, "temperature": 0, **self.extra}
         if req.schema:
             body["response_format"] = {
                 "type": "json_schema",
@@ -64,14 +73,16 @@ class GeminiAdapter:
 
     def complete(self, req: LLMRequest, model: str) -> LLMResponse:
         body = json.dumps(self.build_body(req, model)).encode()
-        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.key()}"}
+        headers = {"Content-Type": "application/json"}
+        if self._key != "":
+            headers["Authorization"] = f"Bearer {self.key()}"
         t = time.monotonic()
-        status, raw = self.transport(URL, body, headers, 120.0)
+        status, raw = self.transport(self.url, body, headers, 120.0)
         for wait in self.backoff:  # free tier: 503 "high demand" and 429 quota spikes are usually short
             if status not in RETRY_STATUS:
                 break
             self.sleep(wait)
-            status, raw = self.transport(URL, body, headers, 120.0)
+            status, raw = self.transport(self.url, body, headers, 120.0)
         if status != 200:
             raise RuntimeError(f"Gemini HTTP {status}: {raw[:200].decode('utf-8', 'replace')}")
         d = json.loads(raw)
@@ -87,7 +98,22 @@ class GeminiAdapter:
             raise Truncated(f"{model} hit max_tokens", usage, model)
         if ch.get("finish_reason") in ("content_filter", "safety"):
             raise Refused(f"{model} refused", usage, model)
-        text = ch["message"].get("content") or ""
+        m = ch["message"]
+        # vLLM reasoning parsers occasionally return the whole answer in `reasoning` with `content: null`.
+        text = m.get("content") or m.get("reasoning_content") or m.get("reasoning") or ""
         r = LLMResponse(text, [], "end_turn", d.get("model", model), usage, [{"type": "text", "text": text}])
         r.latency_ms = round((time.monotonic() - t) * 1000, 1)
         return r
+
+
+def local_judge_adapter(transport=_http, sleep=time.sleep) -> GeminiAdapter:
+    """Nemotron on the GB10 (OpenAI-compatible vLLM, no auth, thinking off) as the second judge (ADR-024)."""
+    from atlas import config
+
+    return GeminiAdapter(
+        transport,
+        key="",
+        sleep=sleep,
+        url=config.LOCAL_JUDGE_URL,
+        extra={"chat_template_kwargs": {"enable_thinking": False}},
+    )

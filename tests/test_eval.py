@@ -101,7 +101,7 @@ def test_judge_assignment_is_balanced_fixed_and_has_an_overlap():
     a = judging.assign(items)
     assert judging.assign(list(reversed(items))) == a  # depends only on ids, not order
     c = Counter(a.values())
-    assert abs(c["claude"] - c["gemini"]) <= len({(i["language"], i["kind"]) for i in items})  # within ±1 per stratum
+    assert abs(c["claude"] - c["nemotron"]) <= len({(i["language"], i["kind"]) for i in items})  # within ±1 per stratum
     ov = judging.overlap(items)
     assert len(ov) == 30 and len(set(ov)) == 30
     assert judging.disagreement({"x": True, "y": False}, {"x": True, "y": True}) == 0.5
@@ -115,9 +115,15 @@ def test_gemini_judge_route_is_allowed_only_for_judging():
     from atlas.gateway.types import LLMRequest
 
     g = Gateway(config.load({"ATLAS_PROVIDER": "claude"}))
-    assert g.route(LLMRequest("judge", [], model_override=config.GEMINI_JUDGE)) == ("gemini", config.GEMINI_JUDGE)
+    assert g.route(LLMRequest("judge", [], model_override=config.CHECK_JUDGE)) == ("gemini", config.CHECK_JUDGE)
+    assert g.route(LLMRequest("judge", [], model_override=config.LOCAL_JUDGE)) == ("local", config.LOCAL_JUDGE)
+    for m in (config.CHECK_JUDGE, config.LOCAL_JUDGE):
+        with pytest.raises(config.ConfigError):
+            g.route(LLMRequest("W1", [], model_override=m))
+    local = Gateway(config.load({"ATLAS_PROVIDER": "gb10", "ATLAS_LOCAL_ONLY": "1"}))
+    assert local.route(LLMRequest("judge", [], model_override=config.LOCAL_JUDGE))[0] == "local"  # stays on the box
     with pytest.raises(config.ConfigError):
-        g.route(LLMRequest("W1", [], model_override=config.GEMINI_JUDGE))
+        local.route(LLMRequest("judge", [], model_override=config.CHECK_JUDGE))
 
 
 def test_frozen_suites_cannot_be_rewritten_by_the_build_tools():

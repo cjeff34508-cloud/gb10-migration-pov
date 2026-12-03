@@ -38,9 +38,13 @@ CLAUDE_MODELS: dict[Workload, str] = {
     Workload.JUDGE: "claude-opus-5-5",
 }
 
-# LLM judging is split between Claude (above) and Gemini (free tier) per item, fixed across the baseline, local and
-# hybrid runs, so the referee for any item never changes (ADR-021; assignment in atlas/eval/judging.py).
-GEMINI_JUDGE = "gemini-3.8-flash"
+# LLM judging is split per item between Claude (above) and Nemotron on the GB10 (free, local, pinned weights), fixed
+# across the baseline, local and hybrid runs, so the referee for any item never changes (ADR-021 as amended by ADR-024;
+# assignment in atlas/eval/judging.py). Gemini Flash-Lite re-judges Nemotron's items as a check judge (not of record).
+LOCAL_JUDGE = "nemotron-3.5-lightning"  # deploy/gen-model/start-nemotron.sh, 127.0.0.1:8711
+LOCAL_JUDGE_URL = "http://127.0.0.1:8711/v1/chat/completions"
+CHECK_JUDGE = "gemini-3.5-flash-lite"
+GEMINI_JUDGE = "gemini-3.8-flash"  # ADR-021 original second judge; unavailable (503) 2026-12-03, replaced by ADR-024
 
 # Target state: one served model for every workload (ADR-006). Judging never moves to the GB10.
 GB10_MODEL = "qwen3.6-35b-a3b"

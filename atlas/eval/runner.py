@@ -65,9 +65,9 @@ def _load_run(run_id: str) -> dict[str, list[dict]]:
     return {p.stem: [json.loads(x) for x in p.read_text().splitlines()] for p in d.glob("w?.jsonl")}
 
 
-def judge_run(a, gemini_cap: float = 0.50) -> None:
-    """Claude pass under the PM cap, then a Gemini pass under its own guard (free tier; a Gemini outage cannot halt
-    the paid half). Rows are appended as they arrive; a rerun keeps good rows and retries only missing or failed ones.
+def judge_run(a, free_cap: float = 0.50) -> None:
+    """Claude pass under the PM cap, then Nemotron (local) and the Flash-Lite check judge, each under its own guard,
+    so a free judge's outage cannot halt the paid half. Rows are appended as they arrive; a rerun keeps good rows and retries only missing or failed ones.
     """
     run_id = a.arg
     res = [r for rows in _load_run(run_id).values() for r in rows]
@@ -84,7 +84,7 @@ def judge_run(a, gemini_cap: float = 0.50) -> None:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     summaries = {}
-    for judge_name, cap in (("claude", a.cap), ("gemini", gemini_cap)):
+    for judge_name, cap in (("claude", a.cap), ("nemotron", free_cap), ("flash-lite", free_cap)):
         guard = RunGuard(f"eval-{run_id}-judge-{judge_name}", cap)
         judge.run(Gateway(config.load(), run=guard), items, res, only=judge_name, done=done, sink=sink)
         summaries[judge_name] = guard.summary()
@@ -103,7 +103,7 @@ def report(a) -> dict:
     jrows = [json.loads(x) for x in jpath.read_text().splitlines()] if jpath.exists() else []
     verdict = defaultdict(list)
     for r in jrows:
-        if r.get("verdict"):
+        if r.get("verdict") and r["judge"] in judge.judging.JUDGES:  # the check judge is reported, never counted
             verdict[r["id"]].append(r["verdict"] == "pass")
     out: dict = {"run": run_id}
     if "w1" in runs:
