@@ -44,10 +44,12 @@ class Gateway:
         self.run = run
 
     def _adapter(self, backend: str):
-        if backend == "vllm":
-            raise NotImplementedError("GB10 vLLM adapter arrives in Phase 4 (step 4.2)")
         if backend not in self.adapters:
-            if backend == "claude":
+            if backend == "vllm":
+                from atlas.gateway.vllm import VLLMAdapter
+
+                self.adapters["vllm"] = VLLMAdapter(self.settings.vllm_base_url)
+            elif backend == "claude":
                 from atlas.gateway.claude import ClaudeAdapter
 
                 self.adapters["claude"] = ClaudeAdapter()
@@ -157,21 +159,26 @@ class Gateway:
     # ---- batch (Claude Message Batches) ----
     def submit_batch(self, reqs: list[LLMRequest]) -> dict:
         backend, model = self.route(reqs[0])
-        if backend != "claude" or any(self.route(r) != (backend, model) for r in reqs):
-            raise config.ConfigError("a batch must target one Claude model")
-        held = sum(worst_case(model, approx_tokens(r), r.max_tokens, batch=True) for r in reqs)
+        if backend not in ("claude", "vllm") or any(self.route(r) != (backend, model) for r in reqs):
+            raise config.ConfigError(
+                "a batch must target one model: Claude (Message Batches) or the GB10 (offline batch)"
+            )
+        priced = model in PRICES
+        held = sum(worst_case(model, approx_tokens(r), r.max_tokens, batch=True) for r in reqs) if priced else 0.0
         if self.run:
             self.run.admit(held, f"batch of {len(reqs)}")
         try:
-            self.ledger.reserve("claude", held)
+            if priced:
+                self.ledger.reserve("claude", held)
         except Exception:
             if self.run:
                 self.run.release(held)
             raise
         try:
-            bid = self._adapter("claude").submit_batch(reqs, model)
+            bid = self._adapter(backend).submit_batch(reqs, model)
         except Exception as e:
-            self.ledger.settle("claude", held, 0.0, "batch-submit-failed")
+            if priced:
+                self.ledger.settle("claude", held, 0.0, "batch-submit-failed")
             if self.run:
                 self.run.settle(held, 0.0, type(e).__name__, "batch-submit")
             raise
@@ -189,7 +196,8 @@ class Gateway:
 
     def collect_batch(self, batch_id: str, model: str, held_usd: float, reqs: list[LLMRequest] | None = None) -> dict:
         """`reqs` (the submitted requests) lets the gateway check each item's structured output against its schema."""
-        ad = self._adapter("claude")
+        priced = model in PRICES
+        ad = self._adapter("claude" if priced else "vllm")
         st = ad.batch_status(batch_id)
         if st["status"] != "ended":
             return {"status": st}
@@ -198,16 +206,17 @@ class Gateway:
         total = 0.0
         for cid, res in list(results.items()):
             if isinstance(res, LLMResponse):
-                res.usd = cost(model, res.usage, batch=True)
+                res.usd = cost(model, res.usage, batch=True) if priced else 0.0
                 total += res.usd
                 if cid in by_id:
                     try:
                         self.check_output(by_id[cid], res)
                     except SchemaInvalid as e:
                         results[cid] = e
-            elif isinstance(res, StopError):
+            elif isinstance(res, StopError) and priced:
                 total += cost(model, res.usage, batch=True)
-        self.ledger.settle("claude", held_usd, round(total, 6), batch_id)
+        if priced:
+            self.ledger.settle("claude", held_usd, round(total, 6), batch_id)
         if self.run:
             bad = [
                 self.outcome(r, by_id[c]) if c in by_id else type(r).__name__

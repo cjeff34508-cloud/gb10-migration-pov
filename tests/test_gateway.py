@@ -246,11 +246,14 @@ def test_http_error_is_audited_and_releases_the_reservation(gw, tmp_path):
     assert json.loads((tmp_path / "audit.jsonl").read_text().splitlines()[-1])["outcome"].startswith("error")
 
 
-def test_gb10_route_is_not_built_yet_and_override_is_w2_only(gw):
+def test_gb10_route_uses_the_vllm_adapter_at_the_configured_url_and_override_is_w2_only(gw):
+    from atlas.gateway.vllm import VLLMAdapter
+
     g, _ = gw([])
-    g.settings = config.load({"ATLAS_PROVIDER": "gb10"})
-    with pytest.raises(NotImplementedError):
-        g.complete(LLMRequest("W1", [{"role": "user", "content": "x"}]))
+    g.settings = config.load({"ATLAS_PROVIDER": "gb10", "ATLAS_VLLM_URL": "http://127.0.0.1:9/v1"})
+    assert g.route(LLMRequest("W1", [])) == ("vllm", config.GB10_MODEL)
+    ad = g._adapter("vllm")
+    assert isinstance(ad, VLLMAdapter) and ad.url == "http://127.0.0.1:9/v1/chat/completions"
     with pytest.raises(config.ConfigError):
         g.route(LLMRequest("W1", [], model_override="gemini-3.5-flash-lite"))
 

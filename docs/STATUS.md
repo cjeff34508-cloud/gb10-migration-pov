@@ -18,6 +18,8 @@
 > **Stop rule fired:** Claude vs Nemotron disagree on 6/30 overlap items (20%), so repeats 2-3 did not run.
 > [Report](RESULTS/baseline-claude-r1-2026-12-03.md). **Next (PM):** blind-score ;
 > decide the W1 rubric fix, Nemotron leniency and W3 scenarios w3-029/030/031; then re-judge and run repeats 2-3 (about $20).
+> **Phase 4 prep ($0, no GPU, PM 2026-12-03; branch `phase4-prep`, [report](RESULTS/phase4-prep-2026-12-03.md)):** Qwen weights placed and
+> hash-verified (56/56); `deploy/vllm/` start/stop/probe scripts; vLLM gateway adapter with end-to-end mock tests; 167 tests pass.
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
