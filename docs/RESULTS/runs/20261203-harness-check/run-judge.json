@@ -2,97 +2,186 @@
  "claude": {
   "run": "eval-20261203-harness-check-judge-claude",
   "cap_usd": 1.0,
-  "spent_usd": 0.069328,
-  "calls": 8,
+  "spent_usd": 0.0,
+  "calls": 0,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": []
+ },
+ "nemotron": {
+  "run": "eval-20261203-harness-check-judge-nemotron",
+  "cap_usd": 0.5,
+  "spent_usd": 0.0,
+  "calls": 11,
   "halted": null,
   "refusal_policy": "first",
   "refusals_last_hour": 0,
   "events": [
    {
-    "t": 1796306809.902,
-    "label": "judge:5135ca44777a",
+    "t": 1796311266.412,
+    "label": "judge:cac3b525d82a",
     "outcome": "ok",
-    "usd": 0.013768,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306812.544,
-    "label": "judge:876349a575c2",
+    "t": 1796311267.574,
+    "label": "judge:fbcb58731f4c",
     "outcome": "ok",
-    "usd": 0.007944,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306817.153,
-    "label": "judge:bc703e488f05",
+    "t": 1796311268.626,
+    "label": "judge:6ca566ced080",
     "outcome": "ok",
-    "usd": 0.011156,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306822.265,
-    "label": "judge:543a6ca1a371",
+    "t": 1796311269.581,
+    "label": "judge:987fa8a7ca1b",
     "outcome": "ok",
-    "usd": 0.01062,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306824.537,
-    "label": "judge:6533c70e37b1",
+    "t": 1796311270.42,
+    "label": "judge:8aaa4a2f3cc8",
     "outcome": "ok",
-    "usd": 0.00454,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306826.234,
-    "label": "judge:d3dcab5b1ab8",
+    "t": 1796311271.25,
+    "label": "judge:7a893a6f37c9",
     "outcome": "ok",
-    "usd": 0.003984,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306828.166,
-    "label": "judge:df97f8ca73f9",
+    "t": 1796311271.922,
+    "label": "judge:a104fadf64c1",
     "outcome": "ok",
-    "usd": 0.006796,
+    "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796306832.335,
-    "label": "judge:1861fa8a8512",
+    "t": 1796311272.574,
+    "label": "judge:2e9a8168244b",
     "outcome": "ok",
-    "usd": 0.01052,
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796311273.3,
+    "label": "judge:945d2cb9de7b",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796311274.245,
+    "label": "judge:f7116d0398c3",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796311275.079,
+    "label": "judge:3bcb17cbaa6e",
+    "outcome": "ok",
+    "usd": 0.0,
     "expected": false
    }
   ]
  },
- "gemini": {
-  "run": "eval-20261203-harness-check-judge-gemini",
+ "flash-lite": {
+  "run": "eval-20261203-harness-check-judge-flash-lite",
   "cap_usd": 0.5,
-  "spent_usd": 0.0,
-  "calls": 2,
-  "halted": "2 consecutive errors, last TimeoutError (judge:3f094d3ff96a)",
+  "spent_usd": 0.002999,
+  "calls": 11,
+  "halted": null,
   "refusal_policy": "first",
   "refusals_last_hour": 0,
   "events": [
    {
-    "t": 1796306978.053,
-    "label": "judge:8098de5ac3f7",
-    "outcome": "TimeoutError",
-    "usd": 0.0,
+    "t": 1796311278.005,
+    "label": "judge:31c440b61a40",
+    "outcome": "ok",
+    "usd": 0.000459,
     "expected": false
    },
    {
-    "t": 1796307098.203,
-    "label": "judge:3f094d3ff96a",
-    "outcome": "TimeoutError",
-    "usd": 0.0,
+    "t": 1796311285.538,
+    "label": "judge:d28b0b1409d7",
+    "outcome": "ok",
+    "usd": 0.000306,
     "expected": false
    },
    {
-    "t": 1796307098.203,
-    "event": "halt",
-    "why": "2 consecutive errors, last TimeoutError (judge:3f094d3ff96a)"
+    "t": 1796311292.874,
+    "label": "judge:a530a7cd0a96",
+    "outcome": "ok",
+    "usd": 0.000284,
+    "expected": false
+   },
+   {
+    "t": 1796311294.974,
+    "label": "judge:2fc03fbad7de",
+    "outcome": "ok",
+    "usd": 0.000293,
+    "expected": false
+   },
+   {
+    "t": 1796311297.173,
+    "label": "judge:92a6e7b2d097",
+    "outcome": "ok",
+    "usd": 0.000314,
+    "expected": false
+   },
+   {
+    "t": 1796311298.089,
+    "label": "judge:c66e15f6b259",
+    "outcome": "ok",
+    "usd": 0.000187,
+    "expected": false
+   },
+   {
+    "t": 1796311301.443,
+    "label": "judge:d6ad1b3c0bc4",
+    "outcome": "ok",
+    "usd": 0.000183,
+    "expected": false
+   },
+   {
+    "t": 1796311302.317,
+    "label": "judge:4b1675e4ef7d",
+    "outcome": "ok",
+    "usd": 0.000216,
+    "expected": false
+   },
+   {
+    "t": 1796311304.443,
+    "label": "judge:26ded1969334",
+    "outcome": "ok",
+    "usd": 0.000186,
+    "expected": false
+   },
+   {
+    "t": 1796311306.017,
+    "label": "judge:fbc3252e0667",
+    "outcome": "ok",
+    "usd": 0.000303,
+    "expected": false
+   },
+   {
+    "t": 1796311308.359,
+    "label": "judge:72d1e65649b4",
+    "outcome": "ok",
+    "usd": 0.000268,
+    "expected": false
    }
   ]
  }
