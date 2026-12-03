@@ -1,96 +1,76 @@
 {
  "claude": {
   "run": "eval-20261203-harness-check-judge-claude",
-  "cap_usd": 1.0,
-  "spent_usd": 0.0,
-  "calls": 0,
-  "halted": null,
-  "refusal_policy": "first",
-  "refusals_last_hour": 0,
-  "events": []
- },
- "nemotron": {
-  "run": "eval-20261203-harness-check-judge-nemotron",
   "cap_usd": 0.5,
-  "spent_usd": 0.0,
-  "calls": 11,
+  "spent_usd": 0.023244,
+  "calls": 4,
   "halted": null,
   "refusal_policy": "first",
   "refusals_last_hour": 0,
   "events": [
    {
-    "t": 1796311266.412,
-    "label": "judge:cac3b525d82a",
+    "t": 1796313772.089,
+    "label": "judge:dd8c7b4139d6",
+    "outcome": "ok",
+    "usd": 0.004952,
+    "expected": false
+   },
+   {
+    "t": 1796313776.016,
+    "label": "judge:f92b408c9b6a",
+    "outcome": "ok",
+    "usd": 0.009156,
+    "expected": false
+   },
+   {
+    "t": 1796313777.667,
+    "label": "judge:070c89e7dc8d",
+    "outcome": "ok",
+    "usd": 0.004856,
+    "expected": false
+   },
+   {
+    "t": 1796313779.236,
+    "label": "judge:b3e60cd9c786",
+    "outcome": "ok",
+    "usd": 0.00428,
+    "expected": false
+   }
+  ]
+ },
+ "nemotron": {
+  "run": "eval-20261203-harness-check-judge-nemotron",
+  "cap_usd": 0.5,
+  "spent_usd": 0.0,
+  "calls": 4,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796313780.186,
+    "label": "judge:6f567aedafbe",
     "outcome": "ok",
     "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796311267.574,
-    "label": "judge:fbcb58731f4c",
+    "t": 1796313780.988,
+    "label": "judge:4c5580faa767",
     "outcome": "ok",
     "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796311268.626,
-    "label": "judge:6ca566ced080",
+    "t": 1796313781.757,
+    "label": "judge:e884e5e0def9",
     "outcome": "ok",
     "usd": 0.0,
     "expected": false
    },
    {
-    "t": 1796311269.581,
-    "label": "judge:987fa8a7ca1b",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311270.42,
-    "label": "judge:8aaa4a2f3cc8",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311271.25,
-    "label": "judge:7a893a6f37c9",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311271.922,
-    "label": "judge:a104fadf64c1",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311272.574,
-    "label": "judge:2e9a8168244b",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311273.3,
-    "label": "judge:945d2cb9de7b",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311274.245,
-    "label": "judge:f7116d0398c3",
-    "outcome": "ok",
-    "usd": 0.0,
-    "expected": false
-   },
-   {
-    "t": 1796311275.079,
-    "label": "judge:3bcb17cbaa6e",
+    "t": 1796313782.462,
+    "label": "judge:c97fcc5d7a54",
     "outcome": "ok",
     "usd": 0.0,
     "expected": false
@@ -100,87 +80,38 @@
  "flash-lite": {
   "run": "eval-20261203-harness-check-judge-flash-lite",
   "cap_usd": 0.5,
-  "spent_usd": 0.002999,
-  "calls": 11,
+  "spent_usd": 0.000893,
+  "calls": 4,
   "halted": null,
   "refusal_policy": "first",
   "refusals_last_hour": 0,
   "events": [
    {
-    "t": 1796311278.005,
-    "label": "judge:31c440b61a40",
+    "t": 1796313786.496,
+    "label": "judge:d014a50013d4",
     "outcome": "ok",
-    "usd": 0.000459,
+    "usd": 0.000247,
     "expected": false
    },
    {
-    "t": 1796311285.538,
-    "label": "judge:d28b0b1409d7",
+    "t": 1796313805.984,
+    "label": "judge:f8aa7658daf1",
     "outcome": "ok",
-    "usd": 0.000306,
+    "usd": 0.000195,
     "expected": false
    },
    {
-    "t": 1796311292.874,
-    "label": "judge:a530a7cd0a96",
+    "t": 1796313806.938,
+    "label": "judge:7c340df0a9b8",
     "outcome": "ok",
-    "usd": 0.000284,
+    "usd": 0.000243,
     "expected": false
    },
    {
-    "t": 1796311294.974,
-    "label": "judge:2fc03fbad7de",
+    "t": 1796313840.557,
+    "label": "judge:34b55c7fc7af",
     "outcome": "ok",
-    "usd": 0.000293,
-    "expected": false
-   },
-   {
-    "t": 1796311297.173,
-    "label": "judge:92a6e7b2d097",
-    "outcome": "ok",
-    "usd": 0.000314,
-    "expected": false
-   },
-   {
-    "t": 1796311298.089,
-    "label": "judge:c66e15f6b259",
-    "outcome": "ok",
-    "usd": 0.000187,
-    "expected": false
-   },
-   {
-    "t": 1796311301.443,
-    "label": "judge:d6ad1b3c0bc4",
-    "outcome": "ok",
-    "usd": 0.000183,
-    "expected": false
-   },
-   {
-    "t": 1796311302.317,
-    "label": "judge:4b1675e4ef7d",
-    "outcome": "ok",
-    "usd": 0.000216,
-    "expected": false
-   },
-   {
-    "t": 1796311304.443,
-    "label": "judge:26ded1969334",
-    "outcome": "ok",
-    "usd": 0.000186,
-    "expected": false
-   },
-   {
-    "t": 1796311306.017,
-    "label": "judge:fbc3252e0667",
-    "outcome": "ok",
-    "usd": 0.000303,
-    "expected": false
-   },
-   {
-    "t": 1796311308.359,
-    "label": "judge:72d1e65649b4",
-    "outcome": "ok",
-    "usd": 0.000268,
+    "usd": 0.000208,
     "expected": false
    }
   ]

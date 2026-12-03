@@ -1,7 +1,7 @@
 # Live harness check — 2026-12-03
 
 PM-approved check before the 3.3 baseline (cap raised to $5.00 Claude by the PM). Run: `docs/RESULTS/runs/20261203-harness-check/`.
-Driver: `scripts/live_harness_check.py` (items spread across kinds/templates/categories). Claude spend **$0.47**; project total **$1.30 / $50**.
+Driver: `scripts/live_harness_check.py` (items spread across kinds/templates/categories). Claude spend **$0.49**; project total **$1.33 / $50**.
 Gemini Flash-Lite $0 (free tier; ledger shows $0.003 at list price). Nemotron on the GB10 $0.
 
 ## Workloads (all ran end to end on the real API, no halts)
@@ -30,3 +30,13 @@ Flash-Lite vs Nemotron 9%; Flash-Lite vs Claude 18%.
 4. Opus rationale hit 600 max_tokens (SchemaInvalid halt) → 1,500 and "two sentences at most".
 5. W1 rows lacked retrieved docs → `retrieved` and `gold_retrieved` recorded.
 6. Gemini 3.8 Flash unavailable for hours → ADR-024 (PM): Nemotron second judge, Flash-Lite check judge.
+
+## PM decisions and re-judge (2026-12-03)
+1. **S3 rubric approved:** "Extra IT help cited from the knowledge base is not an invented fact (citations are scored
+   separately)", with an explicit score-1 band. The 4 decline items were re-judged by all three judges ($0.023 Claude);
+   first-round verdicts kept in `runs/20261203-harness-check/judge-rubric-v1.jsonl`.
+2. **Excluded:** `w1-fact-data_classification-1` (`data/eval/exclusions.json`). Not run, judged or scored; frozen files and
+   hashes unchanged (`verify` OK).
+3. **Result:** Claude vs Nemotron 0/10 disagreements; Flash-Lite vs Nemotron 0/10; Flash-Lite vs Claude 0/10. Stop rule clear.
+   Small sample: the baseline's 30-item overlap plus the PM's blind scores is the real validation.
+4. Nemotron kept running for judging.

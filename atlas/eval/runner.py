@@ -11,11 +11,19 @@ import time
 from collections import defaultdict
 
 from atlas import config
-from atlas.eval import harness, judge, metrics
+from atlas.eval import harness, judge, metrics, suites
 from atlas.gateway.gateway import Gateway
 from atlas.gateway.runguard import RunGuard
 
 SPLITS = {"test": ("test", "gemini40")}
+
+
+EXCLUSIONS = suites.EVAL / "exclusions.json"
+
+
+def excluded() -> set[str]:
+    """Item ids the PM excluded (data/eval/exclusions.json): not run, judged or scored; the frozen files are untouched."""
+    return set(json.loads(EXCLUSIONS.read_text())["items"]) if EXCLUSIONS.exists() else set()
 
 
 def _items(suite: str, split: str) -> list[dict]:
@@ -25,7 +33,8 @@ def _items(suite: str, split: str) -> list[dict]:
             rows += harness.load(suite, sp)
         except FileNotFoundError:
             pass
-    return rows
+    drop = excluded()
+    return [r for r in rows if r["id"] not in drop]
 
 
 def _retriever():
@@ -62,7 +71,11 @@ def run(a) -> None:
 
 def _load_run(run_id: str) -> dict[str, list[dict]]:
     d = harness.RUNS / run_id
-    return {p.stem: [json.loads(x) for x in p.read_text().splitlines()] for p in d.glob("w?.jsonl")}
+    drop = excluded()
+    return {
+        p.stem: [r for r in (json.loads(x) for x in p.read_text().splitlines()) if r["id"] not in drop]
+        for p in d.glob("w?.jsonl")
+    }
 
 
 def judge_run(a, free_cap: float = 0.50) -> None:
@@ -90,7 +103,7 @@ def judge_run(a, free_cap: float = 0.50) -> None:
         summaries[judge_name] = guard.summary()
         print(f"judge {judge_name}: spent ${guard.spent:.4f} of ${cap:.2f}; halted={guard.halted}", flush=True)
     (d / "run-judge.json").write_text(json.dumps(summaries, indent=1))
-    rows = [json.loads(x) for x in path.read_text().splitlines()]
+    rows = [r for r in (json.loads(x) for x in path.read_text().splitlines()) if r["id"] not in excluded()]
     print(json.dumps(judge.agreement(rows), indent=1))
     print(f"errors: {sum(1 for r in rows if not r.get('verdict'))} of {len(rows)} rows")
 
@@ -101,6 +114,7 @@ def report(a) -> dict:
     d = harness.RUNS / run_id
     jpath = d / "judge.jsonl"
     jrows = [json.loads(x) for x in jpath.read_text().splitlines()] if jpath.exists() else []
+    jrows = [r for r in jrows if r["id"] not in excluded()]
     verdict = defaultdict(list)
     for r in jrows:
         if r.get("verdict") and r["judge"] in judge.judging.JUDGES:  # the check judge is reported, never counted
