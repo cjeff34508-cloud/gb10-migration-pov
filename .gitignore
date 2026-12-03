@@ -6,7 +6,7 @@ secrets*
 *_KEY
 *-token
 # generated data, weights, results with raw outputs
-data/generated/
+data/generated/*
 data/public/
 models/
 *.db
@@ -17,3 +17,5 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+!data/generated/eval/
+data/generated/eval/*.log
