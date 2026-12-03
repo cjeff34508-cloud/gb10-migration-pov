@@ -311,3 +311,11 @@ def test_s3_rubric_does_not_count_kb_backed_extra_help_as_invented():
     it = next(r for r in harness.load("w1") if r["kind"] == "out_of_scope")
     text = judge.rubric(it, {"answer": "x"})
     assert "not an invented fact" in text and "1 = declines" in text
+
+
+def test_a_halt_mid_suite_records_errors_instead_of_losing_the_suite(tmp_path):
+    w1 = harness.load("w1")[:4]
+    h, fake, _ = make(lambda b: ("", "refusal"), tmp_path)  # eval policy: the first refusal halts the run
+    out = h.w1(w1)
+    assert len(out) == 4 and out[0]["error"] == "Refused"
+    assert {r["error"] for r in out[1:]} == {"RunHalted"} and len(fake.requests) == 1  # no network after the halt

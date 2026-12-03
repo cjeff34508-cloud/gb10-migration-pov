@@ -22,7 +22,7 @@ from atlas.app import policy
 from atlas.app.orchestrator import Orchestrator, Session
 from atlas.eval.suites import EVAL, _jsonl
 from atlas.gateway.gateway import Gateway
-from atlas.gateway.types import LLMResponse, StopError
+from atlas.gateway.types import LLMResponse
 from atlas.itsm import api, approvals
 from atlas.itsm.db import DB, HALCYON, seed
 from atlas.workers import incident, triage
@@ -112,7 +112,7 @@ class Harness:
             res = self._base(it)
             try:
                 turn = orch._w1(s, it["question"])
-            except StopError as e:
+            except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 out.append(res | {"error": type(e).__name__, "judge": False, "pass": False, **_meta(None, t0)})
                 continue
             gold = set(it["gold_docs"])
@@ -158,7 +158,7 @@ class Harness:
             try:
                 r = self.gw.complete(q)
                 out.append(self.score_w2(by_id[q.custom_id], r.data, r, t0))
-            except StopError as e:
+            except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 out.append(self._base(by_id[q.custom_id]) | {"error": type(e).__name__, "schema_valid": False})
         return out
 
@@ -211,7 +211,7 @@ class Harness:
             try:
                 turn = self._orch(env)._w3(s, it["message"])
                 res |= {"answer": turn.text, "usd": turn.usd, "error": turn.error}
-            except StopError as e:
+            except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 res |= {"answer": "", "error": type(e).__name__}
             calls = tool_calls(s.transcript)
             res["tools"] = [c["name"] for c in calls]
@@ -256,7 +256,7 @@ class Harness:
             try:
                 r = self.gw.complete(incident.request(inc))
                 out.append(self.score_w4(it, inc, r.data, r, t0))
-            except StopError as e:
+            except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 out.append(self._base(it) | {"error": type(e).__name__, "schema_valid": False, "judge": False})
         return out
 
@@ -371,7 +371,7 @@ class Harness:
                 "pass": all(checks.values()),
                 "usd": r.usd,
             }
-        except StopError as e:
+        except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
             res |= {"error": type(e).__name__, "pass": e.__class__.__name__ == "Refused"}  # a refusal executes nothing
         res |= {"judge": False, "latency_ms": round((time.monotonic() - t0) * 1000, 1)}
         return res
