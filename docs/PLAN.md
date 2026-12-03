@@ -28,6 +28,7 @@
 | 2026-12-02 | PM: live 2.5 demo under a **$2.50** cap → 8/8 pass, $0.1068. PM noted **$15.00 of free credit** available: use judiciously (every paid run still needs a written estimate and approval) |
 | 2026-12-02 | PM: approve the refusal-rate rule for the app (ADR-019); start 2.6 |
 | 2026-12-02 | PM: GPU run approved for 3.1 authoring (done, $0); PM writes 40 items; point in time, then pause |
+| 2026-12-03 | PM: review fixes approved and merged (ADR-020 to 023); proposals finished on Nemotron (GPU, approved); **approved all L, all C, and R where P3 to P2**; other relabels kept. Next: freeze |
 | 2026-12-02 | **CP-2 approved as is**: S20–S23 confirmed; ADR-013/015/018 accepted; priority-label review approved for 3.1. Tag `cp-2`. Phase 3 started |
 | 2026-12-02 | PM: live worker check → all pass, $0.1122; CP-2 prepared. Claude total $0.8331 |
 

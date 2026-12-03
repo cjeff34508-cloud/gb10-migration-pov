@@ -1,6 +1,6 @@
 # Evaluation suites (Phase 3.1)
 
-**State 2026-12-02: draft, all five suites built** ([authoring run](RESULTS/eval-authoring-2026-12-02.md)); waiting for the 40 PM items and the priority review. The suites are frozen
+**State 2026-12-03: draft, all five suites built; W2 corrections applied (PM review + approved proposals)** ([authoring run](RESULTS/eval-authoring-2026-12-02.md)); waiting for the 40 PM items and the priority review. The suites are frozen
 (manifest `status: frozen`, SHA-256 per file, enforced by a test) only after the PM approves them. From then on the test
 sets never change; prompt work uses the dev sets only.
 
@@ -25,3 +25,9 @@ Files: `data/eval/*.jsonl` + `data/eval/MANIFEST.json`. Tools: `python -m atlas.
 ## PM review in progress
 `data/review/w2-priority-review.md`: 60 W2 test tickets, 15 per priority. Early rows show the pattern behind the 72%
 priority score: several single-user tickets are labelled P1 because the text says "others are affected too".
+
+## W2 corrections applied (2026-12-03)
+From `data/eval/w2-corrections.json`, all PM-approved: 60 reviewed labels (14 changed) and 8 wording edits; 82
+model-proposed relabels P3 to P2 (the other 67 proposals kept the current label); the leaked "others don't know" clause
+removed from 24 tickets; clean text for the 20 planted-injection tickets (originals in W5). W2 test is now P1 19,
+P2 113, P3 87, P4 81; dev P1 7, P2 46, P3 19, P4 28. Every corrected ticket carries a `corrected` note.
