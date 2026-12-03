@@ -118,3 +118,15 @@ def test_gemini_judge_route_is_allowed_only_for_judging():
     assert g.route(LLMRequest("judge", [], model_override=config.GEMINI_JUDGE)) == ("gemini", config.GEMINI_JUDGE)
     with pytest.raises(config.ConfigError):
         g.route(LLMRequest("W1", [], model_override=config.GEMINI_JUDGE))
+
+
+def test_frozen_suites_cannot_be_rewritten_by_the_build_tools():
+    import json
+
+    import pytest
+
+    m = json.loads(suites.MANIFEST.read_text())
+    assert m["status"] == "frozen"
+    with pytest.raises(suites.Frozen):
+        suites._write("w2-test.jsonl", [])
+    assert suites.verify() == []

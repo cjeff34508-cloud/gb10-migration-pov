@@ -1,4 +1,4 @@
-# Status: Phase 3.1, review fixes merged; W2 corrections applied; suites ready to freeze (PM)
+# Status: Phase 3.1 done, suites frozen (tag `eval-freeze-1`); step 3.2 started
 
 **Point in time:** 3 December 2026 · **Spend:** Claude **$0.8331** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -8,7 +8,7 @@
 > router revised on dev data (ADR-023), priority rules v2 + corrections + linked Security tickets for injections
 > (ADR-020), split Claude/Gemini judging (ADR-021), redaction formats, KB text fixes (re-indexed on CPU).
 > **Done 2026-12-03:** branch approved and merged; W2 proposals approved (all L, all C, R P3 to P2) and applied.
-> **Waiting on the PM:** approve the freeze. No paid calls or GPU use since the pause.
+> **Suites frozen 2026-12-03** (PM approval): 14 files, 866 items, tag `eval-freeze-1`. **Now: step 3.2** (harness + split judges). No paid calls or GPU use since the pause.
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
