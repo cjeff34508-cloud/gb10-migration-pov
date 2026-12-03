@@ -298,3 +298,20 @@ item Nemotron judges as a **check judge**: reported (`check_vs_nemotron`, `check
 grades fairly, and results are reported per judge. (2) During Phase 4 the GPU holds the model under test (one-model
 rule), so GB10 runs are judged after the run, with a model swap. (3) Each judge runs under its own RunGuard, so a free
 judge's outage cannot halt the paid Claude half.
+
+## ADR-025 — Egress PII redaction in the gateway, built before Phase 4
+**Status:** Accepted (PM, 2026-12-03). Moves the redaction part of step 5.1 ahead of Phase 4; the hybrid router stays in 5.1.
+**Context:** The CISO's driver is that employee PII must not leave the box. Every cloud call carried full ticket text,
+directory records and incident chats. S14 (PII in cloud egress, hybrid mode) = 0 is a hard gate.
+**Decision:** `atlas/gateway/egress.py`, applied by the gateway to every Claude and Gemini call (sync and batch) when
+`egress_redact` is on: default **on** in `gb10` and `hybrid` mode, **off** in `claude` mode (the measured current state,
+kept comparable with the baseline); `ATLAS_EGRESS_REDACT` overrides. (1) **Scrub** names, emails, phones and badge ids
+from the directory (accent-tolerant) and by pattern, into stable placeholders (`[PERSON-1]`); internal ids (U00001,
+tickets, incidents) are kept. (2) **Verify** the scrubbed payload against every directory value and the email/phone
+patterns; any hit **blocks the call before the network** (`EgressBlocked`). (3) **Restore** placeholders in replies and
+tool-call arguments on the box. Batch reverse maps are kept on the box (`logs/egress/<batch>.json`, mode 600).
+**Exempt:** judging (evaluation tooling on synthetic data; graded identically for every run, ADR-021).
+**Consequences:** Measured on the whole dataset (2,844 realistic requests): 0 blocked, 0 restore mismatches, no
+directory PII left. Known limits: values not in the directory and not matching a pattern (an unusual phone format, a
+customer's name) pass; first names that are also words are kept only as a sentence-initial verb ("Mark the ticket...").
+The quality effect on Claude of answering with placeholders is not yet measured (a small paid check, PM approval).
