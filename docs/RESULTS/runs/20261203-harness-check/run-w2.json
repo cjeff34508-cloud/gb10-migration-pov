@@ -1,0 +1,18 @@
+{
+ "run": "eval-20261203-harness-check-w2",
+ "cap_usd": 0.03,
+ "spent_usd": 0.002362,
+ "calls": 1,
+ "halted": null,
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796305120.203,
+   "label": "batch msgbatch_019X27rfCJDoqnhh7m7bqos2",
+   "outcome": "ok",
+   "usd": 0.002362,
+   "expected": false
+  }
+ ]
+}

@@ -31,9 +31,13 @@ def _text(content) -> str:
     return "".join(b.get("text", "") for b in content if b.get("type") == "text")
 
 
+RETRY_STATUS = (429, 500, 503)  # busy / rate-limited / transient: retried with backoff
+BACKOFF_S = (5, 20, 60)
+
+
 class GeminiAdapter:
-    def __init__(self, transport=_http, key: str | None = None):
-        self.transport = transport
+    def __init__(self, transport=_http, key: str | None = None, sleep=time.sleep, backoff=BACKOFF_S):
+        self.transport, self.sleep, self.backoff = transport, sleep, backoff
         self._key = key
 
     def key(self) -> str:
@@ -63,6 +67,11 @@ class GeminiAdapter:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.key()}"}
         t = time.monotonic()
         status, raw = self.transport(URL, body, headers, 120.0)
+        for wait in self.backoff:  # free tier: 503 "high demand" and 429 quota spikes are usually short
+            if status not in RETRY_STATUS:
+                break
+            self.sleep(wait)
+            status, raw = self.transport(URL, body, headers, 120.0)
         if status != 200:
             raise RuntimeError(f"Gemini HTTP {status}: {raw[:200].decode('utf-8', 'replace')}")
         d = json.loads(raw)

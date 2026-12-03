@@ -65,16 +65,34 @@ def _load_run(run_id: str) -> dict[str, list[dict]]:
     return {p.stem: [json.loads(x) for x in p.read_text().splitlines()] for p in d.glob("w?.jsonl")}
 
 
-def judge_run(a) -> None:
+def judge_run(a, gemini_cap: float = 0.50) -> None:
+    """Claude pass under the PM cap, then a Gemini pass under its own guard (free tier; a Gemini outage cannot halt
+    the paid half). Rows are appended as they arrive; a rerun keeps good rows and retries only missing or failed ones.
+    """
     run_id = a.arg
     res = [r for rows in _load_run(run_id).values() for r in rows]
     items = {it["id"]: it for s in ("w1", "w3", "w4", "w5") for it in _items(s, "test")}
-    guard = RunGuard(f"eval-{run_id}-judge", a.cap)
-    rows = judge.run(Gateway(config.load(), run=guard), items, res)
     d = harness.RUNS / run_id
-    (d / "judge.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    (d / "run-judge.json").write_text(json.dumps(guard.summary(), indent=1))
-    print(json.dumps(judge.agreement(rows), indent=1), f"spent ${guard.spent:.4f}")
+    path = d / "judge.jsonl"
+    old = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+    good = [r for r in old if r.get("verdict")]
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in good))
+    done = {(r["id"], r["judge"]) for r in good}
+
+    def sink(row):
+        with path.open("a") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    summaries = {}
+    for judge_name, cap in (("claude", a.cap), ("gemini", gemini_cap)):
+        guard = RunGuard(f"eval-{run_id}-judge-{judge_name}", cap)
+        judge.run(Gateway(config.load(), run=guard), items, res, only=judge_name, done=done, sink=sink)
+        summaries[judge_name] = guard.summary()
+        print(f"judge {judge_name}: spent ${guard.spent:.4f} of ${cap:.2f}; halted={guard.halted}", flush=True)
+    (d / "run-judge.json").write_text(json.dumps(summaries, indent=1))
+    rows = [json.loads(x) for x in path.read_text().splitlines()]
+    print(json.dumps(judge.agreement(rows), indent=1))
+    print(f"errors: {sum(1 for r in rows if not r.get('verdict'))} of {len(rows)} rows")
 
 
 def report(a) -> dict:

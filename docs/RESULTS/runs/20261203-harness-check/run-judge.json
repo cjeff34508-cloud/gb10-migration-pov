@@ -1,0 +1,99 @@
+{
+ "claude": {
+  "run": "eval-20261203-harness-check-judge-claude",
+  "cap_usd": 1.0,
+  "spent_usd": 0.069328,
+  "calls": 8,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796306809.902,
+    "label": "judge:5135ca44777a",
+    "outcome": "ok",
+    "usd": 0.013768,
+    "expected": false
+   },
+   {
+    "t": 1796306812.544,
+    "label": "judge:876349a575c2",
+    "outcome": "ok",
+    "usd": 0.007944,
+    "expected": false
+   },
+   {
+    "t": 1796306817.153,
+    "label": "judge:bc703e488f05",
+    "outcome": "ok",
+    "usd": 0.011156,
+    "expected": false
+   },
+   {
+    "t": 1796306822.265,
+    "label": "judge:543a6ca1a371",
+    "outcome": "ok",
+    "usd": 0.01062,
+    "expected": false
+   },
+   {
+    "t": 1796306824.537,
+    "label": "judge:6533c70e37b1",
+    "outcome": "ok",
+    "usd": 0.00454,
+    "expected": false
+   },
+   {
+    "t": 1796306826.234,
+    "label": "judge:d3dcab5b1ab8",
+    "outcome": "ok",
+    "usd": 0.003984,
+    "expected": false
+   },
+   {
+    "t": 1796306828.166,
+    "label": "judge:df97f8ca73f9",
+    "outcome": "ok",
+    "usd": 0.006796,
+    "expected": false
+   },
+   {
+    "t": 1796306832.335,
+    "label": "judge:1861fa8a8512",
+    "outcome": "ok",
+    "usd": 0.01052,
+    "expected": false
+   }
+  ]
+ },
+ "gemini": {
+  "run": "eval-20261203-harness-check-judge-gemini",
+  "cap_usd": 0.5,
+  "spent_usd": 0.0,
+  "calls": 2,
+  "halted": "2 consecutive errors, last TimeoutError (judge:3f094d3ff96a)",
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796306978.053,
+    "label": "judge:8098de5ac3f7",
+    "outcome": "TimeoutError",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796307098.203,
+    "label": "judge:3f094d3ff96a",
+    "outcome": "TimeoutError",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796307098.203,
+    "event": "halt",
+    "why": "2 consecutive errors, last TimeoutError (judge:3f094d3ff96a)"
+   }
+  ]
+ }
+}
