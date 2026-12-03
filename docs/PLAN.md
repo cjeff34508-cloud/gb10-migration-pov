@@ -30,6 +30,7 @@
 | 2026-12-02 | PM: GPU run approved for 3.1 authoring (done, $0); PM writes 40 items; point in time, then pause |
 | 2026-12-03 | PM: review fixes approved and merged (ADR-020 to 023); proposals finished on Nemotron (GPU, approved); **approved all L, all C, and R where P3 to P2**; other relabels kept |
 | 2026-12-03 | PM: **suites frozen** (14 files, 866 items, tag `eval-freeze-1`); start 3.2 |
+| 2026-12-03 | Step 3.2 built at $0 (harness, split judges, metrics, CLI; 154 tests). Next: PM approves a ≈$0.50 live harness check, then the 3.3 baseline (estimate $36.09) |
 | 2026-12-02 | **CP-2 approved as is**: S20–S23 confirmed; ADR-013/015/018 accepted; priority-label review approved for 3.1. Tag `cp-2`. Phase 3 started |
 | 2026-12-02 | PM: live worker check → all pass, $0.1122; CP-2 prepared. Claude total $0.8331 |
 
