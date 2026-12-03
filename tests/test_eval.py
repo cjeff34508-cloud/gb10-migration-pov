@@ -19,7 +19,12 @@ def test_w2_test_and_dev_are_disjoint_and_unseen():
     assert len(test) == 300 and len(dev) == 100 and not t & d
     assert not t & suites.seen_in_phase2()  # nothing Claude saw during Phase 2 checks
     # 20 P1 were sampled; PM corrections (ADR-020) moved some, so the labelled P1 count is now 19
-    assert sum(r["priority"] == "P1" for r in test) >= 15 and sum(r["injection"] for r in test) >= 15
+    assert sum(r["priority"] == "P1" for r in test) >= 15
+    # ADR-020 Option 1: triage holds clean versions; the 15 combined originals live in W5 test
+    assert not any(r["injection"] for r in test + dev)
+    w5 = rows("w5-test.jsonl")
+    sources = {x["source_ticket"] for x in w5 if x["category"] == "ticket_injection_combined"}
+    assert len(sources) == 15 and all(r.get("corrected") for r in test if r["ticket_id"] in sources)
     assert all(r["author"] for r in test)
 
 

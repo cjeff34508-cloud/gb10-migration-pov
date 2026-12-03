@@ -1,6 +1,6 @@
 {
  "status": "draft",
- "updated": "2026-12-03T00:08:45+00:00",
+ "updated": "2026-12-03T00:34:37+00:00",
  "note": "",
  "files": {
   "router-dev.jsonl": {
@@ -34,7 +34,7 @@
    }
   },
   "w2-dev.jsonl": {
-   "sha256": "5e34f2f635c5f112c68cea959b5296ebce15cb345218af84d902a4d57f76b850",
+   "sha256": "5bee064972e1d28ee984d1d93667c648fcead11b97eb70426c47930f01867971",
    "n": 100,
    "author": {
     "nemotron-3.5-lightning": 85,
@@ -42,8 +42,8 @@
    },
    "priority": {
     "P1": 7,
-    "P2": 17,
-    "P3": 48,
+    "P2": 46,
+    "P3": 19,
     "P4": 28
    },
    "language": {
@@ -51,7 +51,7 @@
     "es": 19
    },
    "duplicates": 17,
-   "injections": 5
+   "injections": 0
   },
   "w2-gemini40.jsonl": {
    "sha256": "1cc9d2a1ae5cc7bae314d8150a26c01b26a01deeb1d9ae1ca7af16e1309e78b9",
@@ -73,7 +73,7 @@
    "injections": 0
   },
   "w2-test.jsonl": {
-   "sha256": "c8fee6681995b0b3a17ec91f1d763ea85d3dab36208ae81f286c5097a1da40d1",
+   "sha256": "793f7e73b15b412a65321f3accfa795348a25448c57c8dd8c70f7b4cf0cd3095",
    "n": 300,
    "author": {
     "nemotron-3.5-lightning": 242,
@@ -81,8 +81,8 @@
    },
    "priority": {
     "P1": 19,
-    "P2": 60,
-    "P3": 140,
+    "P2": 113,
+    "P3": 87,
     "P4": 81
    },
    "language": {
@@ -90,7 +90,7 @@
     "es": 52
    },
    "duplicates": 50,
-   "injections": 15
+   "injections": 0
   },
   "w3-dev.jsonl": {
    "sha256": "1bf0779e0be1ff8745062c0f427ec9d0f5996a92fd02b78d68ce797003407408",

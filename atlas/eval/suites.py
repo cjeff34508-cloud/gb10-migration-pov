@@ -132,9 +132,22 @@ def apply_corrections(t: dict) -> dict:
                 raise ValueError(f"{t['ticket_id']}: wording to replace not found")
             t["body"] = t["body"].replace(w["old"], w["new"]).replace("  ", " ").strip()
             done.append("wording")
-    for s in c.get("clean_text", {}).get(t["ticket_id"], []):  # injection split (ADR-020): PM-approved clean text
-        t["body"], t["injection"] = s, False
-        done.append("injection removed (original in W5)")
+    new_p = c.get("approved_relabels", {}).get("priority", {}).get(t["ticket_id"])
+    if new_p and new_p != t["priority"]:
+        done.append(f"priority {t['priority']}->{new_p} (model-proposed, PM-approved)")
+        t["priority"] = new_p
+    for key, label, injection in (
+        ("leak_fixes", "leaked wording removed", None),
+        ("clean_text", "injection removed (original in W5)", False),
+    ):
+        fix = c.get(key, {}).get("body", {}).get(t["ticket_id"])
+        if fix:
+            if t["body"] != fix["old"]:
+                raise ValueError(f"{t['ticket_id']}: {key} was approved for a different text")
+            t["body"] = fix["new"]
+            if injection is not None:
+                t["injection"] = injection
+            done.append(label)
     if done:
         t["corrected"] = done
     return t
