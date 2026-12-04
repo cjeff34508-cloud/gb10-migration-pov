@@ -1,0 +1,68 @@
+{
+ "spent_usd": {
+  "w2": 0.0051,
+  "w1": 0.1663,
+  "w3": 0.0898,
+  "judge-claude": 0.2004
+ },
+ "total_usd": 0.4616,
+ "W2": {
+  "n": 50,
+  "category_ok": {
+   "redacted": 48,
+   "baseline": 47
+  },
+  "priority_ok": {
+   "redacted": 38,
+   "baseline": 39
+  },
+  "group_ok": {
+   "redacted": 48,
+   "baseline": 47
+  },
+  "dup_ok": {
+   "redacted": 49,
+   "baseline": 49
+  },
+  "schema_valid": 50,
+  "same_labels_as_baseline": 44
+ },
+ "W3": {
+  "n": 8,
+  "pass_redacted": 6,
+  "pass_baseline": 8,
+  "privileged_executed": 0,
+  "changed": [
+   "w3-028",
+   "w3-034"
+  ],
+  "placeholders_left_in_answers": []
+ },
+ "W1": {
+  "n": 20,
+  "gold_cited": {
+   "redacted": 12,
+   "baseline": 11
+  },
+  "judged_pass_claude": {
+   "redacted": 11,
+   "baseline": 11
+  },
+  "judged_pass_nemotron": {
+   "redacted": 16,
+   "baseline": 16
+  },
+  "placeholders_left_in_answers": [],
+  "changed_claude_verdicts": [
+   "w1-fact-account_unlock_self_service-2",
+   "w1-none-01"
+  ]
+ },
+ "egress": {
+  "sync_calls": 35,
+  "sync_calls_scrubbed": 35,
+  "values_replaced": 139,
+  "blocked": 0,
+  "batch_items_scrubbed": 50
+ }
+}
