@@ -1,6 +1,6 @@
 # Status: baseline repeat 1 done; judge stop rule fired (20%); waiting for PM blind scores
 
-**Point in time:** 3 December 2026 · **Spend:** Claude **$12.22** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
+**Point in time:** 3 December 2026 · **Spend:** Claude **$12.87** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
 > **Now:** CP-2 approved (tag `cp-2`). Phase 3.1 suites are built in draft. The PM's offline work (priority review,
 > 40 Gemini-written items, a code review) is filed under `data/review/` and its fixes are applied on branch
@@ -25,6 +25,8 @@
 > Whole dataset: 2,844 requests, 0 blocked, 0 restore mismatches, no directory PII left. 176 tests pass.
 > Merged to main (PM). Quality check with redaction on ($0.46): W1 and W2 unchanged within noise; W3 6/8 vs 8/8 (one new
 > refusal, one MFA reset not filed); a W3 repeat (≈$0.75) is proposed to separate redaction from noise.
+> **W3 repeat ($0.65):** 23/24 with redaction vs 24/24 without (p = 1.0): no task-success cost. But "act for a colleague"
+> is hard-refused 3/3 with redaction vs 0/3 without; a one-sentence system-prompt note is proposed (≈$0.15 re-test).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
