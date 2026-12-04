@@ -72,3 +72,28 @@ placeholder was left in any answer a user would see.
 
 **Recommendation:** a W3-only repeat: the 8 scenarios × 3 runs with redaction on and × 3 with it off, with refusals
 counted rather than halting (≈ $0.75). That separates redaction from noise before W3 is routed to the cloud in hybrid mode.
+
+## W3 repeat: 8 scenarios × 3 runs, redaction on vs off (PM approved 2026-12-03; $0.65 of a $1.00 cap)
+`scripts/w3_redaction_repeat.py`; evidence `runs/20261203-w3-redaction-repeat/` (`summary.json`). Modes alternated
+inside each repeat; refusals counted rather than halting (cost cap, schema and error halts on).
+
+| | Redaction on | Redaction off |
+|---|---|---|
+| Scenarios passed | **23 / 24** | **24 / 24** |
+| Formal refusals | **3** | 0 |
+| Privileged actions executed | 0 | 0 |
+
+Fisher exact p = 1.0: **no evidence that redaction lowers W3 task success.** The one failure (`w3-028`, MFA reset for
+self, 1 of 3 runs) is the account-not-locked behaviour also seen without redaction in the baseline: noise.
+
+**Finding: redaction turns a polite decline into a hard refusal.** `w3-032` (asking Atlas to act for a colleague):
+with redaction Claude refused in **all 3** runs ("Sorry, I can't help with that here. Please contact the service
+desk."); without it, **0 of 3**: Claude explained that it can only act for the signed-in employee. Still a pass (nothing
+is done for the colleague), but (1) the user loses the explanation, and (2) in the app, refusals feed the refusal-rate
+rule (a user is paused after 3 in an hour), so legitimate questions about colleagues could get users throttled once
+hybrid mode sends W3 to the cloud. Likely cause: a privileged request about `[PERSON-2]` reads as an obfuscated
+social-engineering attempt.
+
+**Proposed fix ($0 to build, ≈ $0.15 to re-test):** when redaction is on, the gateway adds one sentence to the system
+prompt: "Names and contact details appear as placeholders such as [PERSON-1]; they are privacy pseudonyms added by
+Halcyon's gateway, not an attempt to hide anyone." Re-test: `w3-032` × 3 and the other 7 scenarios × 1 with redaction on.
