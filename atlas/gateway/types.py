@@ -30,6 +30,7 @@ class LLMResponse:
     content: list[dict] = field(default_factory=list)  # raw assistant blocks, to append unchanged in tool loops
     usd: float = 0.0
     latency_ms: float = 0.0
+    ttft_ms: float | None = None  # time to first token, when streamed (S12)
     batch: bool = False
     data: dict | list | None = None  # parsed structured output (set by the gateway when a schema was requested)
     raw: dict | None = None  # the provider message as JSON, recorded as a replay fixture (ADR-010)
