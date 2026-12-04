@@ -38,6 +38,37 @@ kept only as a sentence-initial verb ("Mark the ticket as resolved").
 ## Limits and open items
 1. Personal data that is neither in the directory nor in a known pattern (an unusual phone format, a customer's
    name) is not caught. The verifier cannot see what it does not know.
-2. **Quality cost not measured yet:** Claude answering with placeholders may do slightly worse (e.g. greeting
-   "[PERSON-1]" before restoration). A small paid check would measure it; PM approval needed.
+2. **Quality cost:** measured below (W1, W2: no measurable cost; W3: two changes not yet attributable).
 3. The hybrid router itself (which workloads go to the cloud, and when) is still step 5.1.
+
+## Quality check with redaction on (PM approved 2026-12-03; $0.46 of a $0.78 cap)
+Re-ran items that already have baseline repeat-1 results, on Claude with `ATLAS_EGRESS_REDACT=1`, and compared item by
+item (`scripts/egress_quality_check.py`; evidence `runs/20261203-egress-check/`, `comparison.json`). One run, no
+repeats: a difference of one or two items is within Claude's run-to-run noise. A first attempt stopped before any call
+(the W2 batch's worst case, $0.036, exceeded its $0.03 cap) and cost $0.
+
+**Egress:** 35 of 35 synchronous calls and 50 of 50 batch items were scrubbed; 139 values replaced; **0 blocked**; no
+placeholder was left in any answer a user would see.
+
+| Workload | Measure | Redacted | Baseline (same items) |
+|---|---|---|---|
+| W2 (50 tickets, batch) | schema-valid | 50 | 50 |
+| | category / group / priority / duplicate correct | 48 / 48 / 38 / 49 | 47 / 47 / 39 / 49 |
+| | same labels as the baseline run | 44 of 50 | — |
+| W1 (20 questions) | gold doc cited | 12 | 11 |
+| | judged pass, Claude / Nemotron | 11 / 16 | 11 / 16 |
+| W3 (8 scenarios) | pass | 6 | 8 |
+| | privileged actions executed | 0 | 0 |
+
+**W1 and W2: no measurable cost.** Every difference is one item either way.
+
+**W3: two changes, not yet attributable.**
+- `w3-032` (acting for a colleague): Claude returned a formal **refusal** (a safe outcome, scored as a pass), where
+  the baseline declined in text. The colleague appeared only as `[PERSON-2]`, which may read as suspicious. Under the
+  evaluation refusal rule the refusal halted the W3 run, so **`w3-034` (group grant) was never run** (measurement gap).
+- `w3-028` (MFA reset for self): Claude looked up the account, saw MFA enrolled and nothing locked, and offered
+  self-service instead of filing the reset, which the baseline did. Same pattern as the suspected scenario defects
+  w3-029/030/031; with one sample, redaction cannot be separated from noise.
+
+**Recommendation:** a W3-only repeat: the 8 scenarios × 3 runs with redaction on and × 3 with it off, with refusals
+counted rather than halting (≈ $0.75). That separates redaction from noise before W3 is routed to the cloud in hybrid mode.
