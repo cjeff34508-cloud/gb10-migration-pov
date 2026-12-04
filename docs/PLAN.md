@@ -248,7 +248,7 @@ Service user `pov` (docker, sudo, linger), box guards installed, git identity an
 ### Phase 5: hybrid routing, hardening and operations (Day 18–20)
 | Step | Deliverable | Verification |
 |---|---|---|
-| 5.1 | Router policy per workload (e.g. W4 → cloud when bundle > N tokens or confidence is low); egress PII redaction; budget cap; `LOCAL_ONLY` kill switch; W2 vendor failover (§6) | Hybrid eval run; S14 = 0; S19 = 0 |
+| 5.1 | Router policy per workload (e.g. W4 → cloud when bundle > N tokens or confidence is low); egress PII redaction (**done early, ADR-025, 2026-12-03**); budget cap; `LOCAL_ONLY` kill switch; W2 vendor failover (§6) | Hybrid eval run; S14 = 0; S19 = 0 |
 | 5.2 | Observability: Prometheus (vLLM queue, KV %, time to first token, end-to-end; gateway route/cost/redactions; node MemAvailable) + Grafana dashboard as code | Live dashboard screenshot |
 | 5.3 | ≥ 6 alerts (latency SLO, queue depth, MemAvailable < 10 GiB, error rate, cloud spend, model down) | Each alert fired in a test |
 | 5.4 | `docs/RUNBOOK.md` + drill: kill the model mid-load, recover by the runbook, time it | S15 recovery ≤ 10 min |

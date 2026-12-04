@@ -1,0 +1,49 @@
+{
+ "by_workload": {
+  "W2": {
+   "requests": 2000,
+   "blocked": 0,
+   "with_pii": 1449,
+   "replaced": {
+    "BADGE": 941,
+    "PHONE": 890,
+    "PERSON": 1375
+   },
+   "restore_mismatch": 0
+  },
+  "W4": {
+   "requests": 30,
+   "blocked": 0,
+   "with_pii": 30,
+   "replaced": {
+    "PERSON": 864
+   },
+   "restore_mismatch": 0
+  },
+  "W1": {
+   "requests": 150,
+   "blocked": 0,
+   "with_pii": 79,
+   "replaced": {
+    "EMAIL": 38,
+    "PHONE": 66
+   },
+   "restore_mismatch": 0
+  },
+  "W3": {
+   "requests": 664,
+   "blocked": 0,
+   "with_pii": 664,
+   "replaced": {
+    "PERSON": 1298,
+    "EMAIL": 664,
+    "BADGE": 664,
+    "PHONE": 664
+   },
+   "restore_mismatch": 0
+  }
+ },
+ "blocked_examples": [],
+ "kept_first_names_that_are_words": {},
+ "note": "2 directory first names are also ordinary words in Halcyon text and are not redacted on their own; full names always are. Ordinary-word list: 3878 words from the KB."
+}
