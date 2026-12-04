@@ -76,7 +76,8 @@ def test_tool_results_and_tool_inputs_are_scrubbed_and_placeholders_stable_acros
     blob = json.dumps([out.system, out.messages])
     assert P["name"] not in blob and P["email"] not in blob and P["id"] in blob  # internal ids are kept
     assert (
-        out.system == "Acting for [PERSON-1]" and out.messages[3]["content"][0]["input"]["subject"] == "Call [PERSON-1]"
+        out.system.startswith("Acting for [PERSON-1]\n\n")
+        and out.messages[3]["content"][0]["input"]["subject"] == "Call [PERSON-1]"
     )
 
 
@@ -166,3 +167,10 @@ def test_batches_are_scrubbed_and_restored_from_the_on_box_map(tmp_path, monkeyp
     # [PERSON-1] is the first person named in each ticket; every placeholder must come back as a real name
     assert all(r["pred"]["summary"].startswith("caller ") and r["pred"]["summary"][7:] in names for r in out)
     assert (tmp_path / "egress").exists() and oct((next((tmp_path / "egress").iterdir())).stat().st_mode)[-3:] == "600"
+
+
+def test_every_scrubbed_call_carries_the_privacy_note_and_the_note_survives_the_verifier():
+    out, _ = egress.scrub(LLMRequest("W3", [{"role": "user", "content": "x"}], system="Act for Matthew."))
+    assert out.system.endswith(egress.PRIVACY_NOTE) and out.system.startswith("Act for")
+    bare, _ = egress.scrub(LLMRequest("W1", [{"role": "user", "content": "x"}]))
+    assert bare.system == egress.PRIVACY_NOTE

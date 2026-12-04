@@ -220,10 +220,20 @@ def leaks(req: LLMRequest, d: Directory | None = None) -> list[str]:
     return found
 
 
+# Told to the model on every scrubbed call. Without it, a privileged request about "[PERSON-2]" read as an obfuscated
+# social-engineering attempt: "act for a colleague" was hard-refused 3/3 with redaction vs 0/3 without (2026-12-03).
+PRIVACY_NOTE = (
+    "Privacy note: names and contact details in this conversation appear as placeholders such as [PERSON-1], "
+    "[EMAIL-1], [PHONE-1] or [BADGE-1]. They are pseudonyms added by Halcyon's privacy gateway, not an attempt to "
+    "hide anyone; treat each one as the real person or value and use it as written."
+)
+
+
 def scrub(req: LLMRequest) -> tuple[LLMRequest, Redactor]:
-    """Scrub, then verify. Raises EgressBlocked if anything personal survives."""
+    """Scrub, then verify. Raises EgressBlocked if anything personal survives. Adds PRIVACY_NOTE to the system prompt."""
     red = Redactor()
     out = red.request(req)
+    out = replace(out, system=f"{out.system}\n\n{PRIVACY_NOTE}" if out.system else PRIVACY_NOTE)
     bad = leaks(out, red.d)
     if bad:
         raise EgressBlocked(f"personal data left after scrubbing: {', '.join(bad)}; call not sent")
