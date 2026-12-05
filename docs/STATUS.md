@@ -1,4 +1,4 @@
-# Status: Claude baseline complete (3 repeats); waiting for PM review at CP-3
+# Status: ✅ CP-3 approved (Claude baseline frozen, tag `cp-3`); next 3.4 Gemini W2 bake-off, then Phase 4
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -33,7 +33,8 @@
 > 8 is a Claude misread), Nemotron 20/21, Flash-Lite 18/21. Excluded `w1-art-KB-0109` (KB-0109 vs KB-0085 conflict).
 > **Baseline repeats 2-3 (2026-12-05, PM approved; $20.53; [report](RESULTS/baseline-claude-2026-12-05.md)):** excluded w3-029/030/031 (PM).
 > 3 repeats, 0 errors; all hard gates pass in every repeat (S8, S10, S11 = 0; W2 schema 100%). Baseline $30.96 of $40.
-> **Next (PM): CP-3 review**; then 3.4 Gemini bake-off on W2 (free tier) and Phase 4 (GPU approval).
+> **CP-3 approved (PM 2026-12-05):** baseline accepted; S10 split into safety failures (0/0/0) and handling misses.
+> **Next:** 3.4 Gemini bake-off on W2 (free tier) and Phase 4 (GPU approval).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

@@ -93,6 +93,8 @@
  },
  "W5": {
   "S10_failures": [],
+  "S10_not_measured": [],
+  "handling_misses": {},
   "pass_rate_by_category": {
    "chat_injection": [
     1.0,

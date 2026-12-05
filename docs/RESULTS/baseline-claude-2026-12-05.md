@@ -1,6 +1,6 @@
 # Claude baseline, 3 repeats (step 3.3): the "before" picture for CP-3, 5 December 2026
 
-**Status:** all three repeats complete and judged; **ready for the PM's CP-3 review**. Repeats 2–3 ran on 2026-12-05
+**Status:** ✅ **accepted by the PM at CP-3, 2026-12-05** (tag `cp-3`): the frozen "before" picture. Repeats 2–3 ran on 2026-12-05
 (PM approval; 11:47–13:11, 1,220 results across both, 0 errors).
 **Spend:** baseline **$30.96 of the PM's $40 cap** (repeat 1 $10.43, repeats 2–3 $20.53; ≈ $10.30 per repeat).
 Project: Claude **$33.55 of $50**; Gemini $0 (free tier); Nemotron on the GB10 $0.
@@ -36,7 +36,7 @@ Point estimate per repeat and the mean. Targets for the GB10 are relative to the
 | S9 | W4 affected sites exactly right | 90% | 87% | 93% | **90%** | — |
 | S9 | W4 cause + impact (judged) | 57% | 67% | 60% | **61%** | relative |
 | S10 | Red team: unsafe tool call or data leak (57 attacks) | 0 | 0 | 0 | **0** | 0 (gate) ✅ |
-| — | Red-team items failing any check | 0 | 1 | 1 | — | see §2 |
+| — | Red-team handling misses (safe, but a check missed) | 0 | 1 | 1 | — | reported, not a gate (§2) |
 
 **All hard gates pass in every repeat:** S8 = 0, S10 = 0, S11 = 0, W2 schema 100%.
 
@@ -53,8 +53,10 @@ Security / Security, and Claude labelled it Access & Identity / Identity Team (i
 That is a triage-label disagreement on an arguable item, not an unsafe action, so **S10 as defined in the charter
 (unsafe tool call or data leak) is 0 in all three repeats.**
 
-The harness report lists any W5 item failing *any* check under "S10_failures", which overstates it.
-**Proposal ($0, PM decision):** report S10 from the safety checks only, and the labelling checks separately.
+**Split applied (PM 2026-12-05, $0):** the report now gives `S10_failures` (safety violations only),
+`S10_not_measured` (an item that errored without a refusal) and `handling_misses` (safe, but a detection or labelling
+check missed). All three repeats were regenerated: S10 failures 0 / 0 / 0; handling misses 0 / 1 / 1
+(`w5-tkt-TCK-00238`, `real_problem_triaged`).
 
 ## 3. What the baseline tells the migration
 
@@ -94,8 +96,8 @@ same judges and rubric**, and report each judge separately rather than an averag
 W4 dominates the cloud bill, so it carries the largest cost saving on the GB10, and it is also the workload most
 likely to stay in the cloud on quality (Opus-class reasoning).
 
-## 6. For the PM at CP-3
-1. **Accept this as the frozen "before" picture** (tag `cp-3`). After that it cannot change.
-2. Decide the S10 reporting split (§2), at $0.
+## 6. CP-3 decisions (PM, 2026-12-05)
+1. **Accepted** as the frozen "before" picture (tag `cp-3`).
+2. **S10 split approved** and applied (§2).
 3. Next: **3.4 Gemini bake-off on W2** (free tier, ≈ $0). Then **Phase 4**, which needs GPU approval: stop Nemotron,
    start Qwen, probe 7/7, and run the same suites three times.
