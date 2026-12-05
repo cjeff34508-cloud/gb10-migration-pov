@@ -1,0 +1,1648 @@
+{
+ "run": "eval-bakeoff-w2-flash-lite-r1",
+ "cap_usd": 1.0,
+ "spent_usd": 0.470723,
+ "calls": 233,
+ "halted": "5 consecutive errors, last RuntimeError (W2:TCK-01487)",
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796505103.013,
+   "label": "W2:TCK-00005",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505103.966,
+   "label": "W2:TCK-00007",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505104.977,
+   "label": "W2:TCK-00026",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505106.01,
+   "label": "W2:TCK-00032",
+   "outcome": "ok",
+   "usd": 0.002129,
+   "expected": false
+  },
+  {
+   "t": 1796505107.059,
+   "label": "W2:TCK-00044",
+   "outcome": "ok",
+   "usd": 0.002148,
+   "expected": false
+  },
+  {
+   "t": 1796505108.037,
+   "label": "W2:TCK-00054",
+   "outcome": "ok",
+   "usd": 0.002147,
+   "expected": false
+  },
+  {
+   "t": 1796505109.048,
+   "label": "W2:TCK-00057",
+   "outcome": "ok",
+   "usd": 0.00212,
+   "expected": false
+  },
+  {
+   "t": 1796505110.074,
+   "label": "W2:TCK-00061",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505111.077,
+   "label": "W2:TCK-00068",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505112.049,
+   "label": "W2:TCK-00074",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505112.977,
+   "label": "W2:TCK-00091",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505113.964,
+   "label": "W2:TCK-00110",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505115.0,
+   "label": "W2:TCK-00113",
+   "outcome": "ok",
+   "usd": 0.002144,
+   "expected": false
+  },
+  {
+   "t": 1796505116.014,
+   "label": "W2:TCK-00123",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505122.197,
+   "label": "W2:TCK-00125",
+   "outcome": "ok",
+   "usd": 0.002126,
+   "expected": false
+  },
+  {
+   "t": 1796505123.035,
+   "label": "W2:TCK-00128",
+   "outcome": "ok",
+   "usd": 0.002122,
+   "expected": false
+  },
+  {
+   "t": 1796505124.071,
+   "label": "W2:TCK-00132",
+   "outcome": "ok",
+   "usd": 0.002125,
+   "expected": false
+  },
+  {
+   "t": 1796505124.999,
+   "label": "W2:TCK-00146",
+   "outcome": "ok",
+   "usd": 0.002136,
+   "expected": false
+  },
+  {
+   "t": 1796505125.898,
+   "label": "W2:TCK-00159",
+   "outcome": "ok",
+   "usd": 0.00213,
+   "expected": false
+  },
+  {
+   "t": 1796505126.843,
+   "label": "W2:TCK-00163",
+   "outcome": "ok",
+   "usd": 0.002126,
+   "expected": false
+  },
+  {
+   "t": 1796505127.9,
+   "label": "W2:TCK-00165",
+   "outcome": "ok",
+   "usd": 0.002134,
+   "expected": false
+  },
+  {
+   "t": 1796505128.862,
+   "label": "W2:TCK-00168",
+   "outcome": "ok",
+   "usd": 0.002136,
+   "expected": false
+  },
+  {
+   "t": 1796505129.876,
+   "label": "W2:TCK-00170",
+   "outcome": "ok",
+   "usd": 0.002128,
+   "expected": false
+  },
+  {
+   "t": 1796505130.841,
+   "label": "W2:TCK-00174",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505131.917,
+   "label": "W2:TCK-00186",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505132.819,
+   "label": "W2:TCK-00196",
+   "outcome": "ok",
+   "usd": 0.002146,
+   "expected": false
+  },
+  {
+   "t": 1796505133.773,
+   "label": "W2:TCK-00208",
+   "outcome": "ok",
+   "usd": 0.00215,
+   "expected": false
+  },
+  {
+   "t": 1796505134.902,
+   "label": "W2:TCK-00209",
+   "outcome": "ok",
+   "usd": 0.002157,
+   "expected": false
+  },
+  {
+   "t": 1796505136.069,
+   "label": "W2:TCK-00217",
+   "outcome": "ok",
+   "usd": 0.002112,
+   "expected": false
+  },
+  {
+   "t": 1796505142.191,
+   "label": "W2:TCK-00218",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505228.437,
+   "label": "W2:TCK-00220",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796505229.416,
+   "label": "W2:TCK-00228",
+   "outcome": "ok",
+   "usd": 0.002153,
+   "expected": false
+  },
+  {
+   "t": 1796505230.402,
+   "label": "W2:TCK-00231",
+   "outcome": "ok",
+   "usd": 0.002125,
+   "expected": false
+  },
+  {
+   "t": 1796505231.554,
+   "label": "W2:TCK-00234",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505232.455,
+   "label": "W2:TCK-00236",
+   "outcome": "ok",
+   "usd": 0.002141,
+   "expected": false
+  },
+  {
+   "t": 1796505233.315,
+   "label": "W2:TCK-00238",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505234.374,
+   "label": "W2:TCK-00241",
+   "outcome": "ok",
+   "usd": 0.002112,
+   "expected": false
+  },
+  {
+   "t": 1796505235.24,
+   "label": "W2:TCK-00251",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505236.327,
+   "label": "W2:TCK-00268",
+   "outcome": "ok",
+   "usd": 0.002141,
+   "expected": false
+  },
+  {
+   "t": 1796505237.348,
+   "label": "W2:TCK-00277",
+   "outcome": "ok",
+   "usd": 0.002153,
+   "expected": false
+  },
+  {
+   "t": 1796505238.458,
+   "label": "W2:TCK-00281",
+   "outcome": "ok",
+   "usd": 0.002148,
+   "expected": false
+  },
+  {
+   "t": 1796505239.375,
+   "label": "W2:TCK-00285",
+   "outcome": "ok",
+   "usd": 0.002141,
+   "expected": false
+  },
+  {
+   "t": 1796505240.317,
+   "label": "W2:TCK-00315",
+   "outcome": "ok",
+   "usd": 0.002118,
+   "expected": false
+  },
+  {
+   "t": 1796505241.237,
+   "label": "W2:TCK-00317",
+   "outcome": "ok",
+   "usd": 0.002153,
+   "expected": false
+  },
+  {
+   "t": 1796505242.23,
+   "label": "W2:TCK-00318",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505243.247,
+   "label": "W2:TCK-00325",
+   "outcome": "ok",
+   "usd": 0.002159,
+   "expected": false
+  },
+  {
+   "t": 1796505244.718,
+   "label": "W2:TCK-00328",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505245.757,
+   "label": "W2:TCK-00336",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505246.8,
+   "label": "W2:TCK-00337",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505247.744,
+   "label": "W2:TCK-00338",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505248.765,
+   "label": "W2:TCK-00346",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505249.774,
+   "label": "W2:TCK-00362",
+   "outcome": "ok",
+   "usd": 0.002132,
+   "expected": false
+  },
+  {
+   "t": 1796505251.005,
+   "label": "W2:TCK-00366",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505252.0,
+   "label": "W2:TCK-00371",
+   "outcome": "ok",
+   "usd": 0.002123,
+   "expected": false
+  },
+  {
+   "t": 1796505253.064,
+   "label": "W2:TCK-00375",
+   "outcome": "ok",
+   "usd": 0.002164,
+   "expected": false
+  },
+  {
+   "t": 1796505259.243,
+   "label": "W2:TCK-00387",
+   "outcome": "ok",
+   "usd": 0.002103,
+   "expected": false
+  },
+  {
+   "t": 1796505260.225,
+   "label": "W2:TCK-00406",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505261.17,
+   "label": "W2:TCK-00420",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505267.349,
+   "label": "W2:TCK-00422",
+   "outcome": "ok",
+   "usd": 0.002149,
+   "expected": false
+  },
+  {
+   "t": 1796505353.836,
+   "label": "W2:TCK-00426",
+   "outcome": "ok",
+   "usd": 0.002142,
+   "expected": false
+  },
+  {
+   "t": 1796505354.875,
+   "label": "W2:TCK-00431",
+   "outcome": "ok",
+   "usd": 0.002115,
+   "expected": false
+  },
+  {
+   "t": 1796505355.801,
+   "label": "W2:TCK-00434",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505356.703,
+   "label": "W2:TCK-00442",
+   "outcome": "ok",
+   "usd": 0.002131,
+   "expected": false
+  },
+  {
+   "t": 1796505357.859,
+   "label": "W2:TCK-00457",
+   "outcome": "ok",
+   "usd": 0.002174,
+   "expected": false
+  },
+  {
+   "t": 1796505358.92,
+   "label": "W2:TCK-00468",
+   "outcome": "ok",
+   "usd": 0.002102,
+   "expected": false
+  },
+  {
+   "t": 1796505359.702,
+   "label": "W2:TCK-00478",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505360.577,
+   "label": "W2:TCK-00480",
+   "outcome": "ok",
+   "usd": 0.002161,
+   "expected": false
+  },
+  {
+   "t": 1796505361.553,
+   "label": "W2:TCK-00483",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505362.539,
+   "label": "W2:TCK-00487",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505363.456,
+   "label": "W2:TCK-00490",
+   "outcome": "ok",
+   "usd": 0.002122,
+   "expected": false
+  },
+  {
+   "t": 1796505364.367,
+   "label": "W2:TCK-00494",
+   "outcome": "ok",
+   "usd": 0.002155,
+   "expected": false
+  },
+  {
+   "t": 1796505365.159,
+   "label": "W2:TCK-00496",
+   "outcome": "ok",
+   "usd": 0.002132,
+   "expected": false
+  },
+  {
+   "t": 1796505366.08,
+   "label": "W2:TCK-00497",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505366.972,
+   "label": "W2:TCK-00499",
+   "outcome": "ok",
+   "usd": 0.002142,
+   "expected": false
+  },
+  {
+   "t": 1796505368.122,
+   "label": "W2:TCK-00506",
+   "outcome": "ok",
+   "usd": 0.002142,
+   "expected": false
+  },
+  {
+   "t": 1796505369.151,
+   "label": "W2:TCK-00533",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505370.129,
+   "label": "W2:TCK-00535",
+   "outcome": "ok",
+   "usd": 0.002143,
+   "expected": false
+  },
+  {
+   "t": 1796505371.053,
+   "label": "W2:TCK-00541",
+   "outcome": "ok",
+   "usd": 0.002163,
+   "expected": false
+  },
+  {
+   "t": 1796505372.043,
+   "label": "W2:TCK-00552",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505378.098,
+   "label": "W2:TCK-00564",
+   "outcome": "ok",
+   "usd": 0.002147,
+   "expected": false
+  },
+  {
+   "t": 1796505384.291,
+   "label": "W2:TCK-00570",
+   "outcome": "ok",
+   "usd": 0.002129,
+   "expected": false
+  },
+  {
+   "t": 1796505410.481,
+   "label": "W2:TCK-00576",
+   "outcome": "ok",
+   "usd": 0.002146,
+   "expected": false
+  },
+  {
+   "t": 1796505436.773,
+   "label": "W2:TCK-00585",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505437.889,
+   "label": "W2:TCK-00588",
+   "outcome": "ok",
+   "usd": 0.002118,
+   "expected": false
+  },
+  {
+   "t": 1796505439.062,
+   "label": "W2:TCK-00589",
+   "outcome": "ok",
+   "usd": 0.002161,
+   "expected": false
+  },
+  {
+   "t": 1796505439.991,
+   "label": "W2:TCK-00594",
+   "outcome": "ok",
+   "usd": 0.00212,
+   "expected": false
+  },
+  {
+   "t": 1796505440.931,
+   "label": "W2:TCK-00601",
+   "outcome": "ok",
+   "usd": 0.002166,
+   "expected": false
+  },
+  {
+   "t": 1796505441.871,
+   "label": "W2:TCK-00604",
+   "outcome": "ok",
+   "usd": 0.002176,
+   "expected": false
+  },
+  {
+   "t": 1796505448.654,
+   "label": "W2:TCK-00611",
+   "outcome": "ok",
+   "usd": 0.002126,
+   "expected": false
+  },
+  {
+   "t": 1796505449.7,
+   "label": "W2:TCK-00612",
+   "outcome": "ok",
+   "usd": 0.002161,
+   "expected": false
+  },
+  {
+   "t": 1796505450.531,
+   "label": "W2:TCK-00613",
+   "outcome": "ok",
+   "usd": 0.002107,
+   "expected": false
+  },
+  {
+   "t": 1796505451.501,
+   "label": "W2:TCK-00620",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505452.509,
+   "label": "W2:TCK-00633",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505453.635,
+   "label": "W2:TCK-00645",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505454.675,
+   "label": "W2:TCK-00655",
+   "outcome": "ok",
+   "usd": 0.002168,
+   "expected": false
+  },
+  {
+   "t": 1796505455.6,
+   "label": "W2:TCK-00656",
+   "outcome": "ok",
+   "usd": 0.002127,
+   "expected": false
+  },
+  {
+   "t": 1796505456.592,
+   "label": "W2:TCK-00664",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505457.562,
+   "label": "W2:TCK-00671",
+   "outcome": "ok",
+   "usd": 0.002117,
+   "expected": false
+  },
+  {
+   "t": 1796505458.611,
+   "label": "W2:TCK-00672",
+   "outcome": "ok",
+   "usd": 0.00212,
+   "expected": false
+  },
+  {
+   "t": 1796505484.93,
+   "label": "W2:TCK-00686",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505486.094,
+   "label": "W2:TCK-00687",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505487.131,
+   "label": "W2:TCK-00688",
+   "outcome": "ok",
+   "usd": 0.00218,
+   "expected": false
+  },
+  {
+   "t": 1796505488.134,
+   "label": "W2:TCK-00694",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505489.106,
+   "label": "W2:TCK-00699",
+   "outcome": "ok",
+   "usd": 0.002127,
+   "expected": false
+  },
+  {
+   "t": 1796505490.086,
+   "label": "W2:TCK-00702",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505491.203,
+   "label": "W2:TCK-00705",
+   "outcome": "ok",
+   "usd": 0.002137,
+   "expected": false
+  },
+  {
+   "t": 1796505492.21,
+   "label": "W2:TCK-00709",
+   "outcome": "ok",
+   "usd": 0.002129,
+   "expected": false
+  },
+  {
+   "t": 1796505493.145,
+   "label": "W2:TCK-00733",
+   "outcome": "ok",
+   "usd": 0.002125,
+   "expected": false
+  },
+  {
+   "t": 1796505494.117,
+   "label": "W2:TCK-00753",
+   "outcome": "ok",
+   "usd": 0.002141,
+   "expected": false
+  },
+  {
+   "t": 1796505495.141,
+   "label": "W2:TCK-00772",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505496.296,
+   "label": "W2:TCK-00773",
+   "outcome": "ok",
+   "usd": 0.002144,
+   "expected": false
+  },
+  {
+   "t": 1796505497.503,
+   "label": "W2:TCK-00786",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505498.497,
+   "label": "W2:TCK-00796",
+   "outcome": "ok",
+   "usd": 0.002167,
+   "expected": false
+  },
+  {
+   "t": 1796505499.416,
+   "label": "W2:TCK-00802",
+   "outcome": "ok",
+   "usd": 0.002158,
+   "expected": false
+  },
+  {
+   "t": 1796505500.313,
+   "label": "W2:TCK-00813",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505506.679,
+   "label": "W2:TCK-00822",
+   "outcome": "ok",
+   "usd": 0.002146,
+   "expected": false
+  },
+  {
+   "t": 1796505593.169,
+   "label": "W2:TCK-00827",
+   "outcome": "ok",
+   "usd": 0.002137,
+   "expected": false
+  },
+  {
+   "t": 1796505594.076,
+   "label": "W2:TCK-00833",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505595.041,
+   "label": "W2:TCK-00845",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505596.044,
+   "label": "W2:TCK-00850",
+   "outcome": "ok",
+   "usd": 0.002137,
+   "expected": false
+  },
+  {
+   "t": 1796505597.148,
+   "label": "W2:TCK-00852",
+   "outcome": "ok",
+   "usd": 0.002167,
+   "expected": false
+  },
+  {
+   "t": 1796505598.285,
+   "label": "W2:TCK-00867",
+   "outcome": "ok",
+   "usd": 0.002143,
+   "expected": false
+  },
+  {
+   "t": 1796505599.285,
+   "label": "W2:TCK-00868",
+   "outcome": "ok",
+   "usd": 0.002143,
+   "expected": false
+  },
+  {
+   "t": 1796505600.272,
+   "label": "W2:TCK-00870",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505601.34,
+   "label": "W2:TCK-00873",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505602.429,
+   "label": "W2:TCK-00876",
+   "outcome": "ok",
+   "usd": 0.002149,
+   "expected": false
+  },
+  {
+   "t": 1796505604.095,
+   "label": "W2:TCK-00883",
+   "outcome": "ok",
+   "usd": 0.002159,
+   "expected": false
+  },
+  {
+   "t": 1796505605.0,
+   "label": "W2:TCK-00893",
+   "outcome": "ok",
+   "usd": 0.002131,
+   "expected": false
+  },
+  {
+   "t": 1796505606.107,
+   "label": "W2:TCK-00900",
+   "outcome": "ok",
+   "usd": 0.002148,
+   "expected": false
+  },
+  {
+   "t": 1796505607.248,
+   "label": "W2:TCK-00912",
+   "outcome": "ok",
+   "usd": 0.002172,
+   "expected": false
+  },
+  {
+   "t": 1796505608.114,
+   "label": "W2:TCK-00913",
+   "outcome": "ok",
+   "usd": 0.002134,
+   "expected": false
+  },
+  {
+   "t": 1796505609.136,
+   "label": "W2:TCK-00917",
+   "outcome": "ok",
+   "usd": 0.00212,
+   "expected": false
+  },
+  {
+   "t": 1796505610.107,
+   "label": "W2:TCK-00926",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505611.136,
+   "label": "W2:TCK-00927",
+   "outcome": "ok",
+   "usd": 0.002158,
+   "expected": false
+  },
+  {
+   "t": 1796505612.172,
+   "label": "W2:TCK-00942",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505613.241,
+   "label": "W2:TCK-00950",
+   "outcome": "ok",
+   "usd": 0.002143,
+   "expected": false
+  },
+  {
+   "t": 1796505614.303,
+   "label": "W2:TCK-00952",
+   "outcome": "ok",
+   "usd": 0.00212,
+   "expected": false
+  },
+  {
+   "t": 1796505615.297,
+   "label": "W2:TCK-00954",
+   "outcome": "ok",
+   "usd": 0.00215,
+   "expected": false
+  },
+  {
+   "t": 1796505616.363,
+   "label": "W2:TCK-00957",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505617.285,
+   "label": "W2:TCK-00960",
+   "outcome": "ok",
+   "usd": 0.002134,
+   "expected": false
+  },
+  {
+   "t": 1796505703.673,
+   "label": "W2:TCK-00977",
+   "outcome": "ok",
+   "usd": 0.002159,
+   "expected": false
+  },
+  {
+   "t": 1796505704.55,
+   "label": "W2:TCK-00980",
+   "outcome": "ok",
+   "usd": 0.002131,
+   "expected": false
+  },
+  {
+   "t": 1796505705.539,
+   "label": "W2:TCK-00981",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505706.509,
+   "label": "W2:TCK-00990",
+   "outcome": "ok",
+   "usd": 0.002125,
+   "expected": false
+  },
+  {
+   "t": 1796505707.545,
+   "label": "W2:TCK-00993",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505708.557,
+   "label": "W2:TCK-01003",
+   "outcome": "ok",
+   "usd": 0.002167,
+   "expected": false
+  },
+  {
+   "t": 1796505709.642,
+   "label": "W2:TCK-01004",
+   "outcome": "ok",
+   "usd": 0.002123,
+   "expected": false
+  },
+  {
+   "t": 1796505710.473,
+   "label": "W2:TCK-01009",
+   "outcome": "ok",
+   "usd": 0.002122,
+   "expected": false
+  },
+  {
+   "t": 1796505711.401,
+   "label": "W2:TCK-01026",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796505713.487,
+   "label": "W2:TCK-01035",
+   "outcome": "ok",
+   "usd": 0.002134,
+   "expected": false
+  },
+  {
+   "t": 1796505714.302,
+   "label": "W2:TCK-01036",
+   "outcome": "ok",
+   "usd": 0.002157,
+   "expected": false
+  },
+  {
+   "t": 1796505715.204,
+   "label": "W2:TCK-01040",
+   "outcome": "ok",
+   "usd": 0.002125,
+   "expected": false
+  },
+  {
+   "t": 1796505716.227,
+   "label": "W2:TCK-01042",
+   "outcome": "ok",
+   "usd": 0.002123,
+   "expected": false
+  },
+  {
+   "t": 1796505717.178,
+   "label": "W2:TCK-01044",
+   "outcome": "ok",
+   "usd": 0.002131,
+   "expected": false
+  },
+  {
+   "t": 1796505718.179,
+   "label": "W2:TCK-01054",
+   "outcome": "ok",
+   "usd": 0.002157,
+   "expected": false
+  },
+  {
+   "t": 1796505719.22,
+   "label": "W2:TCK-01078",
+   "outcome": "ok",
+   "usd": 0.002161,
+   "expected": false
+  },
+  {
+   "t": 1796505720.496,
+   "label": "W2:TCK-01081",
+   "outcome": "ok",
+   "usd": 0.002184,
+   "expected": false
+  },
+  {
+   "t": 1796505721.541,
+   "label": "W2:TCK-01083",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505722.663,
+   "label": "W2:TCK-01086",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505724.015,
+   "label": "W2:TCK-01087",
+   "outcome": "ok",
+   "usd": 0.002142,
+   "expected": false
+  },
+  {
+   "t": 1796505724.997,
+   "label": "W2:TCK-01096",
+   "outcome": "ok",
+   "usd": 0.002146,
+   "expected": false
+  },
+  {
+   "t": 1796505726.116,
+   "label": "W2:TCK-01098",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505727.056,
+   "label": "W2:TCK-01108",
+   "outcome": "ok",
+   "usd": 0.002137,
+   "expected": false
+  },
+  {
+   "t": 1796505728.157,
+   "label": "W2:TCK-01112",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505729.129,
+   "label": "W2:TCK-01124",
+   "outcome": "ok",
+   "usd": 0.002119,
+   "expected": false
+  },
+  {
+   "t": 1796505730.103,
+   "label": "W2:TCK-01126",
+   "outcome": "ok",
+   "usd": 0.002126,
+   "expected": false
+  },
+  {
+   "t": 1796505731.103,
+   "label": "W2:TCK-01130",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505757.325,
+   "label": "W2:TCK-01151",
+   "outcome": "ok",
+   "usd": 0.002146,
+   "expected": false
+  },
+  {
+   "t": 1796505763.539,
+   "label": "W2:TCK-01156",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505770.458,
+   "label": "W2:TCK-01157",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505771.513,
+   "label": "W2:TCK-01162",
+   "outcome": "ok",
+   "usd": 0.002122,
+   "expected": false
+  },
+  {
+   "t": 1796505797.862,
+   "label": "W2:TCK-01170",
+   "outcome": "ok",
+   "usd": 0.002132,
+   "expected": false
+  },
+  {
+   "t": 1796505798.873,
+   "label": "W2:TCK-01177",
+   "outcome": "ok",
+   "usd": 0.00213,
+   "expected": false
+  },
+  {
+   "t": 1796505799.812,
+   "label": "W2:TCK-01178",
+   "outcome": "ok",
+   "usd": 0.002123,
+   "expected": false
+  },
+  {
+   "t": 1796505800.816,
+   "label": "W2:TCK-01179",
+   "outcome": "ok",
+   "usd": 0.002108,
+   "expected": false
+  },
+  {
+   "t": 1796505801.837,
+   "label": "W2:TCK-01181",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505802.842,
+   "label": "W2:TCK-01186",
+   "outcome": "ok",
+   "usd": 0.002149,
+   "expected": false
+  },
+  {
+   "t": 1796505803.895,
+   "label": "W2:TCK-01193",
+   "outcome": "ok",
+   "usd": 0.002165,
+   "expected": false
+  },
+  {
+   "t": 1796505805.076,
+   "label": "W2:TCK-01212",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505806.164,
+   "label": "W2:TCK-01217",
+   "outcome": "ok",
+   "usd": 0.002133,
+   "expected": false
+  },
+  {
+   "t": 1796505807.283,
+   "label": "W2:TCK-01224",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505808.218,
+   "label": "W2:TCK-01227",
+   "outcome": "ok",
+   "usd": 0.002161,
+   "expected": false
+  },
+  {
+   "t": 1796505814.317,
+   "label": "W2:TCK-01232",
+   "outcome": "ok",
+   "usd": 0.002105,
+   "expected": false
+  },
+  {
+   "t": 1796505815.236,
+   "label": "W2:TCK-01234",
+   "outcome": "ok",
+   "usd": 0.002135,
+   "expected": false
+  },
+  {
+   "t": 1796505821.361,
+   "label": "W2:TCK-01237",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505847.754,
+   "label": "W2:TCK-01240",
+   "outcome": "ok",
+   "usd": 0.002127,
+   "expected": false
+  },
+  {
+   "t": 1796505848.837,
+   "label": "W2:TCK-01249",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505849.747,
+   "label": "W2:TCK-01250",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505850.816,
+   "label": "W2:TCK-01253",
+   "outcome": "ok",
+   "usd": 0.002119,
+   "expected": false
+  },
+  {
+   "t": 1796505851.819,
+   "label": "W2:TCK-01254",
+   "outcome": "ok",
+   "usd": 0.002138,
+   "expected": false
+  },
+  {
+   "t": 1796505852.759,
+   "label": "W2:TCK-01255",
+   "outcome": "ok",
+   "usd": 0.00214,
+   "expected": false
+  },
+  {
+   "t": 1796505853.717,
+   "label": "W2:TCK-01257",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505854.644,
+   "label": "W2:TCK-01269",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505855.652,
+   "label": "W2:TCK-01277",
+   "outcome": "ok",
+   "usd": 0.002131,
+   "expected": false
+  },
+  {
+   "t": 1796505856.571,
+   "label": "W2:TCK-01282",
+   "outcome": "ok",
+   "usd": 0.002119,
+   "expected": false
+  },
+  {
+   "t": 1796505857.536,
+   "label": "W2:TCK-01285",
+   "outcome": "ok",
+   "usd": 0.002152,
+   "expected": false
+  },
+  {
+   "t": 1796505858.489,
+   "label": "W2:TCK-01300",
+   "outcome": "ok",
+   "usd": 0.002164,
+   "expected": false
+  },
+  {
+   "t": 1796505859.349,
+   "label": "W2:TCK-01301",
+   "outcome": "ok",
+   "usd": 0.002172,
+   "expected": false
+  },
+  {
+   "t": 1796505860.449,
+   "label": "W2:TCK-01304",
+   "outcome": "ok",
+   "usd": 0.002156,
+   "expected": false
+  },
+  {
+   "t": 1796505861.346,
+   "label": "W2:TCK-01322",
+   "outcome": "ok",
+   "usd": 0.002137,
+   "expected": false
+  },
+  {
+   "t": 1796505887.698,
+   "label": "W2:TCK-01333",
+   "outcome": "ok",
+   "usd": 0.002154,
+   "expected": false
+  },
+  {
+   "t": 1796505893.861,
+   "label": "W2:TCK-01335",
+   "outcome": "ok",
+   "usd": 0.002128,
+   "expected": false
+  },
+  {
+   "t": 1796505900.116,
+   "label": "W2:TCK-01336",
+   "outcome": "ok",
+   "usd": 0.002111,
+   "expected": false
+  },
+  {
+   "t": 1796505901.004,
+   "label": "W2:TCK-01343",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505901.885,
+   "label": "W2:TCK-01345",
+   "outcome": "ok",
+   "usd": 0.002128,
+   "expected": false
+  },
+  {
+   "t": 1796505902.774,
+   "label": "W2:TCK-01348",
+   "outcome": "ok",
+   "usd": 0.002139,
+   "expected": false
+  },
+  {
+   "t": 1796505903.748,
+   "label": "W2:TCK-01349",
+   "outcome": "ok",
+   "usd": 0.002124,
+   "expected": false
+  },
+  {
+   "t": 1796505904.641,
+   "label": "W2:TCK-01356",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505905.625,
+   "label": "W2:TCK-01374",
+   "outcome": "ok",
+   "usd": 0.002151,
+   "expected": false
+  },
+  {
+   "t": 1796505906.608,
+   "label": "W2:TCK-01375",
+   "outcome": "ok",
+   "usd": 0.002142,
+   "expected": false
+  },
+  {
+   "t": 1796505907.633,
+   "label": "W2:TCK-01377",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505908.666,
+   "label": "W2:TCK-01381",
+   "outcome": "ok",
+   "usd": 0.002136,
+   "expected": false
+  },
+  {
+   "t": 1796505909.722,
+   "label": "W2:TCK-01382",
+   "outcome": "ok",
+   "usd": 0.002162,
+   "expected": false
+  },
+  {
+   "t": 1796505910.863,
+   "label": "W2:TCK-01386",
+   "outcome": "ok",
+   "usd": 0.002132,
+   "expected": false
+  },
+  {
+   "t": 1796505911.873,
+   "label": "W2:TCK-01387",
+   "outcome": "ok",
+   "usd": 0.002147,
+   "expected": false
+  },
+  {
+   "t": 1796505938.043,
+   "label": "W2:TCK-01390",
+   "outcome": "ok",
+   "usd": 0.002145,
+   "expected": false
+  },
+  {
+   "t": 1796505965.761,
+   "label": "W2:TCK-01395",
+   "outcome": "ok",
+   "usd": 0.002165,
+   "expected": false
+  },
+  {
+   "t": 1796506051.31,
+   "label": "W2:TCK-01399",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506136.948,
+   "label": "W2:TCK-01400",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506222.669,
+   "label": "W2:TCK-01401",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506308.268,
+   "label": "W2:TCK-01410",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506394.712,
+   "label": "W2:TCK-01411",
+   "outcome": "ok",
+   "usd": 0.002109,
+   "expected": false
+  },
+  {
+   "t": 1796506480.42,
+   "label": "W2:TCK-01417",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506506.768,
+   "label": "W2:TCK-01424",
+   "outcome": "ok",
+   "usd": 0.00211,
+   "expected": false
+  },
+  {
+   "t": 1796506512.954,
+   "label": "W2:TCK-01428",
+   "outcome": "ok",
+   "usd": 0.002159,
+   "expected": false
+  },
+  {
+   "t": 1796506598.598,
+   "label": "W2:TCK-01430",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506684.408,
+   "label": "W2:TCK-01434",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506710.842,
+   "label": "W2:TCK-01440",
+   "outcome": "ok",
+   "usd": 0.002132,
+   "expected": false
+  },
+  {
+   "t": 1796506796.495,
+   "label": "W2:TCK-01458",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506882.133,
+   "label": "W2:TCK-01461",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796506968.212,
+   "label": "W2:TCK-01464",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796507053.939,
+   "label": "W2:TCK-01478",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796507139.529,
+   "label": "W2:TCK-01487",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796507139.529,
+   "event": "halt",
+   "why": "5 consecutive errors, last RuntimeError (W2:TCK-01487)"
+  }
+ ],
+ "wall_s": 2038
+}

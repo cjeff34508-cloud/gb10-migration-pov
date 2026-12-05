@@ -1,0 +1,26 @@
+{
+ "guard": {
+  "run": "eval-gb10-r3-w4-0",
+  "cap_usd": 1.0,
+  "spent_usd": 0.0,
+  "calls": 1,
+  "halted": "24 failed batch items (batch local_batch_1c8862b11759)",
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796510857.737,
+    "label": "batch local_batch_1c8862b11759",
+    "outcome": "24 failed batch items",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796510857.737,
+    "event": "halt",
+    "why": "24 failed batch items (batch local_batch_1c8862b11759)"
+   }
+  ]
+ },
+ "wall_s": 960
+}

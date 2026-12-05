@@ -1,0 +1,20 @@
+{
+ "run": "bakeoff-w2-flash-r3",
+ "W2": {
+  "n": 2,
+  "schema_valid": 0.5,
+  "category_macro_f1": 1.0,
+  "priority_macro_f1": 1.0,
+  "group_macro_f1": 1.0,
+  "duplicate_f1": 1.0,
+  "by_author_priority_acc": {
+   "nemotron-3.5-lightning": [
+    1.0,
+    1.0,
+    1.0,
+    1
+   ]
+  }
+ },
+ "usd": 0.0051
+}

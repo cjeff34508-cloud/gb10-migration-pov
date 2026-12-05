@@ -15,7 +15,10 @@ from atlas import config
 # re-judges every item Nemotron judges and is reported but never counted.
 JUDGES = {"claude": config.CLAUDE_MODELS[config.Workload.JUDGE], "nemotron": config.LOCAL_JUDGE}
 CHECK = {"flash-lite": config.CHECK_JUDGE}
-MODELS = JUDGES | CHECK
+# Phase 4 (PM 2026-12-05): the GB10 model grades both the Claude baseline and its own runs with the same rubric, at $0.
+# It is self-judged on the GB10 side, so it is reported as such and never mixed with the judges of record.
+SELF = {"qwen": config.GB10_MODEL}
+MODELS = JUDGES | CHECK | SELF
 OVERLAP = 30
 MAX_DISAGREEMENT = 0.15
 

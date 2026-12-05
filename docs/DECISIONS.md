@@ -315,3 +315,27 @@ tool-call arguments on the box. Batch reverse maps are kept on the box (`logs/eg
 directory PII left. Known limits: values not in the directory and not matching a pattern (an unusual phone format, a
 customer's name) pass; first names that are also words are kept only as a sentence-initial verb ("Mark the ticket...").
 The quality effect on Claude of answering with placeholders is not yet measured (a small paid check, PM approval).
+
+## ADR-026 — GB10 serving configuration for the end product; Qwen judges Phase 4 (PM, 2026-12-05)
+**Status:** accepted (PM: "Change the config as needed to best suit the end product … Now is the time"; "Qwen judges").
+**Context:** the first GB10 run of all suites (kept as `runs/gb10-attempt1-r1..r3`, not scored) exposed three
+serving defects, none about answer quality: (1) W4 sent all 30 long incidents at once into an 8 GiB KV pool; 21–24
+of 30 queued past the 900 s request timeout. (2) Guided JSON broke in ~3% of W2 replies under batch load (loops on
+tabs/newlines or `]}` to max_tokens; free text after a valid object). (3) MTP speculative decoding turned out to be
+the main cause of (2): `scripts/json_stress.py` (288 raw requests at concurrency 32, no retry) gave 4.2% bad with
+MTP on and 0.35% with it off, for ~5% decode speed (57 → 54 tok/s).
+**Decision:**
+- MTP off (`SPEC_TOKENS=0`). Guided JSON may not emit free whitespace (`--structured-outputs-config`, xgrammar).
+- KV pool 8 → 24 GiB (~2.5M tokens), GPU memory cap 0.55 → 0.65: the box is treated as dedicated to Atlas
+  (~70 of 121 GiB in use). W4 batches run 8 at a time with a 3,600 s request timeout.
+- The gateway's vLLM adapter takes the first complete JSON object and retries once if there is none or it is off
+  schema. The report gives first-try and after-retry rates.
+- Box software updated before the GB10 runs (Ubuntu updates incl. NVIDIA driver 580.178 → 580.196, kernel
+  7.0.0-1025 → 1027, container toolkit 1.20.1 → 1.20.2) and rebooted.
+- **Judging in Phase 4 (PM, $0):** Qwen grades the three Claude baseline repeats and the three GB10 repeats with the
+  same rubric, so both sides share one judge. It is self-judged on the GB10 side and labelled so. Flash-Lite
+  re-checks the GB10 items free (when its daily quota allows). The baseline's judges of record (Claude + Nemotron)
+  are unchanged and remain the CP-3 numbers.
+**Consequences:** the GB10 comparison uses a configuration different from the 4.1 probe (re-probed after the change).
+Postmortem items: grammar enforcement with speculative decoding in this vLLM version; self-judging bias, measurable
+as the gap between Qwen's grades of the baseline and the judges of record.

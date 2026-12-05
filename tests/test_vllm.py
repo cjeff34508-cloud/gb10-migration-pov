@@ -254,3 +254,76 @@ def test_w1_streams_on_gb10_and_records_time_to_first_token(tmp_path):
     h, _, _ = gb10(lambda b: completion("unused"), tmp_path, stream_chunks=chunks)
     out = h.w1([fact])[0]
     assert out["cache_read_tokens"] == 800 and out["answer"].startswith("See")
+
+
+def test_long_context_batch_runs_few_at_a_time(monkeypatch):
+    seen = {}
+
+    class Pool:
+        def __init__(self, max_workers, thread_name_prefix):
+            seen["workers"] = max_workers
+
+        def submit(self, fn, *a):
+            from concurrent.futures import Future
+
+            f = Future()
+            f.set_result(None)
+            return f
+
+        def shutdown(self, wait):
+            pass
+
+    monkeypatch.setattr(vllm, "ThreadPoolExecutor", Pool)
+    ad = vllm.VLLMAdapter()
+    mk = lambda w, i: LLMRequest(w, [{"role": "user", "content": "x"}], custom_id=str(i))  # noqa: E731
+    ad.submit_batch([mk("W4", i) for i in range(30)], "m")
+    assert seen["workers"] == vllm.LONG_CONCURRENCY["W4"]
+    ad.submit_batch([mk("W2", i) for i in range(30)], "m")
+    assert seen["workers"] == vllm.BATCH_CONCURRENCY
+
+
+SCHEMA_AB = {
+    "type": "object",
+    "properties": {"a": {"type": "string"}},
+    "required": ["a"],
+    "additionalProperties": False,
+}
+
+
+def _reply(content, finish="stop"):
+    return {"choices": [{"message": {"content": content}, "finish_reason": finish}], "usage": {}, "model": "m"}
+
+
+def test_schema_reply_with_trailing_text_is_trimmed_without_retry():
+    calls = []
+
+    def transport(url, body, headers, timeout):
+        calls.append(1)
+        return 200, json.dumps(_reply('{"a": "x"} All fields filled. Correct.')).encode()
+
+    r = vllm.VLLMAdapter(transport=transport).complete(
+        LLMRequest("W2", [{"role": "user", "content": "t"}], schema=SCHEMA_AB, thinking=False), "m"
+    )
+    assert json.loads(r.text) == {"a": "x"} and len(calls) == 1 and r.raw["trailing_text_dropped"]
+
+
+def test_schema_loop_to_max_tokens_is_retried_once():
+    replies = [_reply('{"a": "x"]}]}]}]}', "length"), _reply('{"a": "y"}')]
+
+    def transport(url, body, headers, timeout):
+        return 200, json.dumps(replies.pop(0)).encode()
+
+    r = vllm.VLLMAdapter(transport=transport).complete(
+        LLMRequest("W2", [{"role": "user", "content": "t"}], schema=SCHEMA_AB, thinking=False), "m"
+    )
+    assert json.loads(r.text) == {"a": "y"} and r.raw["schema_retry"]
+
+
+def test_schema_failure_after_retry_still_raises():
+    def transport(url, body, headers, timeout):
+        return 200, json.dumps(_reply("\t\t\t", "length")).encode()
+
+    with pytest.raises(Truncated):
+        vllm.VLLMAdapter(transport=transport).complete(
+            LLMRequest("W2", [{"role": "user", "content": "t"}], schema=SCHEMA_AB, thinking=False), "m"
+        )

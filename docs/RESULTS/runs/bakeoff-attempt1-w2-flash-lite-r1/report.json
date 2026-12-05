@@ -1,0 +1,26 @@
+{
+ "run": "bakeoff-w2-flash-lite-r1",
+ "W2": {
+  "n": 233,
+  "schema_valid": 0.9442,
+  "category_macro_f1": 0.9487,
+  "priority_macro_f1": 0.7128,
+  "group_macro_f1": 0.9487,
+  "duplicate_f1": 0.9855,
+  "by_author_priority_acc": {
+   "gemini-3.5-flash-lite": [
+    0.6939,
+    0.5714,
+    0.8163,
+    49
+   ],
+   "nemotron-3.5-lightning": [
+    0.7076,
+    0.6374,
+    0.7719,
+    171
+   ]
+  }
+ },
+ "usd": 0.4707
+}

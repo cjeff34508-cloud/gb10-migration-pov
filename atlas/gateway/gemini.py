@@ -31,6 +31,7 @@ def _text(content) -> str:
     return "".join(b.get("text", "") for b in content if b.get("type") == "text")
 
 
+THINK_HEADROOM = 4096
 RETRY_STATUS = (429, 500, 503)  # busy / rate-limited / transient: retried with backoff
 BACKOFF_S = (5, 20, 60)
 
@@ -63,7 +64,17 @@ class GeminiAdapter:
             raise ValueError("the Gemini adapter serves W2 (no tools)")
         msgs = [{"role": "system", "content": req.system}] if req.system else []
         msgs += [{"role": m["role"], "content": _text(m["content"])} for m in req.messages]
-        body = {"model": model, "messages": msgs, "max_tokens": req.max_tokens, "temperature": 0, **self.extra}
+        # Gemini 3.x thinks even when asked not to, and its thinking counts against max_tokens: 3.8 Flash spent ~765 of
+        # an 800-token W2 budget thinking and was cut off (bake-off, 2026-12-05). Cloud Gemini gets headroom for it;
+        # only tokens used are billed. The local judge (key "") turns thinking off and needs none.
+        headroom = THINK_HEADROOM if self._key != "" else 0
+        body = {
+            "model": model,
+            "messages": msgs,
+            "max_tokens": req.max_tokens + headroom,
+            "temperature": 0,
+            **self.extra,
+        }
         if req.schema:
             body["response_format"] = {
                 "type": "json_schema",

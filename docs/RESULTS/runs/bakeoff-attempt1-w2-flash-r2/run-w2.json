@@ -1,0 +1,31 @@
+{
+ "run": "eval-bakeoff-w2-flash-r2",
+ "cap_usd": 1.0,
+ "spent_usd": 0.009922,
+ "calls": 2,
+ "halted": "SchemaInvalid (W2:TCK-00007)",
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796511246.295,
+   "label": "W2:TCK-00005",
+   "outcome": "ok",
+   "usd": 0.005126,
+   "expected": false
+  },
+  {
+   "t": 1796511252.852,
+   "label": "W2:TCK-00007",
+   "outcome": "SchemaInvalid",
+   "usd": 0.004796,
+   "expected": false
+  },
+  {
+   "t": 1796511252.852,
+   "event": "halt",
+   "why": "SchemaInvalid (W2:TCK-00007)"
+  }
+ ],
+ "wall_s": 14
+}

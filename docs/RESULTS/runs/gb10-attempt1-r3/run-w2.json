@@ -1,0 +1,26 @@
+{
+ "guard": {
+  "run": "eval-gb10-r3-w2-0",
+  "cap_usd": 1.0,
+  "spent_usd": 0.0,
+  "calls": 1,
+  "halted": "SchemaInvalid (batch local_batch_4777bdb86271)",
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796509897.686,
+    "label": "batch local_batch_4777bdb86271",
+    "outcome": "SchemaInvalid",
+    "usd": 0.0,
+    "expected": false
+   },
+   {
+    "t": 1796509897.686,
+    "event": "halt",
+    "why": "SchemaInvalid (batch local_batch_4777bdb86271)"
+   }
+  ]
+ },
+ "wall_s": 300
+}

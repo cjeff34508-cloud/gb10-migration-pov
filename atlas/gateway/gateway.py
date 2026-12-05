@@ -68,6 +68,8 @@ class Gateway:
             is_judge = req.workload == config.Workload.JUDGE.value
             if is_judge and req.model_override == config.LOCAL_JUDGE:
                 return "local", config.LOCAL_JUDGE  # on the box: allowed even under LOCAL_ONLY
+            if is_judge and req.model_override == config.GB10_MODEL:
+                return "vllm", config.GB10_MODEL  # the GB10 model as judge (Phase 4, PM 2026-12-05): local
             judge_cloud = is_judge and req.model_override in (config.GEMINI_JUDGE, config.CHECK_JUDGE)
             w2_vendor = req.workload == config.Workload.TRIAGE.value and req.model_override in W2_VENDOR_MODELS
             if not (judge_cloud or w2_vendor):

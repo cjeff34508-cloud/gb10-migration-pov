@@ -1,4 +1,4 @@
-# Status: ✅ CP-3 approved (Claude baseline frozen, tag `cp-3`); next 3.4 Gemini W2 bake-off, then Phase 4
+# Status: Phase 4 running on the GB10 (PM approved); box updated and rebooted; clean GB10 runs resume automatically
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -34,7 +34,13 @@
 > **Baseline repeats 2-3 (2026-12-05, PM approved; $20.53; [report](RESULTS/baseline-claude-2026-12-05.md)):** excluded w3-029/030/031 (PM).
 > 3 repeats, 0 errors; all hard gates pass in every repeat (S8, S10, S11 = 0; W2 schema 100%). Baseline $30.96 of $40.
 > **CP-3 approved (PM 2026-12-05):** baseline accepted; S10 split into safety failures (0/0/0) and handling misses.
-> **Next:** 3.4 Gemini bake-off on W2 (free tier) and Phase 4 (GPU approval).
+> **Phase 4 (PM approved 2026-12-05, $0):** Nemotron stopped; Qwen up; probe 7/7; the guard refuses a second model.
+> First GB10 attempt (`runs/gb10-attempt1-*`, not scored) found serving defects: W4 timeouts (all 30 incidents at once
+> into an 8 GiB KV pool) and ~3% broken guided JSON under load, mostly caused by MTP. **ADR-026 (PM: "best suit the end
+> product"):** MTP off, no free whitespace in JSON, KV 24 GiB, W4 8 at a time, parse-first-object + one retry; Qwen judges
+> baseline and GB10 runs with one rubric (self-judged, labelled). Box updated (driver 580.196, kernel 1027) and rebooted;
+> `pov-resume.service` (one-shot) restarts the model, probes, stress-tests, runs 3 repeats, judges, then the bake-off
+> (1 repeat per Gemini model; Flash-Lite's free daily quota ran out in attempt 1). Log: `logs/resume-after-reboot.log`.
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

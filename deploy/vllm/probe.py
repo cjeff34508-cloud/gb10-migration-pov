@@ -6,7 +6,7 @@ the gateway maps (docs/PLAN.md §2.3).
   1 model id   2 plain answer, thinking off   3 reasoning split, thinking on   4 tool call (W3)
   5 parallel tool calls (W3)   6 guided JSON, schema-valid (W2/W4)   7 decode speed + memory budget
 
-Usage: python3 deploy/vllm/probe.py [--url http://127.0.0.1:8710] [--mem-limit-gib 60]
+Usage: python3 deploy/vllm/probe.py [--url http://127.0.0.1:8710] [--mem-limit-gib 76]
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def no_think(body: dict) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8710")
-    ap.add_argument("--mem-limit-gib", type=float, default=60.0)
+    ap.add_argument("--mem-limit-gib", type=float, default=76.0)
     a = ap.parse_args()
     u = a.url
     results: list[tuple[str, bool, str]] = []

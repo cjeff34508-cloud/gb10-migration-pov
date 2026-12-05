@@ -29,10 +29,16 @@ import urllib.request
 import uuid
 from concurrent.futures import Future, ThreadPoolExecutor
 
+from atlas.gateway import schemacheck
 from atlas.gateway.types import LLMRequest, LLMResponse, SchemaInvalid, StopError, Truncated
 
 THINK_CAP = 8192  # extra tokens a thinking turn may spend on reasoning before its answer
 BATCH_CONCURRENCY = 32  # matches the server's --max-num-seqs default
+# Long-context batches must fit the pinned KV pool (~840K tokens): 30 W4 incidents of 20-80K tokens sent together
+# overflow it, queue, and hit the request timeout (first GB10 run, 2026-12-05: 21-24 of 30 timed out).
+# A W4 batch therefore runs a few at a time, with a longer per-request timeout.
+LONG_CONCURRENCY = {"W4": 8}  # fits the 24 GiB KV pool (deploy/vllm/start-model.sh)
+LONG_TIMEOUT = 3600.0
 RETRY_STATUS = (429, 500, 502, 503, 504)
 BACKOFF_S = (2, 5, 15)
 
@@ -214,6 +220,19 @@ def collect_stream(events) -> tuple[dict, float | None]:
     return out, (first - t0 if first else None)
 
 
+def _first_object(d: dict, schema: dict) -> tuple[str | None, bool]:
+    """(the first complete JSON object in the reply, re-serialised, or None if it is missing or off-schema;
+    whether text after it was dropped)."""
+    text = ((d["choices"][0].get("message") or {}).get("content") or "").lstrip()
+    try:
+        obj, end = json.JSONDecoder().raw_decode(text)
+    except json.JSONDecodeError:
+        return None, False
+    if not isinstance(obj, dict) or schemacheck.errors(obj, schema):
+        return None, False
+    return json.dumps(obj, ensure_ascii=False), bool(text[end:].strip())
+
+
 class VLLMAdapter:
     def __init__(
         self,
@@ -221,7 +240,7 @@ class VLLMAdapter:
         transport=_http,
         stream_transport=_stream_http,
         sleep=time.sleep,
-        timeout: float = 900.0,
+        timeout: float = LONG_TIMEOUT,
         concurrency: int = BATCH_CONCURRENCY,
     ):
         self.url = base_url.rstrip("/") + "/chat/completions"
@@ -247,18 +266,32 @@ class VLLMAdapter:
     def complete(self, req: LLMRequest, model: str) -> LLMResponse:
         t = time.monotonic()
         d, ttft = self._call(build_body(req, model))
-        retried = False
+        retried = schema_retry = trimmed = False
         if req.thinking:
             ch = d["choices"][0]
             ran_out = ch.get("finish_reason") == "length" and not (ch.get("message") or {}).get("content")
             if ran_out:  # runaway reasoning: one retry with thinking off (docs/PLAN.md §2.3)
                 d, ttft = self._call(build_body(req, model, thinking=False))
                 retried = True
+        if req.schema:
+            # Guided decoding is not always enforced under batch load (first GB10 run, 2026-12-05: a valid object
+            # followed by free text, or a `]}` loop to max_tokens, in ~3% of W2 tickets). Take the first complete JSON
+            # object and drop trailing text; if there is none (or it is cut off or off-schema), retry once.
+            text, trimmed = _first_object(d, req.schema)
+            if text is None:
+                d2, ttft2 = self._call(build_body(req, model, thinking=False))
+                text2, trimmed2 = _first_object(d2, req.schema)
+                d, ttft, schema_retry = d2, ttft2, True
+                if text2 is not None:
+                    text, trimmed = text2, trimmed2
+            if text is not None:
+                d["choices"][0]["message"]["content"] = text
+                d["choices"][0]["finish_reason"] = "stop"
         r = normalise(d, model)
         r.latency_ms = round((time.monotonic() - t) * 1000, 1)
         r.ttft_ms = round(ttft * 1000, 1) if ttft is not None else None
         if r.raw is not None:
-            r.raw["thinking_off_retry"] = retried
+            r.raw |= {"thinking_off_retry": retried, "schema_retry": schema_retry, "trailing_text_dropped": trimmed}
         return r
 
     # ---- offline batch: same interface as the Claude adapter's Message Batches ----
@@ -266,7 +299,8 @@ class VLLMAdapter:
         if len({r.custom_id for r in reqs}) != len(reqs) or any(not r.custom_id for r in reqs):
             raise ValueError("every batch request needs a unique custom_id")
         bid = f"local_batch_{uuid.uuid4().hex[:12]}"
-        pool = ThreadPoolExecutor(max_workers=self.concurrency, thread_name_prefix=bid)
+        workers = min(self.concurrency, LONG_CONCURRENCY.get(reqs[0].workload, self.concurrency)) if reqs else 1
+        pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix=bid)
         futs: dict[str, Future] = {r.custom_id: pool.submit(self.complete, r, model) for r in reqs}
         pool.shutdown(wait=False)
         with self._lock:

@@ -368,3 +368,13 @@ def test_local_only_blocks_every_cloud_route():
     g = Gateway(config.load({"ATLAS_PROVIDER": "gb10", "ATLAS_LOCAL_ONLY": "1"}))
     with pytest.raises(config.ConfigError):
         g.route(LLMRequest("W2", [], model_override="gemini-3.5-flash-lite"))
+
+
+def test_gb10_model_can_judge_locally_even_under_local_only():
+    from atlas import config
+    from atlas.gateway.gateway import Gateway
+    from atlas.gateway.types import LLMRequest
+
+    gw = Gateway(config.load({"ATLAS_PROVIDER": "gb10", "ATLAS_LOCAL_ONLY": "1"}))
+    req = LLMRequest("judge", [{"role": "user", "content": "x"}], model_override=config.GB10_MODEL)
+    assert gw.route(req) == ("vllm", config.GB10_MODEL)
