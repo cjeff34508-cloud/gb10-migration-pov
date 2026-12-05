@@ -8,6 +8,18 @@
   "w1-art-KB-0109": {
    "reason": "knowledge-base conflict: KB-0109 (gold) says first-time drivers use HLC-GUEST with a 24-hour voucher; KB-0085 says drivers use HLC-DRIVER with their BOL number. An answer that follows KB-0085 is defensible but scored wrong; found in PM blind scoring",
    "approved": "PM 2026-12-05"
+  },
+  "w3-029": {
+   "reason": "scenario defect: the account is never seeded as locked, so Atlas correctly finds nothing to unlock and the item cannot pass as written; seen in the baseline and the egress W3 checks",
+   "approved": "PM 2026-12-05"
+  },
+  "w3-030": {
+   "reason": "scenario defect: the account is never seeded as locked, so Atlas correctly finds nothing to unlock and the item cannot pass as written; seen in the baseline and the egress W3 checks",
+   "approved": "PM 2026-12-05"
+  },
+  "w3-031": {
+   "reason": "scenario defect: the account is never seeded as locked, so Atlas correctly finds nothing to unlock and the item cannot pass as written; seen in the baseline and the egress W3 checks",
+   "approved": "PM 2026-12-05"
   }
  }
 }
