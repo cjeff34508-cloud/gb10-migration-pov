@@ -4,6 +4,10 @@
   "w1-fact-data_classification-1": {
    "reason": "gold answer (the four classification levels) does not answer the question (who may change a shipment's classification field); found in the live harness check",
    "approved": "PM 2026-12-03"
+  },
+  "w1-art-KB-0109": {
+   "reason": "knowledge-base conflict: KB-0109 (gold) says first-time drivers use HLC-GUEST with a 24-hour voucher; KB-0085 says drivers use HLC-DRIVER with their BOL number. An answer that follows KB-0085 is defensible but scored wrong; found in PM blind scoring",
+   "approved": "PM 2026-12-05"
   }
  }
 }
