@@ -20,6 +20,10 @@ fi
 for _ in $(seq 1 60); do [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] && break; sleep 5; done
 [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || { echo "$(date -Is) GPU busy: stopping"; exit 1; }
 
+docker start pov-pgvector >/dev/null  # W1 retrieval (W6 index); container restart policies are off on this box
+for _ in $(seq 1 30); do [ "$(docker inspect -f '{{.State.Health.Status}}' pov-pgvector 2>/dev/null)" = healthy ] && break; sleep 2; done
+echo "$(date -Is) pgvector: $(docker inspect -f '{{.State.Health.Status}}' pov-pgvector 2>/dev/null)"
+
 runuser -u pov -- bash -c "
   cd $REPO && export PYTHONPATH=.
   deploy/vllm/start-model.sh || exit 1
