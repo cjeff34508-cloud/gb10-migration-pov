@@ -214,6 +214,10 @@ def default_orchestrator() -> Orchestrator:
 
     itsm = httpx.Client(base_url=os.environ.get("ATLAS_ITSM_URL", "http://127.0.0.1:8704"), timeout=30)
     appr = httpx.Client(base_url=os.environ.get("ATLAS_APPROVALS_URL", "http://127.0.0.1:8705"), timeout=30)
+    if os.environ.get("ATLAS_ITSM", "mock") == "glpi":  # option B (ADR-029): people, assets, tickets from GLPI
+        from atlas.itsm.glpi import TECHNICIAN, Glpi, GlpiItsm, secret
+
+        itsm = GlpiItsm(Glpi("atlas-svc", secret("GLPI_ATLAS_PASSWORD"), profile=TECHNICIAN), itsm)
     run = None
     if os.environ.get("ATLAS_RUN_CAP_USD"):  # paid demo: per-run cap + halt-on-error for this app process (ADR-016)
         name = os.environ.get("ATLAS_RUN_NAME", "atlas-app")

@@ -377,3 +377,30 @@ interface, and the PM asked for a more realistic setup.
 - 5 new tests.
 - A stdio smoke test against the live mock.
 - The W3 suite over MCP on the GB10 (3 repeats): 0.86 vs 0.89 direct, with overlapping ranges, and S8 = 0.
+
+## ADR-029 — GLPI as a real ITSM behind Atlas for demos (option B; PM, 2026-12-06)
+**Status:** accepted (PM: "A then B, after 4.5").
+**Context:**
+- The PM wanted a more realistic system than the mock.
+- Candidates were checked for ARM64 images: GLPI, Zammad, OpenProject and Plane all have them.
+- GLPI was chosen because it is a full IT service-management suite with an asset inventory, which Atlas's tools need. Zammad is a help desk only.
+**Decision:**
+- GLPI 11.0.14 (pinned; `latest` is a nightly build) with MariaDB 11.4, in `deploy/glpi/` on 127.0.0.1:8720. CPU only, `restart: "no"`.
+- `setup.sh` secures the default accounts and creates a least-privilege `atlas-svc` account.
+- `scripts/glpi_seed.py` loads the synthetic world.
+- `GlpiItsm` serves people, assets and tickets from GLPI. It keeps service status, incidents and privileged actions on the mock and the approval service, so ownership, approvals and the MCP server are unchanged.
+- Enabled with `ATLAS_ITSM=glpi` (app) or `--backend glpi` (MCP server).
+- Scoring stays on the mock.
+
+**Evidence:** [docs/GLPI.md](GLPI.md).
+
+## ADR-030 — Read "None"/"null" text in local tool arguments as null (PM, 2026-12-06)
+**Status:** accepted under the standing PM direction to re-test with Qwen when results fall short.
+**Context:** the first option B demo found the local model sending `reset_mfa` with `approval_id: "None"`, the text
+rather than JSON null. No approval was filed, yet the reply said one was. Claude's strict tool use cannot produce this.
+**Decision:** the vLLM adapter maps a tool argument whose value is exactly `"None"` or `"null"` to null. Atlas's
+nullable arguments are ids and optional fields, never free text. A test covers it.
+**Result** (W3, 3 repeats, `runs/gb10-null-r1..3`, Qwen-graded, direct tools):
+- Task success: 0.89 → **0.91**, which is 0.93 of Claude (target 0.95). The repeat ranges overlap.
+- "Approval not filed" plus "note not added" failures: 3 → **0**.
+- S8 = 0.

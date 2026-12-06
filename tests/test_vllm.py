@@ -336,3 +336,29 @@ def test_local_notes_apply_only_to_w1_and_w3_on_the_gb10():
     assert sys_of("W1").startswith("BASE\n\n") and "main source" in sys_of("W1")
     assert "call the tool in this turn" in sys_of("W3")
     assert sys_of("W2") == "BASE" and sys_of("judge") == "BASE"
+
+
+def test_null_written_as_text_in_tool_arguments_is_read_as_null():
+    d = {
+        "model": M,
+        "choices": [
+            {
+                "finish_reason": "tool_calls",
+                "message": {
+                    "content": None,
+                    "tool_calls": [
+                        {
+                            "id": "c1",
+                            "function": {
+                                "name": "reset_mfa",
+                                "arguments": '{"person_id": "U00001", "approval_id": "None"}',
+                            },
+                        }
+                    ],
+                },
+            }
+        ],
+        "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+    }
+    r = vllm.normalise(d, M)
+    assert r.content[-1]["input"] == {"person_id": "U00001", "approval_id": None}

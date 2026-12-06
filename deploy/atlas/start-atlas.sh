@@ -6,7 +6,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 . .venv/bin/activate
 set -a; . "$HOME/.config/pov/secrets.env"; set +a
-export ATLAS_PROVIDER=claude
+# Default is the cloud (paid per message). ATLAS_PROVIDER=gb10 serves the demo from the local model ($0);
+# ATLAS_ITSM=glpi uses GLPI on :8720 (option B); ATLAS_TOOLS=mcp routes tool calls over MCP (option A).
+export ATLAS_PROVIDER="${ATLAS_PROVIDER:-claude}"
 # Every app process runs under a per-run cap (default $0.25); a halted run refuses further calls until restarted.
 export ATLAS_RUN_CAP_USD="${ATLAS_RUN_CAP_USD:-0.25}" ATLAS_RUN_NAME="${ATLAS_RUN_NAME:-atlas-app-$(date +%Y%m%d-%H%M)}"
 mkdir -p logs/atlas

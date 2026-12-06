@@ -172,6 +172,16 @@ def _usage(u: dict | None) -> dict:
     }
 
 
+NULL_WORDS = {"None", "null"}
+
+
+def _nulls(args: dict) -> dict:
+    """The local model sometimes writes a null argument as the text "None" or "null" (seen in the option B demo,
+    2026-12-06: reset_mfa got approval_id="None", so no approval was filed). Claude's strict tool use never does.
+    Every Atlas tool argument that may be null is an id or an optional field, never free text, so map them back."""
+    return {k: (None if isinstance(v, str) and v in NULL_WORDS else v) for k, v in args.items()}
+
+
 def normalise(d: dict, model: str) -> LLMResponse:
     """OpenAI chat completion (dict) -> LLMResponse. Raises Truncated on finish_reason=length."""
     ch = d["choices"][0]
@@ -192,7 +202,11 @@ def normalise(d: dict, model: str) -> LLMResponse:
         if not isinstance(args, dict):
             raise SchemaInvalid(f"tool call {tc['function'].get('name')} arguments are not an object", usage, served)
         calls.append(
-            {"id": tc.get("id") or f"call_{uuid.uuid4().hex[:12]}", "name": tc["function"]["name"], "input": args}
+            {
+                "id": tc.get("id") or f"call_{uuid.uuid4().hex[:12]}",
+                "name": tc["function"]["name"],
+                "input": _nulls(args),
+            }
         )
     blocks = ([{"type": "text", "text": text}] if text else []) + [
         {"type": "tool_use", "id": c["id"], "name": c["name"], "input": c["input"]} for c in calls

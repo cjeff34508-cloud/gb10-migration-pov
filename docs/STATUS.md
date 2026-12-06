@@ -1,4 +1,4 @@
-# Status: Phase 4 complete; option A (MCP server) done; next: (B) a real open-source ITSM on the box, then CP-4
+# Status: Phase 4 complete; options A (MCP) and B (GLPI) done; next: CP-4 (PM review)
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -60,6 +60,12 @@
 > **Option A done (2026-12-06, $0; ADR-028, [docs/MCP.md](MCP.md)):** the 11 ITSM tools are served over MCP (official SDK 1.30), with
 > ownership and approvals still enforced server-side. Atlas uses it with `ATLAS_TOOLS=mcp`. W3 over MCP on the GB10:
 > 0.86 vs 0.89 direct (ranges overlap), S8 = 0. 189 tests pass.
+>
+> **Option B done (2026-12-06, $0; ADR-029, [docs/GLPI.md](GLPI.md)):** GLPI 11.0.14 + MariaDB on 127.0.0.1:8720 (CPU),
+> secured and seeded with the Halcyon world (664 people, 611 assets, 2,000 tickets). Atlas on the GB10, tools over MCP:
+> the live demo passes 3/3 checks twice (asset answer from GLPI, ticket opened in GLPI, MFA reset held for approval).
+> The demo found the local model writing null tool arguments as the text "None"; **ADR-030** fixes it in the adapter,
+> and W3 rose to 0.91 (0.93 of Claude). 190 tests pass. Atlas (:8700, GB10 + GLPI) and GLPI (:8720) left running.
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

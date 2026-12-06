@@ -1,0 +1,39 @@
+# Option B (PM 2026-12-06, ADR-029): a real open-source ITSM, GLPI 11, on the box for the demo. CPU only.
+# Start:  docker compose --env-file ~/.config/pov/glpi.env -f deploy/glpi/compose.yaml up -d
+# UI and API on 127.0.0.1:8720 only. Passwords live in ~/.config/pov/glpi.env (generated, never committed).
+name: pov-glpi
+services:
+  glpi-db:
+    image: mariadb:11.4
+    container_name: pov-glpi-db
+    restart: "no"
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?}
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: ${GLPI_DB_PASSWORD:?}
+    volumes: [glpi-db:/var/lib/mysql]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+  glpi:
+    image: glpi/glpi:11.0.14
+    container_name: pov-glpi
+    restart: "no"
+    depends_on:
+      glpi-db: {condition: service_healthy}
+    environment:
+      GLPI_DB_HOST: glpi-db
+      GLPI_DB_PORT: "3306"
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD:?}
+    ports: ["127.0.0.1:8720:80"]
+    # one volume on /var/glpi: Docker copies the image's www-data-owned directory into it (sub-volumes are root-owned)
+    volumes: [glpi-data:/var/glpi]
+    mem_limit: 2g
+volumes:
+  glpi-db:
+  glpi-data:

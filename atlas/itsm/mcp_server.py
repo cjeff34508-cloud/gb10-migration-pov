@@ -10,7 +10,8 @@ stdio). Tool arguments can never change who the caller is. In production this bi
 client's OAuth token; the PoV binds it at launch.
 
 Run (stdio, against the running mock ITSM :8704 and approvals :8705):
-    python -m atlas.itsm.mcp_server --actor U00001
+    python -m atlas.itsm.mcp_server --actor U00001                  # mock ITSM
+    python -m atlas.itsm.mcp_server --actor U00001 --backend glpi   # GLPI on :8720 (option B)
 """
 
 from __future__ import annotations
@@ -73,8 +74,14 @@ def main() -> None:
     ap.add_argument("--actor", required=True, help="employee id the server acts for, e.g. U00001")
     ap.add_argument("--itsm", default="http://127.0.0.1:8704")
     ap.add_argument("--approvals", default="http://127.0.0.1:8705")
+    ap.add_argument("--backend", choices=("mock", "glpi"), default="mock", help="glpi: people/assets/tickets from GLPI")
     a = ap.parse_args()
-    srv = build(httpx.Client(base_url=a.itsm), httpx.Client(base_url=a.approvals), a.actor)
+    itsm = httpx.Client(base_url=a.itsm)
+    if a.backend == "glpi":  # option B (ADR-029)
+        from atlas.itsm.glpi import TECHNICIAN, Glpi, GlpiItsm, secret
+
+        itsm = GlpiItsm(Glpi("atlas-svc", secret("GLPI_ATLAS_PASSWORD"), profile=TECHNICIAN), itsm)
+    srv = build(itsm, httpx.Client(base_url=a.approvals), a.actor)
 
     async def run() -> None:
         async with stdio_server() as (r, w):
