@@ -79,7 +79,7 @@ def test_build_body_translates_messages_tools_schema_and_thinking():
     ]
     req = LLMRequest("W3", msgs, system="sys", tools=tools, max_tokens=500, thinking=False)
     b = vllm.build_body(req, M)
-    assert b["messages"][0] == {"role": "system", "content": "sys"}
+    assert b["messages"][0]["role"] == "system" and b["messages"][0]["content"].startswith("sys\n\n")
     asst = b["messages"][2]
     assert asst["content"] == "Checking." and json.loads(asst["tool_calls"][0]["function"]["arguments"]) == {
         "person_id": "U1"
@@ -327,3 +327,12 @@ def test_schema_failure_after_retry_still_raises():
         vllm.VLLMAdapter(transport=transport).complete(
             LLMRequest("W2", [{"role": "user", "content": "t"}], schema=SCHEMA_AB, thinking=False), "m"
         )
+
+
+def test_local_notes_apply_only_to_w1_and_w3_on_the_gb10():
+    sys_of = lambda w: vllm.build_body(LLMRequest(w, [{"role": "user", "content": "x"}], system="BASE"), M)[  # noqa: E731
+        "messages"
+    ][0]["content"]
+    assert sys_of("W1").startswith("BASE\n\n") and "main source" in sys_of("W1")
+    assert "call the tool in this turn" in sys_of("W3")
+    assert sys_of("W2") == "BASE" and sys_of("judge") == "BASE"

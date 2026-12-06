@@ -15,7 +15,11 @@ from collections import defaultdict
 
 from atlas.eval import harness, runner
 
-SIDES = {"claude": [f"baseline-r{i}" for i in (1, 2, 3)], "gb10": [f"gb10-r{i}" for i in (1, 2, 3)]}
+SIDES = {
+    "claude": [f"baseline-r{i}" for i in (1, 2, 3)],
+    "gb10": [f"gb10-r{i}" for i in (1, 2, 3)],
+    "gb10fix": [f"gb10-fix-r{i}" for i in (1, 2, 3)],  # step 4.4 re-test: W1, W3, W5 with the local notes (ADR-027)
+}
 QWEN = frozenset({"qwen"})
 
 
@@ -126,16 +130,26 @@ def main() -> None:
     out["claude_record"] = {"mean": avg(rec), "per_run": dict(zip(SIDES["claude"], rec, strict=True))}
     out["judge_shift_on_baseline"] = judge_shift(SIDES["claude"])
     c, g = out["claude_qwen"]["mean"], out["gb10_qwen"]["mean"]
-    out["ratio_gb10_over_claude"] = {
-        k: round(g[k] / c[k], 3) for k in c if not k.endswith("_range") and c[k] and g.get(k) is not None
-    }
+    for side in ("gb10", "gb10fix"):
+        m = out[side + "_qwen"]["mean"]
+        out[f"ratio_{side}_over_claude"] = {
+            k: round(m[k] / c[k], 3) for k in c if not k.endswith("_range") and c[k] and m.get(k) is not None
+        }
+    f = out["gb10fix_qwen"]["mean"]
     p = harness.RUNS.parent / f"gb10-parity-{a.date}.json"
     p.write_text(json.dumps(out, indent=1, default=str))
     print(
         json.dumps(
             {
                 k: out[k]
-                for k in ("judge_shift_on_baseline", "ratio_gb10_over_claude", "claude_latency", "gb10_latency")
+                for k in (
+                    "judge_shift_on_baseline",
+                    "ratio_gb10_over_claude",
+                    "ratio_gb10fix_over_claude",
+                    "claude_latency",
+                    "gb10_latency",
+                    "gb10fix_latency",
+                )
             },
             indent=1,
             default=str,
@@ -145,7 +159,7 @@ def main() -> None:
         if not k.endswith("_range"):
             print(
                 f"{k:28s} rec={out['claude_record']['mean'].get(k)!s:8s} claudeQ={c[k]!s:8s} gb10Q={g.get(k)!s:8s} "
-                f"gb10 range={g.get(k + '_range')}"
+                f"fix={f.get(k)!s:8s} fix range={f.get(k + '_range')}"
             )
 
 

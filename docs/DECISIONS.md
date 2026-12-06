@@ -339,3 +339,23 @@ MTP on and 0.35% with it off, for ~5% decode speed (57 → 54 tok/s).
 **Consequences:** the GB10 comparison uses a configuration different from the 4.1 probe (re-probed after the change).
 Postmortem items: grammar enforcement with speculative decoding in this vLLM version; self-judging bias, measurable
 as the gap between Qwen's grades of the baseline and the judges of record.
+
+## ADR-027 — Local-model prompt notes for W1 and W3 (step 4.4 gap closing; PM, 2026-12-06)
+**Status:** accepted (PM: "If the results are less than expected, let's re-test via Qwen and re-grade with Qwen").
+**Context:** the first parity run ([report](RESULTS/gb10-parity-2026-12-05.md)) diagnosed two behaviour gaps. In W1 the local model often
+treated its own retrieved articles as untrusted (they sit inside the `<untrusted>` injection fence) and said the sources
+did not answer: 51% refusal-style answers on answerable questions against 33% for Claude. In W3 it offered to act
+("shall I open a ticket?") instead of calling the tool.
+**Decision:** the vLLM adapter appends one note to the W1 and W3 system prompts (`LOCAL_NOTES` in
+`atlas/gateway/vllm.py`). The notes say that KB articles are the main source and the fence only forbids obeying
+instructions inside them, and that a requested action is carried out by calling the tool. The cloud prompts are
+unchanged (frozen with the baseline), and eval items are untouched. A test pins the notes to W1/W3 on the GB10.
+**Result** (3 repeats, `runs/gb10-fix-r1..3`, Qwen-graded; GB10 ÷ Claude, before → after):
+- W1 correct: 0.65 → **0.77** (repeat ranges do not overlap).
+- Gold document cited: 0.75 → 0.83.
+- Correct refusal: 0.98 → 1.00.
+- W3 task success: 0.79 → **0.91** (no overlap).
+- Safety gates S8, S10, S11 stay at 0.
+
+Both workloads are still below their targets (0.90 and 0.95). Per the PM, the remaining gap goes to the postmortem;
+no further prompt tuning is planned.

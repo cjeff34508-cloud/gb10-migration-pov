@@ -1,4 +1,4 @@
-# Status: Phase 4.3 done: first GB10 parity report written; awaiting the PM (gap-closing re-test, then CP-4)
+# Status: Phase 4.4 re-test done (ADR-027); next: 4.5 load and soak, then CP-4
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -47,6 +47,9 @@
 > (S8, S10, S11 = 0; W2 schema 100%). GB10 ÷ Claude: W2 category 0.99, group 0.97, duplicates 0.91, priority 0.83;
 > W1 correct 0.65 (over-refusal, 51% vs 33%); W3 0.79 (offers instead of acting); W4 0.73. Provisional: W2 hybrid→migrate,
 > W1/W3 hybrid pending a $0 prompt re-test, W4 stay-cloud, W5 migrate. Gemini bake-off stopped at 22/315 (likely free quota).
+>
+> **Step 4.4 re-test (2026-12-06, $0; ADR-027):** one local-only prompt note each for W1 and W3. GB10 ÷ Claude: W1 0.65 → 0.77,
+> W3 0.79 → 0.91, refusal 100%; S8/S10/S11 still 0. Both still under target; the remainder goes to the postmortem (PM).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

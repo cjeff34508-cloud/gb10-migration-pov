@@ -66,12 +66,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--start", type=int, default=1)
+    ap.add_argument("--prefix", default="gb10", help="run id prefix, e.g. gb10-fix for the step 4.4 re-test")
+    ap.add_argument("--suites", nargs="+", default=list(SUITES))
     a = ap.parse_args()
     assert config.load(ENV).local_only
     for rep in range(a.start, a.repeats + 1):
-        run_id = f"gb10-r{rep}"
+        run_id = f"{a.prefix}-r{rep}"
         log(f"=== {run_id} ===")
-        for suite in SUITES:
+        for suite in a.suites:
             run_suite(run_id, suite)
     log("GB10 runs done; next: judging with the judges of record")
 
