@@ -1,4 +1,4 @@
-# Status: Phase 4 running on the GB10 (PM approved); box updated and rebooted; clean GB10 runs resume automatically
+# Status: Phase 4.3 done: first GB10 parity report written; awaiting the PM (gap-closing re-test, then CP-4)
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -41,6 +41,12 @@
 > baseline and GB10 runs with one rubric (self-judged, labelled). Box updated (driver 580.196, kernel 1027) and rebooted;
 > `pov-resume.service` (one-shot) restarts the model, probes, stress-tests, runs 3 repeats, judges, then the bake-off
 > (1 repeat per Gemini model; Flash-Lite's free daily quota ran out in attempt 1). Log: `logs/resume-after-reboot.log`.
+>
+> **Phase 4.3 parity (2026-12-05, $0; [report](RESULTS/gb10-parity-2026-12-05.md)):** after the reboot: probe 7/7, JSON stress
+> 2/288 broken (0.7%, was ~3%); 3 GB10 repeats, 610 items each, 0 errors; Qwen graded both sides. **All hard gates pass**
+> (S8, S10, S11 = 0; W2 schema 100%). GB10 ÷ Claude: W2 category 0.99, group 0.97, duplicates 0.91, priority 0.83;
+> W1 correct 0.65 (over-refusal, 51% vs 33%); W3 0.79 (offers instead of acting); W4 0.73. Provisional: W2 hybrid→migrate,
+> W1/W3 hybrid pending a $0 prompt re-test, W4 stay-cloud, W5 migrate. Gemini bake-off stopped at 22/315 (likely free quota).
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,

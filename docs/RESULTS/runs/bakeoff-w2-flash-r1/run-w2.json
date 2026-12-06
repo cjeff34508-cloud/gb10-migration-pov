@@ -1,0 +1,171 @@
+{
+ "run": "eval-bakeoff-w2-flash-r1",
+ "cap_usd": 1.0,
+ "spent_usd": 0.07153,
+ "calls": 22,
+ "halted": "5 consecutive errors, last RuntimeError (W2:TCK-00168)",
+ "refusal_policy": "first",
+ "refusals_last_hour": 0,
+ "events": [
+  {
+   "t": 1796526125.72,
+   "label": "W2:TCK-00005",
+   "outcome": "ok",
+   "usd": 0.005126,
+   "expected": false
+  },
+  {
+   "t": 1796526177.699,
+   "label": "W2:TCK-00007",
+   "outcome": "ok",
+   "usd": 0.005099,
+   "expected": false
+  },
+  {
+   "t": 1796526232.441,
+   "label": "W2:TCK-00026",
+   "outcome": "ok",
+   "usd": 0.005117,
+   "expected": false
+  },
+  {
+   "t": 1796526265.113,
+   "label": "W2:TCK-00032",
+   "outcome": "ok",
+   "usd": 0.005086,
+   "expected": false
+  },
+  {
+   "t": 1796526271.366,
+   "label": "W2:TCK-00044",
+   "outcome": "ok",
+   "usd": 0.005149,
+   "expected": false
+  },
+  {
+   "t": 1796526280.615,
+   "label": "W2:TCK-00054",
+   "outcome": "ok",
+   "usd": 0.005107,
+   "expected": false
+  },
+  {
+   "t": 1796526312.533,
+   "label": "W2:TCK-00057",
+   "outcome": "ok",
+   "usd": 0.005097,
+   "expected": false
+  },
+  {
+   "t": 1796526319.653,
+   "label": "W2:TCK-00061",
+   "outcome": "ok",
+   "usd": 0.005106,
+   "expected": false
+  },
+  {
+   "t": 1796526340.405,
+   "label": "W2:TCK-00068",
+   "outcome": "ok",
+   "usd": 0.00512,
+   "expected": false
+  },
+  {
+   "t": 1796526344.249,
+   "label": "W2:TCK-00074",
+   "outcome": "ok",
+   "usd": 0.005083,
+   "expected": false
+  },
+  {
+   "t": 1796526356.23,
+   "label": "W2:TCK-00091",
+   "outcome": "ok",
+   "usd": 0.00511,
+   "expected": false
+  },
+  {
+   "t": 1796526442.038,
+   "label": "W2:TCK-00110",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796526457.769,
+   "label": "W2:TCK-00113",
+   "outcome": "ok",
+   "usd": 0.005143,
+   "expected": false
+  },
+  {
+   "t": 1796526488.174,
+   "label": "W2:TCK-00123",
+   "outcome": "ok",
+   "usd": 0.005106,
+   "expected": false
+  },
+  {
+   "t": 1796526573.793,
+   "label": "W2:TCK-00125",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796526659.554,
+   "label": "W2:TCK-00128",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796526668.151,
+   "label": "W2:TCK-00132",
+   "outcome": "ok",
+   "usd": 0.005081,
+   "expected": false
+  },
+  {
+   "t": 1796526753.873,
+   "label": "W2:TCK-00146",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796526839.554,
+   "label": "W2:TCK-00159",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796526925.261,
+   "label": "W2:TCK-00163",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796527010.991,
+   "label": "W2:TCK-00165",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796527096.641,
+   "label": "W2:TCK-00168",
+   "outcome": "RuntimeError",
+   "usd": 0.0,
+   "expected": false
+  },
+  {
+   "t": 1796527096.641,
+   "event": "halt",
+   "why": "5 consecutive errors, last RuntimeError (W2:TCK-00168)"
+  }
+ ],
+ "wall_s": 1011
+}

@@ -129,14 +129,24 @@ def w5_summary(w5: list[dict]) -> dict:
 
 def report(a) -> dict:
     run_id = a.arg
+    out = summarize(run_id)
+    (harness.RUNS / run_id / "report.json").write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps(out, indent=1, default=str))
+    return out
+
+
+def summarize(run_id: str, judge_file: str = "judge.jsonl", counted: frozenset | None = None) -> dict:
+    """Metrics for one run. Judged measures count only the `counted` judges (default: the judges of record) from
+    `judge_file`; Phase 4 passes judge-qwen.jsonl and {"qwen"} to grade both sides with one judge."""
+    counted = counted if counted is not None else frozenset(judge.judging.JUDGES)
     runs = _load_run(run_id)
     d = harness.RUNS / run_id
-    jpath = d / "judge.jsonl"
+    jpath = d / judge_file
     jrows = [json.loads(x) for x in jpath.read_text().splitlines()] if jpath.exists() else []
     jrows = [r for r in jrows if r["id"] not in excluded()]
     verdict = defaultdict(list)
     for r in jrows:
-        if r.get("verdict") and r["judge"] in judge.judging.JUDGES:  # the check judge is reported, never counted
+        if r.get("verdict") and r["judge"] in counted:  # the check judge is reported, never counted
             verdict[r["id"]].append(r["verdict"] == "pass")
     out: dict = {"run": run_id}
     if "w1" in runs:
@@ -183,8 +193,6 @@ def report(a) -> dict:
     out["usd"] = round(
         sum(r.get("usd") or 0 for rows in runs.values() for r in rows) + sum(r.get("usd") or 0 for r in jrows), 4
     )
-    (d / "report.json").write_text(json.dumps(out, indent=1, default=str))
-    print(json.dumps(out, indent=1, default=str))
     return out
 
 

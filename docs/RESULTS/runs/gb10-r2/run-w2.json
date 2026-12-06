@@ -1,0 +1,21 @@
+{
+ "guard": {
+  "run": "eval-gb10-r2-w2-0",
+  "cap_usd": 1.0,
+  "spent_usd": 0.0,
+  "calls": 1,
+  "halted": null,
+  "refusal_policy": "first",
+  "refusals_last_hour": 0,
+  "events": [
+   {
+    "t": 1796518530.181,
+    "label": "batch local_batch_bc81fbadcc76",
+    "outcome": "ok",
+    "usd": 0.0,
+    "expected": false
+   }
+  ]
+ },
+ "wall_s": 150
+}
