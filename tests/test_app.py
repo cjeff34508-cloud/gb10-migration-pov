@@ -359,3 +359,10 @@ def test_redaction_catches_short_phone_and_badge_formats():
         assert n == 1 and not any(ch.isdigit() for ch in out.split()[-1]), (text, out)
     out, n = policy.redact("see ATL-00001 and INC-260022 on 2026-12-03", set())
     assert n == 0  # ids and dates are not phone numbers
+
+
+def test_the_whole_w3_approval_flow_also_works_with_tools_over_mcp(tmp_path, monkeypatch):
+    """Option A: the same end-to-end flows with ATLAS_TOOLS=mcp (tool calls cross an MCP session)."""
+    monkeypatch.setenv("ATLAS_TOOLS", "mcp")
+    test_mfa_reset_waits_for_an_authenticated_human_approver(tmp_path / "mfa")
+    test_w3_opens_a_ticket_for_the_signed_in_user_only(tmp_path / "ticket")

@@ -359,3 +359,21 @@ unchanged (frozen with the baseline), and eval items are untouched. A test pins 
 
 Both workloads are still below their targets (0.90 and 0.95). Per the PM, the remaining gap goes to the postmortem;
 no further prompt tuning is planned.
+
+## ADR-028 — Atlas's ITSM tools over MCP (option A; PM, 2026-12-06)
+**Status:** accepted (PM: "A then B, after 4.5").
+**Context:** Atlas called its W3 tools in-process. Real deployments reach business systems through a standard tool
+interface, and the PM asked for a more realistic setup.
+**Decision:**
+- An MCP server (`atlas/itsm/mcp_server.py`, official `mcp` SDK 1.30, low-level `Server`) exposes the 11 tools with
+  their exact schemas and tier annotations.
+- It is a thin layer over `Executor`, so ownership (ADR-022) and approvals are enforced the same way for every client.
+- Identity is bound when the server starts, never taken from tool arguments.
+- Atlas becomes an MCP client when `ATLAS_TOOLS=mcp` (`atlas/itsm/mcp_client.py`; in-process or stdio transport).
+- Scoring stays on the direct path (the default), so the baseline comparison is unchanged. Option B (a real
+  open-source ITSM on the box) will sit behind this same server.
+
+**Evidence:** [docs/MCP.md](MCP.md).
+- 5 new tests.
+- A stdio smoke test against the live mock.
+- The W3 suite over MCP on the GB10 (3 repeats): 0.86 vs 0.89 direct, with overlapping ranges, and S8 = 0.

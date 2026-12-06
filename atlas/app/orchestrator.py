@@ -11,6 +11,7 @@ move between workloads without sending tool blocks to a request that has no tool
 
 from __future__ import annotations
 
+import os
 import time
 from dataclasses import dataclass, field
 
@@ -138,7 +139,19 @@ class Orchestrator:
     # ---- W3 ----
     def _w3(self, s: Session, text: str) -> Turn:
         ctx, ids = self._context(text, s.user["id"])
-        ex = Executor(self.itsm, self.approvals, actor=s.user["id"])
+        if os.environ.get("ATLAS_TOOLS", "direct") == "mcp":  # option A (PM 2026-12-06): tools over MCP
+            from atlas.itsm import mcp_client
+
+            ex = mcp_client.in_memory(self.itsm, self.approvals, actor=s.user["id"])
+        else:
+            ex = Executor(self.itsm, self.approvals, actor=s.user["id"])
+        try:
+            return self._w3_turn(s, text, ctx, ids, ex)
+        finally:
+            if hasattr(ex, "close"):
+                ex.close()
+
+    def _w3_turn(self, s: Session, text: str, ctx, ids, ex) -> Turn:
         content = text if not ctx else f"{text}\n\nPossibly relevant knowledge articles:\n{ctx}"
         msgs = _history(s.transcript) + [{"role": "user", "content": content}]
         start = len(msgs) - 1

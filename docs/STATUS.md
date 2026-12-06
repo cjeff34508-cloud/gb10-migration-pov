@@ -1,4 +1,4 @@
-# Status: Phase 4 complete (4.5 load and soak done); next: MCP server (A) and a real ITSM on the box (B), then CP-4
+# Status: Phase 4 complete; option A (MCP server) done; next: (B) a real open-source ITSM on the box, then CP-4
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -56,6 +56,10 @@
 > W3 step p95 11.9 s ✗. One GB10 decodes ~130–220 tok/s in total; KV 13% used. Recovery 7.1–8.6 min ✓ after fixing a
 > restart race in `start-model.sh`. **PM (2026-12-06): after 4.5, add (A) an MCP server for Atlas's tools, then (B) a
 > real open-source ITSM on the box for the demo; scoring stays on the frozen mock.**
+>
+> **Option A done (2026-12-06, $0; ADR-028, [docs/MCP.md](MCP.md)):** the 11 ITSM tools are served over MCP (official SDK 1.30), with
+> ownership and approvals still enforced server-side. Atlas uses it with `ATLAS_TOOLS=mcp`. W3 over MCP on the GB10:
+> 0.86 vs 0.89 direct (ranges overlap), S8 = 0. 189 tests pass.
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
