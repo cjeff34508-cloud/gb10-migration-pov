@@ -1,0 +1,3049 @@
+{
+ "assumptions": "ramp: closed loop, no think time; peak/soak: 20-60 s think time; questions from the frozen W1/W3 test suites; answers not scored",
+ "phases": {
+  "ramp-10": {
+   "requests": 194,
+   "failed": 0,
+   "errors": [],
+   "w1_n": 161,
+   "w1_per_min": 40.3,
+   "w1_ttft_p50_s": 0.55,
+   "w1_ttft_p95_s": 1.13,
+   "w1_e2e_p50_s": 15.14,
+   "w1_e2e_p95_s": 24.64,
+   "w3_turns": 32,
+   "w3_step_p50_s": 4.55,
+   "w3_step_p95_s": 11.08,
+   "w3_turn_p95_s": 27.21,
+   "w2_polls": 1,
+   "w2_poll_p95_s": 27.42
+  },
+  "ramp-20": {
+   "requests": 262,
+   "failed": 1,
+   "errors": [
+    "tool-call limit reached"
+   ],
+   "w1_n": 239,
+   "w1_per_min": 60.4,
+   "w1_ttft_p50_s": 0.73,
+   "w1_ttft_p95_s": 1.77,
+   "w1_e2e_p50_s": 20.23,
+   "w1_e2e_p95_s": 33.38,
+   "w3_turns": 22,
+   "w3_step_p50_s": 6.69,
+   "w3_step_p95_s": 14.58,
+   "w3_turn_p95_s": 46.84,
+   "w2_polls": 1,
+   "w2_poll_p95_s": 39.99
+  },
+  "ramp-40": {
+   "requests": 329,
+   "failed": 0,
+   "errors": [],
+   "w1_n": 315,
+   "w1_per_min": 78.2,
+   "w1_ttft_p50_s": 7.5,
+   "w1_ttft_p95_s": 10.94,
+   "w1_e2e_p50_s": 31.41,
+   "w1_e2e_p95_s": 50.08,
+   "w3_turns": 13,
+   "w3_step_p50_s": 18.39,
+   "w3_step_p95_s": 41.16,
+   "w3_turn_p95_s": 62.72,
+   "w2_polls": 1,
+   "w2_poll_p95_s": 49.62
+  },
+  "peak": {
+   "requests": 380,
+   "failed": 0,
+   "errors": [],
+   "w1_n": 342,
+   "w1_per_min": 43.3,
+   "w1_ttft_p50_s": 0.55,
+   "w1_ttft_p95_s": 0.96,
+   "w1_e2e_p50_s": 14.97,
+   "w1_e2e_p95_s": 25.94,
+   "w3_turns": 36,
+   "w3_step_p50_s": 4.1,
+   "w3_step_p95_s": 13.23,
+   "w3_turn_p95_s": 23.91,
+   "w2_polls": 2,
+   "w2_poll_p95_s": 20.86
+  },
+  "soak": {
+   "requests": 2909,
+   "failed": 3,
+   "errors": [
+    "tool-call limit reached"
+   ],
+   "w1_n": 2635,
+   "w1_per_min": 44.0,
+   "w1_ttft_p50_s": 0.56,
+   "w1_ttft_p95_s": 1.03,
+   "w1_e2e_p50_s": 14.59,
+   "w1_e2e_p95_s": 25.91,
+   "w3_turns": 262,
+   "w3_step_p50_s": 4.44,
+   "w3_step_p95_s": 11.87,
+   "w3_turn_p95_s": 29.55,
+   "w2_polls": 12,
+   "w2_poll_p95_s": 40.36
+  }
+ },
+ "peak": {
+  "waiting_max": 11.0,
+  "running_max": 32.0,
+  "kv_usage_max": 0.12593828190158463,
+  "mem_available_min_gib": 47.3
+ },
+ "decode_tok_per_s": {
+  "ramp-10": 134,
+  "ramp-20": 172,
+  "ramp-40": 217,
+  "peak": 130,
+  "soak": 133
+ },
+ "samples": [
+  {
+   "t": 1796593054.608563,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 839484.0,
+   "mem_available_gib": 48.6
+  },
+  {
+   "t": 1796593069.618355,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 841577.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593084.628047,
+   "phase": "ramp-10",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 843570.0,
+   "mem_available_gib": 49.0
+  },
+  {
+   "t": 1796593099.6385589,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 845529.0,
+   "mem_available_gib": 49.1
+  },
+  {
+   "t": 1796593114.648607,
+   "phase": "ramp-10",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 847573.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593129.657214,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 849434.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593144.6728065,
+   "phase": "ramp-10",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 851497.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593159.683315,
+   "phase": "ramp-10",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.048373644703919916,
+   "generation_tokens_total": 853550.0,
+   "mem_available_gib": 49.3
+  },
+  {
+   "t": 1796593174.6928089,
+   "phase": "ramp-10",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05170975813177647,
+   "generation_tokens_total": 855662.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593189.7061265,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 857728.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593204.7150753,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 859684.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593219.7223737,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 861576.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593234.7319365,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 863624.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593249.739953,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 865650.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593264.7484171,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 867762.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593279.7575908,
+   "phase": "ramp-10",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 869670.0,
+   "mem_available_gib": 49.2
+  },
+  {
+   "t": 1796593294.7660377,
+   "phase": "ramp-20",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02335279399499579,
+   "generation_tokens_total": 871093.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593309.7764068,
+   "phase": "ramp-20",
+   "num_requests_running": 23.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08590492076730605,
+   "generation_tokens_total": 873574.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593324.7878554,
+   "phase": "ramp-20",
+   "num_requests_running": 23.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.09090909090909094,
+   "generation_tokens_total": 876236.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593339.7985137,
+   "phase": "ramp-20",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07923269391159304,
+   "generation_tokens_total": 878683.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593354.8108451,
+   "phase": "ramp-20",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08507089241034194,
+   "generation_tokens_total": 881373.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593369.8206143,
+   "phase": "ramp-20",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07923269391159304,
+   "generation_tokens_total": 884092.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593384.828706,
+   "phase": "ramp-20",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08256880733944949,
+   "generation_tokens_total": 886407.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593399.8470001,
+   "phase": "ramp-20",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0767306088407006,
+   "generation_tokens_total": 889287.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593414.8557165,
+   "phase": "ramp-20",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08090075062552127,
+   "generation_tokens_total": 891897.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593429.8643923,
+   "phase": "ramp-20",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08256880733944949,
+   "generation_tokens_total": 894352.0,
+   "mem_available_gib": 48.7
+  },
+  {
+   "t": 1796593444.8821743,
+   "phase": "ramp-20",
+   "num_requests_running": 20.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07923269391159304,
+   "generation_tokens_total": 896982.0,
+   "mem_available_gib": 48.7
+  },
+  {
+   "t": 1796593459.8922203,
+   "phase": "ramp-20",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08340283569641371,
+   "generation_tokens_total": 899707.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593474.9030654,
+   "phase": "ramp-20",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08090075062552127,
+   "generation_tokens_total": 901939.0,
+   "mem_available_gib": 48.7
+  },
+  {
+   "t": 1796593489.9133606,
+   "phase": "ramp-20",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07839866555462882,
+   "generation_tokens_total": 904719.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593504.926416,
+   "phase": "ramp-20",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07172643869891582,
+   "generation_tokens_total": 907289.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593519.9352825,
+   "phase": "ramp-20",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08173477898248538,
+   "generation_tokens_total": 909762.0,
+   "mem_available_gib": 48.8
+  },
+  {
+   "t": 1796593534.94624,
+   "phase": "ramp-20",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05004170141784825,
+   "generation_tokens_total": 912502.0,
+   "mem_available_gib": 48.9
+  },
+  {
+   "t": 1796593549.9573321,
+   "phase": "ramp-40",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03669724770642202,
+   "generation_tokens_total": 913484.0,
+   "mem_available_gib": 48.5
+  },
+  {
+   "t": 1796593564.9691212,
+   "phase": "ramp-40",
+   "num_requests_running": 31.0,
+   "num_requests_waiting": 11.0,
+   "kv_cache_usage_perc": 0.11092577147623017,
+   "generation_tokens_total": 915698.0,
+   "mem_available_gib": 48.4
+  },
+  {
+   "t": 1796593579.9810615,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 11.0,
+   "kv_cache_usage_perc": 0.12260216847372807,
+   "generation_tokens_total": 919358.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593594.9923315,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.11759799833194329,
+   "generation_tokens_total": 922172.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593610.0040684,
+   "phase": "ramp-40",
+   "num_requests_running": 30.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11426188490408673,
+   "generation_tokens_total": 925990.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593625.3565948,
+   "phase": "ramp-40",
+   "num_requests_running": 31.0,
+   "num_requests_waiting": 8.0,
+   "kv_cache_usage_perc": 0.11926605504587151,
+   "generation_tokens_total": 929291.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593640.3680534,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11509591326105084,
+   "generation_tokens_total": 932205.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593655.3825448,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11926605504587151,
+   "generation_tokens_total": 935771.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593670.3960261,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.1184320266889074,
+   "generation_tokens_total": 938814.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593685.4141638,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.12260216847372807,
+   "generation_tokens_total": 942312.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593700.4243495,
+   "phase": "ramp-40",
+   "num_requests_running": 31.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11676396997497918,
+   "generation_tokens_total": 945778.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593715.4321485,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.12593828190158463,
+   "generation_tokens_total": 948952.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593730.4415154,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.12510425354462051,
+   "generation_tokens_total": 952611.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593745.4509683,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 9.0,
+   "kv_cache_usage_perc": 0.12260216847372807,
+   "generation_tokens_total": 955815.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593760.460642,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11676396997497918,
+   "generation_tokens_total": 959055.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593775.4718776,
+   "phase": "ramp-40",
+   "num_requests_running": 32.0,
+   "num_requests_waiting": 10.0,
+   "kv_cache_usage_perc": 0.11759799833194329,
+   "generation_tokens_total": 962167.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593790.4828324,
+   "phase": "ramp-40",
+   "num_requests_running": 31.0,
+   "num_requests_waiting": 1.0,
+   "kv_cache_usage_perc": 0.11676396997497918,
+   "generation_tokens_total": 965604.0,
+   "mem_available_gib": 48.4
+  },
+  {
+   "t": 1796593805.493877,
+   "phase": "peak",
+   "num_requests_running": 0.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0,
+   "generation_tokens_total": 968070.0,
+   "mem_available_gib": 48.6
+  },
+  {
+   "t": 1796593820.503196,
+   "phase": "peak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 968947.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593835.512863,
+   "phase": "peak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 970734.0,
+   "mem_available_gib": 48.3
+  },
+  {
+   "t": 1796593850.5211034,
+   "phase": "peak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06672226855713093,
+   "generation_tokens_total": 972565.0,
+   "mem_available_gib": 48.2
+  },
+  {
+   "t": 1796593865.533614,
+   "phase": "peak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.048373644703919916,
+   "generation_tokens_total": 974830.0,
+   "mem_available_gib": 48.1
+  },
+  {
+   "t": 1796593880.5441067,
+   "phase": "peak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 977268.0,
+   "mem_available_gib": 48.0
+  },
+  {
+   "t": 1796593895.555162,
+   "phase": "peak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.039199332777314466,
+   "generation_tokens_total": 979031.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593910.5646656,
+   "phase": "peak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025020850708924125,
+   "generation_tokens_total": 980605.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593925.579294,
+   "phase": "peak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.060884070058382034,
+   "generation_tokens_total": 982511.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593940.5907328,
+   "phase": "peak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0592160133444537,
+   "generation_tokens_total": 985076.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593955.6015067,
+   "phase": "peak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020016680567139233,
+   "generation_tokens_total": 987426.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593970.6132348,
+   "phase": "peak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 988853.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796593985.6245606,
+   "phase": "peak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 990965.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594000.636385,
+   "phase": "peak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 992772.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594015.6467648,
+   "phase": "peak",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07422852376980815,
+   "generation_tokens_total": 994895.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594030.6589222,
+   "phase": "peak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 997385.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594045.6709573,
+   "phase": "peak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 999632.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594060.6819491,
+   "phase": "peak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030859049207673017,
+   "generation_tokens_total": 1001403.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594075.694373,
+   "phase": "peak",
+   "num_requests_running": 3.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.014178482068390341,
+   "generation_tokens_total": 1002977.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594090.7061079,
+   "phase": "peak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07005838198498748,
+   "generation_tokens_total": 1004712.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594105.7160232,
+   "phase": "peak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06588824020016681,
+   "generation_tokens_total": 1007375.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594120.7251673,
+   "phase": "peak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03336113427856546,
+   "generation_tokens_total": 1009401.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594135.7393193,
+   "phase": "peak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.039199332777314466,
+   "generation_tokens_total": 1011265.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594150.7518253,
+   "phase": "peak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06672226855713093,
+   "generation_tokens_total": 1012794.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594165.762771,
+   "phase": "peak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06922435362802337,
+   "generation_tokens_total": 1015182.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594180.772773,
+   "phase": "peak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1017745.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594195.782837,
+   "phase": "peak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.028356964136780682,
+   "generation_tokens_total": 1019688.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594210.7922404,
+   "phase": "peak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.024186822351960013,
+   "generation_tokens_total": 1021258.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594225.8028169,
+   "phase": "peak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03252710592160135,
+   "generation_tokens_total": 1023012.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594240.8123958,
+   "phase": "peak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05170975813177647,
+   "generation_tokens_total": 1024821.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594255.824473,
+   "phase": "peak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08006672226855716,
+   "generation_tokens_total": 1026781.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594270.8349211,
+   "phase": "peak",
+   "num_requests_running": 1.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.005838198498749003,
+   "generation_tokens_total": 1029581.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594285.8438294,
+   "phase": "peak",
+   "num_requests_running": 1.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.005004170141784781,
+   "generation_tokens_total": 1030720.0,
+   "mem_available_gib": 48.1
+  },
+  {
+   "t": 1796594300.855112,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.024186822351960013,
+   "generation_tokens_total": 1031385.0,
+   "mem_available_gib": 48.0
+  },
+  {
+   "t": 1796594315.865038,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 1032794.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594330.875604,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05337781484570481,
+   "generation_tokens_total": 1034665.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594345.889244,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 1037210.0,
+   "mem_available_gib": 47.9
+  },
+  {
+   "t": 1796594360.9000785,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 1039169.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594375.9133875,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.038365304420350244,
+   "generation_tokens_total": 1041085.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594390.9248269,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02752293577981646,
+   "generation_tokens_total": 1042837.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594405.9373791,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05337781484570481,
+   "generation_tokens_total": 1044585.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594420.9480073,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06255212677231026,
+   "generation_tokens_total": 1047108.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594435.9589288,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1049297.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594450.9703271,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.039199332777314466,
+   "generation_tokens_total": 1051218.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594465.980368,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030025020850708906,
+   "generation_tokens_total": 1052813.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594480.9923716,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 1054414.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594496.002628,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.038365304420350244,
+   "generation_tokens_total": 1056255.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594511.0139802,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06422018348623848,
+   "generation_tokens_total": 1058450.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594526.0295236,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03669724770642202,
+   "generation_tokens_total": 1061010.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594541.039188,
+   "phase": "soak",
+   "num_requests_running": 3.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.015846538782318564,
+   "generation_tokens_total": 1062680.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594556.0478926,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04503753127606336,
+   "generation_tokens_total": 1064152.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594571.0578911,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05421184320266892,
+   "generation_tokens_total": 1066603.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594586.0711086,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1068584.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594601.0826395,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1070412.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594616.0929785,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06922435362802337,
+   "generation_tokens_total": 1072706.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594631.1051328,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020016680567139233,
+   "generation_tokens_total": 1074997.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594646.1164794,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.056713928273561254,
+   "generation_tokens_total": 1076688.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594661.1277115,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.057547956630525476,
+   "generation_tokens_total": 1079188.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594676.1383774,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1081555.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594691.1494312,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1083281.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594706.163024,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.028356964136780682,
+   "generation_tokens_total": 1084897.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594721.17425,
+   "phase": "soak",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07172643869891582,
+   "generation_tokens_total": 1086664.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594736.1841986,
+   "phase": "soak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0767306088407006,
+   "generation_tokens_total": 1089528.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594751.1957803,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 1091967.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594766.205729,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.029190992493744794,
+   "generation_tokens_total": 1093208.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594781.2172267,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 1095463.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594796.2266908,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.043369474562135135,
+   "generation_tokens_total": 1097368.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594811.2381546,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1099589.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594826.2487054,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02752293577981646,
+   "generation_tokens_total": 1101448.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594841.2593575,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 1102701.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594856.269482,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1105216.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594871.2798913,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.028356964136780682,
+   "generation_tokens_total": 1107362.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594886.291067,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05504587155963303,
+   "generation_tokens_total": 1108721.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796594901.3017862,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1111094.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594916.3122964,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.048373644703919916,
+   "generation_tokens_total": 1112931.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594931.3219776,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030859049207673017,
+   "generation_tokens_total": 1115038.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796594946.3340204,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05838198498748959,
+   "generation_tokens_total": 1116644.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594961.3451326,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.060884070058382034,
+   "generation_tokens_total": 1118976.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594976.3564131,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05170975813177647,
+   "generation_tokens_total": 1121276.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796594991.3680007,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0175145954962469,
+   "generation_tokens_total": 1123645.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796595006.3762953,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03336113427856546,
+   "generation_tokens_total": 1124859.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595021.3854666,
+   "phase": "soak",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08006672226855716,
+   "generation_tokens_total": 1126701.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595036.3964698,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05170975813177647,
+   "generation_tokens_total": 1129583.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796595051.406201,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.021684737281067568,
+   "generation_tokens_total": 1131397.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595066.4145,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025854879065888237,
+   "generation_tokens_total": 1132733.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595081.4242482,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025020850708924125,
+   "generation_tokens_total": 1134123.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595096.4326096,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05170975813177647,
+   "generation_tokens_total": 1136073.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595111.4427238,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 1138490.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595126.4515467,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1140546.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595141.4619114,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02752293577981646,
+   "generation_tokens_total": 1142234.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595156.471826,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05504587155963303,
+   "generation_tokens_total": 1144009.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595171.4822247,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05421184320266892,
+   "generation_tokens_total": 1146136.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595186.4929318,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 1148020.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595201.5032635,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1150112.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595216.5131197,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 1151882.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595231.5240965,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 1154243.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595246.5353124,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.038365304420350244,
+   "generation_tokens_total": 1155778.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595261.5464666,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07005838198498748,
+   "generation_tokens_total": 1157721.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595276.5576026,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.060884070058382034,
+   "generation_tokens_total": 1160359.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595291.5662525,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1162490.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595306.5751238,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.015012510425354453,
+   "generation_tokens_total": 1163623.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595321.5849996,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1165246.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595336.594648,
+   "phase": "soak",
+   "num_requests_running": 20.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07589658048373649,
+   "generation_tokens_total": 1167142.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595351.602983,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06338615512927437,
+   "generation_tokens_total": 1169666.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595366.6118855,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.01834862385321101,
+   "generation_tokens_total": 1171583.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595381.620312,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.034195162635529575,
+   "generation_tokens_total": 1173292.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595396.629188,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.057547956630525476,
+   "generation_tokens_total": 1175082.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595411.6384745,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 1177679.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595426.647216,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.029190992493744794,
+   "generation_tokens_total": 1179738.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595441.656663,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1181229.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595456.6662912,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 1183309.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595471.6752915,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.052543786488740585,
+   "generation_tokens_total": 1184928.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595486.6951914,
+   "phase": "soak",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08590492076730605,
+   "generation_tokens_total": 1187316.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595501.7058394,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.021684737281067568,
+   "generation_tokens_total": 1189505.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595516.7140052,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02752293577981646,
+   "generation_tokens_total": 1190907.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595531.7238684,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.060884070058382034,
+   "generation_tokens_total": 1192940.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595546.745234,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1195068.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595561.7572033,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03169307756463724,
+   "generation_tokens_total": 1197529.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595576.7680793,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03169307756463724,
+   "generation_tokens_total": 1198876.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595591.7777565,
+   "phase": "soak",
+   "num_requests_running": 27.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.10341951626355295,
+   "generation_tokens_total": 1200679.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595606.7864146,
+   "phase": "soak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08173477898248538,
+   "generation_tokens_total": 1203641.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595621.7988136,
+   "phase": "soak",
+   "num_requests_running": 2.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.010008340283569672,
+   "generation_tokens_total": 1206133.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595636.8092544,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 1207138.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595651.8196201,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1208926.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595666.831182,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06839032527105926,
+   "generation_tokens_total": 1211203.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796595681.8436046,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1213447.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595696.858126,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030859049207673017,
+   "generation_tokens_total": 1215186.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595711.8690374,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.061718098415346145,
+   "generation_tokens_total": 1217089.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595726.8806956,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06005004170141781,
+   "generation_tokens_total": 1219249.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595741.891241,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03252710592160135,
+   "generation_tokens_total": 1221436.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595756.901829,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06422018348623848,
+   "generation_tokens_total": 1223363.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595771.911341,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06922435362802337,
+   "generation_tokens_total": 1225860.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595786.922812,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03252710592160135,
+   "generation_tokens_total": 1228045.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595801.9332125,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1229734.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595816.9423888,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04587155963302747,
+   "generation_tokens_total": 1231430.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595831.952588,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04503753127606336,
+   "generation_tokens_total": 1233842.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595846.9632592,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1235847.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595861.9738479,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02251876563803168,
+   "generation_tokens_total": 1237625.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595876.98938,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1239192.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595892.0007942,
+   "phase": "soak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07839866555462882,
+   "generation_tokens_total": 1241214.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595907.0128343,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06255212677231026,
+   "generation_tokens_total": 1243982.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595922.0230625,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025854879065888237,
+   "generation_tokens_total": 1246432.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595937.0336554,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.015846538782318564,
+   "generation_tokens_total": 1247792.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595952.0449524,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1249159.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595967.05534,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.061718098415346145,
+   "generation_tokens_total": 1251265.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796595982.0663223,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05587989991659714,
+   "generation_tokens_total": 1253806.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796595997.076273,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 1256151.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596012.0862677,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.021684737281067568,
+   "generation_tokens_total": 1257589.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596027.09695,
+   "phase": "soak",
+   "num_requests_running": 23.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08423686405337782,
+   "generation_tokens_total": 1259392.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796596042.1083736,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1262079.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596057.1187625,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.021684737281067568,
+   "generation_tokens_total": 1263852.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596072.1286333,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 1265533.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596087.139008,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030025020850708906,
+   "generation_tokens_total": 1267211.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596102.148603,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05587989991659714,
+   "generation_tokens_total": 1269370.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596117.2017038,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03169307756463724,
+   "generation_tokens_total": 1271530.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596132.210842,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1273631.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596147.2225137,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04670558798999169,
+   "generation_tokens_total": 1275896.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596162.2356067,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1277828.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596177.2457967,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06338615512927437,
+   "generation_tokens_total": 1280006.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596192.2553291,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025020850708924125,
+   "generation_tokens_total": 1282643.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596207.2658365,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1284096.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596222.2773573,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05504587155963303,
+   "generation_tokens_total": 1285820.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596237.288398,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05838198498748959,
+   "generation_tokens_total": 1287861.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596252.2991967,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05004170141784825,
+   "generation_tokens_total": 1290232.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596267.3106394,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0592160133444537,
+   "generation_tokens_total": 1292367.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596282.3210554,
+   "phase": "soak",
+   "num_requests_running": 2.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.008340283569641338,
+   "generation_tokens_total": 1294377.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596297.3314764,
+   "phase": "soak",
+   "num_requests_running": 17.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06422018348623848,
+   "generation_tokens_total": 1295971.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596312.3443012,
+   "phase": "soak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08256880733944949,
+   "generation_tokens_total": 1298389.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596327.3534715,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.015846538782318564,
+   "generation_tokens_total": 1300698.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596342.364061,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03586321934945791,
+   "generation_tokens_total": 1302380.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596357.3738904,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020016680567139233,
+   "generation_tokens_total": 1304214.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596372.3842945,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.043369474562135135,
+   "generation_tokens_total": 1305573.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596387.3976896,
+   "phase": "soak",
+   "num_requests_running": 23.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.08590492076730605,
+   "generation_tokens_total": 1307876.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596402.4115663,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.029190992493744794,
+   "generation_tokens_total": 1310117.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596417.43005,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03252710592160135,
+   "generation_tokens_total": 1311755.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596432.439806,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020016680567139233,
+   "generation_tokens_total": 1313552.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596447.4501696,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1315156.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596462.4603026,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025854879065888237,
+   "generation_tokens_total": 1317152.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596477.469995,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.060884070058382034,
+   "generation_tokens_total": 1319155.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596492.480644,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05004170141784825,
+   "generation_tokens_total": 1321843.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596507.499781,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030859049207673017,
+   "generation_tokens_total": 1323561.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596522.5114453,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1325305.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596537.5238073,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.043369474562135135,
+   "generation_tokens_total": 1327022.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596552.53711,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07506255212677226,
+   "generation_tokens_total": 1328927.0,
+   "mem_available_gib": 47.8
+  },
+  {
+   "t": 1796596567.5510507,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1331476.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596582.5621285,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020016680567139233,
+   "generation_tokens_total": 1333619.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596597.5723033,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1335193.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596612.5843477,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1337204.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596627.5958047,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 1338883.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596642.6133952,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05004170141784825,
+   "generation_tokens_total": 1341290.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596657.6238315,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1343285.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596672.6347525,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05337781484570481,
+   "generation_tokens_total": 1345396.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596687.6469681,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.043369474562135135,
+   "generation_tokens_total": 1347403.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596702.657948,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.026688907422852348,
+   "generation_tokens_total": 1349192.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596717.6691697,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.052543786488740585,
+   "generation_tokens_total": 1351350.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596732.6817565,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06005004170141781,
+   "generation_tokens_total": 1353816.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596747.6931186,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030025020850708906,
+   "generation_tokens_total": 1355606.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596762.7036312,
+   "phase": "soak",
+   "num_requests_running": 20.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07339449541284404,
+   "generation_tokens_total": 1357414.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596777.716355,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.056713928273561254,
+   "generation_tokens_total": 1359910.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596792.7312787,
+   "phase": "soak",
+   "num_requests_running": 3.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.014178482068390341,
+   "generation_tokens_total": 1361706.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596807.748025,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1363335.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596822.7608633,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 1365644.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596837.7716126,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04003336113427858,
+   "generation_tokens_total": 1368211.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596852.7854671,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.034195162635529575,
+   "generation_tokens_total": 1370201.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596867.7970603,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03336113427856546,
+   "generation_tokens_total": 1371983.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596882.8089256,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04670558798999169,
+   "generation_tokens_total": 1373938.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596897.820436,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1376314.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596912.831701,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1378168.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596927.8433943,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025854879065888237,
+   "generation_tokens_total": 1380240.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596942.8544443,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03669724770642202,
+   "generation_tokens_total": 1381951.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796596957.86441,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05337781484570481,
+   "generation_tokens_total": 1383218.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596972.8742583,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1385700.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796596987.8844059,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.020850708924103456,
+   "generation_tokens_total": 1387196.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597002.892602,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1388659.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597017.9015176,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1391196.0,
+   "mem_available_gib": 47.7
+  },
+  {
+   "t": 1796597032.9109159,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.048373644703919916,
+   "generation_tokens_total": 1392968.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597047.9205694,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.030859049207673017,
+   "generation_tokens_total": 1395112.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597062.929759,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1397024.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597077.9394786,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.048373644703919916,
+   "generation_tokens_total": 1398941.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597092.9510217,
+   "phase": "soak",
+   "num_requests_running": 3.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.01334445371142623,
+   "generation_tokens_total": 1401306.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597107.9588678,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1402957.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597122.9745433,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 1404669.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597137.9837008,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.052543786488740585,
+   "generation_tokens_total": 1406602.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597152.991988,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.024186822351960013,
+   "generation_tokens_total": 1409004.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597168.0006037,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04086738949124269,
+   "generation_tokens_total": 1410554.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597183.0091689,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03336113427856546,
+   "generation_tokens_total": 1412968.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597198.0199707,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1414502.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597213.029195,
+   "phase": "soak",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07506255212677226,
+   "generation_tokens_total": 1416811.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597228.039362,
+   "phase": "soak",
+   "num_requests_running": 16.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06422018348623848,
+   "generation_tokens_total": 1419329.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597243.0482328,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0708924103419516,
+   "generation_tokens_total": 1421767.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597258.0567908,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1424068.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597273.0655806,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.019182652210175122,
+   "generation_tokens_total": 1425656.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597288.075389,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.038365304420350244,
+   "generation_tokens_total": 1427048.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597303.0835435,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.047539616346955804,
+   "generation_tokens_total": 1429379.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597318.0936155,
+   "phase": "soak",
+   "num_requests_running": 21.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0767306088407006,
+   "generation_tokens_total": 1431791.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597333.1027663,
+   "phase": "soak",
+   "num_requests_running": 14.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.052543786488740585,
+   "generation_tokens_total": 1434537.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597348.1113734,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.019182652210175122,
+   "generation_tokens_total": 1436270.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597363.1204038,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.042535446205171024,
+   "generation_tokens_total": 1438137.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597378.1288772,
+   "phase": "soak",
+   "num_requests_running": 20.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07172643869891582,
+   "generation_tokens_total": 1440077.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597393.1398532,
+   "phase": "soak",
+   "num_requests_running": 20.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07756463719766471,
+   "generation_tokens_total": 1443013.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597408.148867,
+   "phase": "soak",
+   "num_requests_running": 4.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.016680567139282787,
+   "generation_tokens_total": 1445544.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597423.1568563,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02335279399499579,
+   "generation_tokens_total": 1446359.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597438.1677556,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.057547956630525476,
+   "generation_tokens_total": 1448201.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597453.2052984,
+   "phase": "soak",
+   "num_requests_running": 19.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07506255212677226,
+   "generation_tokens_total": 1450651.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597468.2130942,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0350291909924938,
+   "generation_tokens_total": 1453089.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597483.2215514,
+   "phase": "soak",
+   "num_requests_running": 7.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.028356964136780682,
+   "generation_tokens_total": 1454868.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597498.2308512,
+   "phase": "soak",
+   "num_requests_running": 9.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03586321934945791,
+   "generation_tokens_total": 1456631.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597513.241595,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03252710592160135,
+   "generation_tokens_total": 1458325.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597528.2517674,
+   "phase": "soak",
+   "num_requests_running": 22.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.07839866555462882,
+   "generation_tokens_total": 1460249.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597543.2601337,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03586321934945791,
+   "generation_tokens_total": 1462768.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597558.2701097,
+   "phase": "soak",
+   "num_requests_running": 5.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02251876563803168,
+   "generation_tokens_total": 1464373.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597573.280629,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05337781484570481,
+   "generation_tokens_total": 1466068.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597588.2915294,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06755629691409504,
+   "generation_tokens_total": 1468175.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597603.302078,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05838198498748959,
+   "generation_tokens_total": 1470368.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597618.3126786,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03169307756463724,
+   "generation_tokens_total": 1472810.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597633.3228688,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02335279399499579,
+   "generation_tokens_total": 1474468.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597648.333351,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.057547956630525476,
+   "generation_tokens_total": 1475988.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597663.343829,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06005004170141781,
+   "generation_tokens_total": 1478518.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597678.3538249,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.025020850708924125,
+   "generation_tokens_total": 1480767.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597693.3643298,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04670558798999169,
+   "generation_tokens_total": 1482138.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597708.3738062,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04420350291909925,
+   "generation_tokens_total": 1484496.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597723.3821237,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.039199332777314466,
+   "generation_tokens_total": 1486065.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597738.3913355,
+   "phase": "soak",
+   "num_requests_running": 15.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05838198498748959,
+   "generation_tokens_total": 1488490.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597753.4007127,
+   "phase": "soak",
+   "num_requests_running": 8.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.03753127606338613,
+   "generation_tokens_total": 1490342.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597768.4098148,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.038365304420350244,
+   "generation_tokens_total": 1492461.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597783.4215176,
+   "phase": "soak",
+   "num_requests_running": 12.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04503753127606336,
+   "generation_tokens_total": 1494252.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597798.4311218,
+   "phase": "soak",
+   "num_requests_running": 11.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1496044.0,
+   "mem_available_gib": 47.4
+  },
+  {
+   "t": 1796597813.4420412,
+   "phase": "soak",
+   "num_requests_running": 18.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.06922435362802337,
+   "generation_tokens_total": 1498361.0,
+   "mem_available_gib": 47.3
+  },
+  {
+   "t": 1796597828.453026,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.05087572977481236,
+   "generation_tokens_total": 1500876.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597843.4630346,
+   "phase": "soak",
+   "num_requests_running": 0.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0,
+   "generation_tokens_total": 1502647.0,
+   "mem_available_gib": 47.6
+  },
+  {
+   "t": 1796597858.4701235,
+   "phase": "soak",
+   "num_requests_running": 13.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.04920767306088403,
+   "generation_tokens_total": 1504100.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597873.480337,
+   "phase": "soak",
+   "num_requests_running": 10.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.0417014178482068,
+   "generation_tokens_total": 1506472.0,
+   "mem_available_gib": 47.5
+  },
+  {
+   "t": 1796597888.4927795,
+   "phase": "soak",
+   "num_requests_running": 6.0,
+   "num_requests_waiting": 0.0,
+   "kv_cache_usage_perc": 0.02251876563803168,
+   "generation_tokens_total": 1508350.0,
+   "mem_available_gib": 47.8
+  }
+ ],
+ "recovery": {
+  "stop_s": 1,
+  "start_to_ready_s": 347,
+  "probe_s": 164,
+  "total_s": 513,
+  "start_exit": 0,
+  "probe_exit": 1,
+  "probe_tail": [
+   "6/7 passed"
+  ]
+ },
+ "recovery_attempt1": {
+  "stop_s": 1,
+  "start_to_ready_s": 0,
+  "probe_s": 0,
+  "total_s": 2,
+  "start_exit": 125,
+  "probe_exit": 1,
+  "probe_tail": [
+   "0/7 passed"
+  ]
+ },
+ "recovery_from_cold": {
+  "stop_s": 0,
+  "start_to_ready_s": 387,
+  "probe_s": 39,
+  "total_s": 425,
+  "start_exit": 0,
+  "probe_exit": 0,
+  "probe_tail": [
+   "7/7 passed"
+  ]
+ }
+}

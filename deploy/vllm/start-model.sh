@@ -55,6 +55,9 @@ SPEC=()
 
 mkdir -p "$CACHE_DIR"
 docker rm -f "$NAME" >/dev/null 2>&1 || true
+# A just-stopped --rm container is removed asynchronously; starting before it is gone fails with exit 125
+# ("name already in use"), as the 4.5 recovery drill found (2026-12-06).
+for _ in $(seq 1 60); do docker inspect "$NAME" >/dev/null 2>&1 || break; sleep 1; done
 docker run -d --rm --name "$NAME" --gpus all --ipc=host \
   -p 127.0.0.1:8710:8000 \
   -v "$MODELS_DIR":/models/hf:ro -v "$CACHE_DIR":/root/.cache/flashinfer \

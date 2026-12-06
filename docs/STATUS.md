@@ -1,4 +1,4 @@
-# Status: Phase 4.4 re-test done (ADR-027); next: 4.5 load and soak, then CP-4
+# Status: Phase 4 complete (4.5 load and soak done); next: MCP server (A) and a real ITSM on the box (B), then CP-4
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
@@ -50,6 +50,12 @@
 >
 > **Step 4.4 re-test (2026-12-06, $0; ADR-027):** one local-only prompt note each for W1 and W3. GB10 ÷ Claude: W1 0.65 → 0.77,
 > W3 0.79 → 0.91, refusal 100%; S8/S10/S11 still 0. Both still under target; the remainder goes to the postmortem (PM).
+>
+> **Step 4.5 load + soak (2026-12-06, $0; [report](RESULTS/load-soak-2026-12-06.md)):** 60-min soak at 40 W1 + 4 W3 users, 2,909 requests,
+> 0 infrastructure failures (3 W3 tool-call-limit turns). S12: first token p95 1.0 s ✓, full answer p95 25.9 s ✗ (target 8 s),
+> W3 step p95 11.9 s ✗. One GB10 decodes ~130–220 tok/s in total; KV 13% used. Recovery 7.1–8.6 min ✓ after fixing a
+> restart race in `start-model.sh`. **PM (2026-12-06): after 4.5, add (A) an MCP server for Atlas's tools, then (B) a
+> real open-source ITSM on the box for the demo; scoring stays on the frozen mock.**
 >
 > History of 1–2 December: first live Claude calls on all four workloads ($0.61, [report](RESULTS/live-first-calls-2026-12-02.md));
 > 2.5 app + live demo 8/8 ($0.11, [report](RESULTS/steps-2.5-2026-12-02.md)); 2.6 workers + live check ($0.11,
