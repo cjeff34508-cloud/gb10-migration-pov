@@ -102,7 +102,7 @@ def test_w1_refusal_detector_en_es_and_no_false_alarm_on_a_real_answer():
 
 def test_w2_and_w3_rules():
     assert router.w2_needs_cloud(None) == "w2_invalid"
-    assert router.w2_needs_cloud({"priority": "P1"}) == "w2_high_priority"
+    assert router.w2_needs_cloud({"priority": "P1"}) is None  # ADR-036
     assert router.w2_needs_cloud({"priority": "P3"}) is None
     kw = dict(calls=1, tools_run=0, tool_errors=0, limit_hit=False, pending=False, stopped=False)
     assert router.w3_handoff_reason(**kw) == "w3_no_action"
@@ -178,14 +178,12 @@ def triage_req():
     return LLMRequest("W2", [{"role": "user", "content": "t"}], schema={"type": "object"})
 
 
-def test_w2_high_priority_gets_a_cloud_read_and_low_priority_stays_local(tmp_path):
-    local = lambda r, m: text(json.dumps(TRIAGE))  # noqa: E731
+def test_w2_valid_local_triage_stays_local_at_any_priority(tmp_path):  # ADR-036
     cloud = lambda r, m: text(json.dumps(TRIAGE | {"priority": "P3"}))  # noqa: E731
-    gw, ad = gw_for(tmp_path, local, cloud)
-    r = triage.triage_one(gw, triage_req())
-    assert r.escalated == "w2_high_priority" and r.data["priority"] == "P3" and r.model == "claude-haiku-5-5"
-    gw, ad = gw_for(tmp_path / "p4", lambda r, m: text(json.dumps(TRIAGE | {"priority": "P4"})), cloud)
-    assert triage.triage_one(gw, triage_req()).escalated is None and ad["claude"].calls == []
+    for prio in ("P1", "P2", "P4"):
+        gw, ad = gw_for(tmp_path / prio, lambda r, m, p=prio: text(json.dumps(TRIAGE | {"priority": p})), cloud)
+        r = triage.triage_one(gw, triage_req())
+        assert r.escalated is None and r.data["priority"] == prio and ad["claude"].calls == []
 
 
 def test_w2_fails_over_claude_to_gemini_and_invalid_local_output_escalates(tmp_path):

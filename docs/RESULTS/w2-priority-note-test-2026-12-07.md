@@ -44,3 +44,7 @@ the readout:** W2 goes fully local, with the cloud kept only for invalid output 
 "W2 hybrid → migrate".
 
 **Not re-run:** the live hybrid check (paid). The replay is enough for this decision.
+
+## Follow-up at CP-6 (ADR-036)
+The PM removed the P1/P2 escalation rule. Replayed at $0 (`hybrid-replay-adr036-2026-12-07.json`): W2 escalation is
+0%, and hybrid W2 equals local alone (priority 1.01 of Claude).

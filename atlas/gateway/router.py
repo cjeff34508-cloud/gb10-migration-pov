@@ -52,12 +52,10 @@ def w1_refused(text: str) -> bool:
 
 
 def w2_needs_cloud(data: dict | None) -> str | None:
-    """Reason to hand a local triage result to the cloud, or None."""
-    if not data:
-        return "w2_invalid"
-    if data.get("priority") in ("P1", "P2"):
-        return "w2_high_priority"
-    return None
+    """Reason to hand a local triage result to the cloud, or None. Only invalid output escalates: the P1/P2 rule was
+    removed by ADR-036 (PM, CP-6), because with the ADR-033 note local priority (1.01 of Claude) beat the hybrid
+    route (0.98). Outages still fail over (gateway)."""
+    return None if data else "w2_invalid"
 
 
 def w3_handoff_reason(

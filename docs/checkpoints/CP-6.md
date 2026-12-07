@@ -1,6 +1,6 @@
 # CP-6 — Project acceptance (readout and handoff)
 
-**Status:** ⏳ **PREPARED, awaiting PM acceptance** (2026-12-07). Not tagged.
+**Status:** ✅ **ACCEPTED by the PM, 2026-12-07.** Tagged `cp-6`. The PoV is complete.
 
 ## Gate (PLAN §5)
 "The PM accepts the project; the repo goes public only by a separate PM decision."
@@ -50,3 +50,14 @@
 | Claude | **$34.18** (nothing in Phase 6) | $50 |
 | Gemini | free tier | $10 |
 | GB10 | $0 (power measured: 37 W GPU draw at peak) | — |
+
+## PM decisions (2026-12-07)
+1. **CP-6 accepted.** The workload decisions are accepted as proposed: W2 migrate; W1 and W3 hybrid, conditional on
+   the pilot; W4 stay on Claude; W5 migrate.
+2. **W2 high-priority escalation removed (ADR-036).** Replay: W2 escalation 0%, and hybrid W2 = local (priority 1.01
+   of Claude). Tests pass (209 passed, 4 skipped).
+3. **Hardware: 2-node pilot (ADR-037).** 5 nodes become the scale-up step if the 8-second target is needed.
+4. **Not decided:** the demo dry-run mode (the default is $0 local-only; the paid hybrid segment still needs approval)
+   and the public repo (it stays private).
+
+Spend at close: Claude **$34.18** of $50; Gemini free tier; GB10 $0.

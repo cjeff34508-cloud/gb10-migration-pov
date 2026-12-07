@@ -445,7 +445,7 @@ behaved like `gb10`.
 | Workload | First choice | Hand to the cloud when | Why this signal |
 |---|---|---|---|
 | W1 KB Q&A | GB10 | the local answer says the sources do not answer (English or Spanish wording, from the W1 prompt) | over-refusal was W1's main gap (4.3, 4.4) |
-| W2 triage | GB10 | local priority is P1 or P2, or the output is invalid | priority was W2's gap; high-impact tickets matter most |
+| W2 triage | GB10 | ~~local priority is P1 or P2, or~~ the output is invalid (P1/P2 rule removed by ADR-036) | priority was W2's gap; high-impact tickets matter most |
 | W3 actions | GB10 | no tool ran and nothing was filed; a tool returned an error; the tool-call limit was hit; the model stopped | "offers instead of acting" (4.3) and "claims success after a failed tool" (option B) |
 | W4 incidents | Claude Opus | — (falls back to the GB10 if the cloud call fails) | stay-cloud at CP-4 |
 | W5 guardrails | in code | — | enforced on every route |
@@ -505,3 +505,26 @@ when p95 > 2 s for 5 min **and** chat first tokens run at >= 0.1/s (>= 30 in the
 the drill's 6 users ran at 0.08/s). Slowness on the model at large is still caught by AtlasQueueBacklog.
 **Tests:** `deploy/observability/prometheus/alerts_test.yml`: slow with traffic fires; equally slow at 0.05/s stays
 quiet; a slow batch on the model server with fast chat stays quiet. Live Prometheus reloaded with the new rule.
+
+## ADR-036 — W2 runs fully local; only invalid output escalates (PM, 2026-12-07, at CP-6)
+**Status:** accepted.
+**Context:** ADR-032 sent local P1/P2 triage results to Claude. After the ADR-033 note, local priority on the test set
+was 1.01 of Claude, and the hybrid route was 0.98: the escalation swapped good local answers for Claude's.
+**Decision:** `router.w2_needs_cloud` escalates only invalid local output (`w2_invalid`). Outage failover (GB10 →
+Claude Haiku → Gemini Flash-Lite, ADR-032 / G.3) is unchanged. This change was made after test results were seen; it
+removes a rule rather than tuning one, and the readout's W2 decision (migrate) rests on local-only numbers.
+**Effect (offline replay, $0; `hybrid-replay-adr036-2026-12-07.json`):** W2 escalation 38% → 0%. Hybrid W2 equals
+local: priority 1.01, category 0.98, group 0.97, duplicates 0.99 of Claude. Hybrid cloud spend $339 → $338 a month.
+**Tests:** `tests/test_router.py` (valid local triage stays local at P1, P2 and P4; invalid output still escalates
+and fails over to Gemini).
+
+## ADR-037 — Hardware: a 2-node pilot (PM, 2026-12-07, at CP-6)
+**Status:** accepted. It changes ADR-031's 5-node recommendation into the scale-up step rather than the starting point.
+**Context:** the measured cost model (step 6.1) put 5-node hybrid at $59–63K over 3 years, against $37K for staying
+on Claude. 2-node hybrid is $31K. One GB10 meets first text in 2 s at the charter's peak (p95 1.0 s); full answers are
+15–26 s (p50–p95), against the 8 s target.
+**Decision:** pilot on **2 GB10-class nodes** (one serving, one spare for the 7–9-minute restart), behind a load
+balancer, with W2 local (ADR-036), W1 and W3 hybrid, and W4 on Claude. Scale towards 5 nodes only if the pilot shows
+the 8-second full-answer target is needed. **Pilot exit criteria** (READOUT §7): ≥ 70% local for W1 and W3, the
+quality ratios in READOUT §2, and every hard gate at 0. **First check before buying:** Halcyon's real Claude invoice
+and conversation lengths (the cost model's swing factor).

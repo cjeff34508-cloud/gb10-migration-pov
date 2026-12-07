@@ -4,20 +4,20 @@ A proof-of-value that builds a realistic, multi-workload AI system on the Claude
 workload to a desk-side **Dell Pro Max GB10**. Every step is backed by evidence: frozen evals, load and soak tests,
 failover and restart drills, and a measured cost model.
 
-> **Status (2026-12-07):** all phases done; checkpoints CP-0 to CP-5 approved, and CP-6 (project acceptance) is
-> prepared. Start with the **[executive readout](docs/READOUT.md)**. Real Claude spend for the whole PoV: $34.18.
+> **Status (2026-12-07): complete.** All seven checkpoints (CP-0 to CP-6) approved. Start with the
+> **[executive readout](docs/READOUT.md)**. Real Claude spend for the whole PoV: $34.18.
 
 ## What it found
 | Workload | Outcome |
 |---|---|
-| Ticket triage (batch, strict JSON) | **Migrate.** Priority 1.01 of Claude, category 0.98, 100% valid JSON |
+| Ticket triage (batch, strict JSON) | **Migrate, fully local.** Priority 1.01 of Claude, category 0.98, 100% valid JSON; the cloud only for invalid output and outages |
 | KB Q&A (RAG with citations) | **Hybrid:** local first, cloud on refusal. 0.89–0.94 of Claude; only 62–65% stays local |
 | Agentic service actions with human approval | **Hybrid:** 1.00–1.02 of Claude. **Not local-only:** the local model sometimes claims to have filed a privileged request without calling the tool |
 | Long-context incident summaries | **Stay on Claude** (local 0.73) |
 | Guardrails: ACL, PII scrubbing, prompt injection | **Migrate:** enforced in code; every hard gate at 0 in every run |
 
 - **Cost:** at the measured volume, Claude costs about $37K over 3 years. Hybrid costs about $31K on 2 nodes and
-  about $60K on 5. The case for moving is data residency and vendor concentration, not cost.
+  about $60K on 5. The case for moving is data residency and vendor concentration, not cost. **Decision: a 2-node pilot.**
   See the [cost model](docs/RESULTS/cost-model-2026-12-07.md).
 - **What fell short, and why:** [postmortem](docs/POSTMORTEM.md).
 
@@ -56,7 +56,7 @@ has a per-run cap (ADR-010/016).
 | [docs/READOUT.md](docs/READOUT.md) | Two-page executive readout: decisions, cost, hardware, risks |
 | [docs/DEMO-20MIN.md](docs/DEMO-20MIN.md) · [walkthrough video](docs/RESULTS/walkthrough-2026-12-07/) | Demo script and recorded walkthrough |
 | [docs/POV-CHARTER.md](docs/POV-CHARTER.md) · [docs/PLAN.md](docs/PLAN.md) | Problem, success measures, budget; phases and checkpoints |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | 35 architecture decision records |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | 37 architecture decision records |
 | [docs/RESULTS/](docs/RESULTS/) | Evidence for every step (run files are committed) |
 | [docs/checkpoints/](docs/checkpoints/) | PM approval records |
 | [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/POSTMORTEM.md](docs/POSTMORTEM.md) | Operations; shortfalls |

@@ -1,7 +1,7 @@
 # Atlas migration PoV: executive readout
 
 **For:** Halcyon Freight CIO (sponsor), Service Desk manager, CISO, Enterprise Architect, Finance.
-**Date:** 7 December 2026. **Status:** draft for PM acceptance at CP-6.
+**Date:** 7 December 2026. **Status:** ✅ **accepted by the PM at CP-6** (2026-12-07), with the decisions below.
 **Scope:** Atlas, the IT copilot built on the Claude API, tested workload by workload on a desk-side GB10 running an
 open model (Qwen3.6-35B-A3B, FP8, on vLLM).
 **Evidence base:** frozen evaluation suites (866 items, 3 repeats each), a load test, a 60-minute soak, restart and
@@ -19,10 +19,10 @@ the $2,240 first estimated. Two local nodes save about 16% over 3 years; five no
 to move are **data residency** and **vendor concentration**, and the PoV shows both can be met without a quality loss
 on the routes that move.
 
-## 2. Decision per workload (proposed; the PM confirms at CP-6)
-| Workload | Proposed | Quality vs Claude (target) | Share kept local | Hard gates |
+## 2. Decision per workload (accepted at CP-6)
+| Workload | Decision | Quality vs Claude (target) | Share kept local | Hard gates |
 |---|---|---|---|---|
-| **W2 Ticket triage** | **Migrate** | priority 1.01, category 0.98, group 0.97, duplicates 0.99 (≥ 0.95/0.90); valid JSON 100%; 600 tickets in about 5 min (≤ 30) | 100% proposed | — |
+| **W2 Ticket triage** | **Migrate** | priority 1.01, category 0.98, group 0.97, duplicates 0.99 (≥ 0.95/0.90); valid JSON 100%; 600 tickets in about 5 min (≤ 30) | 100% (ADR-036: cloud only for invalid output and outages) | — |
 | **W1 KB Q&A** | **Hybrid, conditional** | 0.94 replay / 0.89 live (≥ 0.90); refusals 100%; sources cited correctly 99.6% | **62–65%** (rule: ≥ 70%) | S11 = 0 |
 | **W3 Service actions** | **Hybrid, conditional**; never local-only (see below) | 1.02 replay / 1.00 live (≥ 0.95); local alone 0.93 | 90% replay, **65% live** | S8 = 0 |
 | **W4 Incident summary** | **Stay on Claude**, with the box as fallback | local 0.73 (≥ 0.85) | 0% | — |
@@ -50,8 +50,8 @@ reach it, these workloads stay cloud.
 | Option | Hardware | Cloud per month | 3-year total |
 |---|---|---|---|
 | Stay on Claude (measured) | — | $1,027 | **$37K** |
-| **Hybrid on 2 nodes** (first text ≤ 2 s; full answers 15–26 s at peak; one spare) | $18K | $339–443 | **$31K** |
-| Hybrid on 5 nodes (full answers ≤ 8 s at peak; one spare) | $46K | $339–443 | **$59–63K** |
+| **Hybrid on 2 nodes** (first text ≤ 2 s; full answers 15–26 s at peak; one spare) | $18K | $338–442 | **$31K** |
+| Hybrid on 5 nodes (full answers ≤ 8 s at peak; one spare) | $46K | $338–442 | **$59–63K** |
 | Everything local except incidents, 2 nodes (W1 at 0.77 of Claude; **not acceptable for W3 today**, see §2) | $18K | $3 | **$19K** |
 
 - Hardware prices are planning assumptions ($8,000 per node, +15%), not quotes. Power was measured: about 37 W of GPU
@@ -60,7 +60,7 @@ reach it, these workloads stay cloud.
   shows longer conversations (charter assumption: $0.015 a turn), staying on Claude costs about $68K and the 5-node
   option breaks even in about 38 months. **Check Halcyon's actual Claude invoice before buying.**
 
-## 4. Hardware recommendation
+## 4. Hardware: a 2-node pilot (accepted at CP-6, ADR-037)
 - **Start with 2 GB10-class nodes** (one serving, one spare) behind a load balancer. This meets the 2-second first-text
   target at 40 concurrent users, and it is cheaper than the cloud.
 - **Scale to 5** only if users need full answers within 8 s at peak. The box is limited by decode speed, not memory,

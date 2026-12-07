@@ -64,11 +64,11 @@ def main() -> None:
     claude = monthly_all_claude(per)
     claude_charter_w1 = monthly_all_claude(per, W1_CHARTER_TURN_USD)
 
-    replay = json.loads((RES / "hybrid-replay-adr033-2026-12-07.json").read_text())["cloud_usd_per_month"]
+    replay = json.loads((RES / "hybrid-replay-adr036-2026-12-07.json").read_text())["cloud_usd_per_month"]
     live = json.loads((RES / "hybrid-live-2026-12-07.json").read_text())
     live_m = {
         "w1": live["w1"]["cloud_usd"] / live["w1"]["items"] * DAILY["w1"] * DAYS,
-        "w2": live["w2"]["cloud_usd"] / live["w2"]["items"] * DAILY["w2"] * DAYS,
+        "w2": 0.0,  # ADR-036: W2 escalates only on invalid output (none in the live check)
         "w3": live["w3"]["cloud_usd"] / live["w3"]["items"] * DAILY["w3"] * DAYS,
         "w4": replay["w4"]["usd_per_month"],
     }
