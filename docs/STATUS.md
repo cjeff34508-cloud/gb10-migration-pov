@@ -1,4 +1,6 @@
-# Status: CP-5 approved; next is Phase 6 (readout), on PM approval
+# Status: Phase 6 done; CP-6 (project acceptance) prepared, awaiting PM
+
+> **Phase 6 done 2026-12-07** ([CP-6](checkpoints/CP-6.md)): [READOUT](READOUT.md), [cost model](RESULTS/cost-model-2026-12-07.md) (measured: Claude ~$37K/3 yr; hybrid ~$31K on 2 nodes, ~$60K on 5), [POSTMORTEM](POSTMORTEM.md), [demo script](DEMO-20MIN.md) + recorded walkthrough, README quickstart. New finding: W3 claims MFA requests it never filed (9/10 local-only), so W3 stays hybrid. Claude $34.18/$50.
 
 > **CP-5 approved 2026-12-07** ([CP-5](checkpoints/CP-5.md), tag `cp-5`): ADR-033 W2 priority note, confirmed on the test set at $0 (priority 0.83 → **1.01 of Claude**, S10 = 0 ×3; [report](RESULTS/w2-priority-note-test-2026-12-07.md)); ADR-034 the app's run guard counts only paid calls; ADR-035 AtlasFirstTokenSlow on chat traffic with a minimum rate. Claude $34.18/$50. Next: Phase 6 on PM approval.
 

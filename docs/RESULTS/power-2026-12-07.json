@@ -1,0 +1,23 @@
+{
+ "method": "nvidia-smi power.draw (GPU rail) every 2 s; idle 1 min, peak = charter peak mix (40 W1 + 4 W3 users with 20-60 s think time) 6 min, max = 40 requests always in flight 3 min; 2026-12-07; whole-box draw is not exposed on this unit",
+ "gpu_w": {
+  "idle": 11.1,
+  "peak": 36.7,
+  "max": 41.0
+ },
+ "gpu_w_p95": {
+  "idle": 11.1,
+  "peak": 51.3,
+  "max": 52.8
+ },
+ "gpu_util_pct": {
+  "idle": 0,
+  "peak": 92,
+  "max": 92
+ },
+ "samples": {
+  "idle": 30,
+  "peak": 187,
+  "max": 99
+ }
+}

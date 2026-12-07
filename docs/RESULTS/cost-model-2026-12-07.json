@@ -1,0 +1,184 @@
+{
+ "inputs": {
+  "baseline_usd_per_item": {
+   "w1": 0.008054,
+   "w2": 9.3e-05,
+   "w3": 0.014462,
+   "w4": 0.228617
+  },
+  "load_profile_per_day": {
+   "w1": 3960,
+   "w2": 600,
+   "w3": 150,
+   "w4_per_month": 13
+  },
+  "assumptions": {
+   "unit_usd": 8000.0,
+   "infra_pct": 0.15,
+   "usd_per_kwh": 0.12,
+   "rest_of_box_w": 40.0,
+   "psu_w_worst_case": 240.0,
+   "months": 36,
+   "w1_charter_turn_usd": 0.0152
+  },
+  "power_measured": {
+   "method": "nvidia-smi power.draw (GPU rail) every 2 s; idle 1 min, peak = charter peak mix (40 W1 + 4 W3 users with 20-60 s think time) 6 min, max = 40 requests always in flight 3 min; 2026-12-07; whole-box draw is not exposed on this unit",
+   "gpu_w": {
+    "idle": 11.1,
+    "peak": 36.7,
+    "max": 41.0
+   },
+   "gpu_w_p95": {
+    "idle": 11.1,
+    "peak": 51.3,
+    "max": 52.8
+   },
+   "gpu_util_pct": {
+    "idle": 0,
+    "peak": 92,
+    "max": 92
+   },
+   "samples": {
+    "idle": 30,
+    "peak": 187,
+    "max": 99
+   }
+  },
+  "box_w_used": 76.7
+ },
+ "all_claude_per_month": {
+  "w1": 956.81,
+  "w2": 1.68,
+  "w3": 65.08,
+  "w4": 2.97,
+  "total": 1026.54
+ },
+ "all_claude_per_month_charter_w1": {
+  "w1": 1806.0,
+  "w2": 1.68,
+  "w3": 65.08,
+  "w4": 2.97,
+  "total": 1875.73
+ },
+ "hybrid_cloud_per_month": {
+  "replay": 339.17,
+  "live": 442.77,
+  "live_by_workload": {
+   "w1": 418.89,
+   "w2": 1.12,
+   "w3": 19.8,
+   "w4": 2.97
+  },
+  "replay_charter_w1": 629.96
+ },
+ "scenarios_3y": [
+  {
+   "scenario": "All-Claude (today), measured",
+   "nodes": 0,
+   "cloud_usd_per_month": 1026.54,
+   "basis": "baseline $/item x profile",
+   "hardware_usd": 0,
+   "power_3y_usd": 0,
+   "power_3y_usd_worst": 0,
+   "cloud_3y_usd": 36955,
+   "total_3y_usd": 36955,
+   "break_even_months": null
+  },
+  {
+   "scenario": "All-Claude, charter W1 turn cost",
+   "nodes": 0,
+   "cloud_usd_per_month": 1875.73,
+   "basis": "W1 turns with history (assumption)",
+   "hardware_usd": 0,
+   "power_3y_usd": 0,
+   "power_3y_usd_worst": 0,
+   "cloud_3y_usd": 67526,
+   "total_3y_usd": 67526,
+   "break_even_months": null
+  },
+  {
+   "scenario": "Hybrid on 5 nodes (ADR-031: 8 s full answers, N+1)",
+   "nodes": 5,
+   "cloud_usd_per_month": 339.17,
+   "basis": "replay",
+   "hardware_usd": 46000,
+   "power_3y_usd": 1209,
+   "power_3y_usd_worst": 3784,
+   "cloud_3y_usd": 12210,
+   "total_3y_usd": 59420,
+   "break_even_months": 70.4
+  },
+  {
+   "scenario": "Hybrid on 5 nodes, live escalation rates",
+   "nodes": 5,
+   "cloud_usd_per_month": 442.77,
+   "basis": "live check",
+   "hardware_usd": 46000,
+   "power_3y_usd": 1209,
+   "power_3y_usd_worst": 3784,
+   "cloud_3y_usd": 15940,
+   "total_3y_usd": 63149,
+   "break_even_months": 83.6
+  },
+  {
+   "scenario": "Hybrid on 2 nodes (first token <= 2 s, N+1)",
+   "nodes": 2,
+   "cloud_usd_per_month": 339.17,
+   "basis": "replay",
+   "hardware_usd": 18400,
+   "power_3y_usd": 484,
+   "power_3y_usd_worst": 1514,
+   "cloud_3y_usd": 12210,
+   "total_3y_usd": 31094,
+   "break_even_months": 27.3
+  },
+  {
+   "scenario": "Hybrid on 1 node (no spare; PoV box)",
+   "nodes": 1,
+   "cloud_usd_per_month": 339.17,
+   "basis": "replay",
+   "hardware_usd": 9200,
+   "power_3y_usd": 242,
+   "power_3y_usd_worst": 757,
+   "cloud_3y_usd": 12210,
+   "total_3y_usd": 21652,
+   "break_even_months": 13.5
+  },
+  {
+   "scenario": "Local except W4 on 5 nodes (LOCAL_ONLY for W1-W3; W1 at 0.77 of Claude)",
+   "nodes": 5,
+   "cloud_usd_per_month": 2.97,
+   "basis": "W4 only",
+   "hardware_usd": 46000,
+   "power_3y_usd": 1209,
+   "power_3y_usd_worst": 3784,
+   "cloud_3y_usd": 107,
+   "total_3y_usd": 47316,
+   "break_even_months": 46.5
+  },
+  {
+   "scenario": "Local except W4 on 2 nodes",
+   "nodes": 2,
+   "cloud_usd_per_month": 2.97,
+   "basis": "W4 only",
+   "hardware_usd": 18400,
+   "power_3y_usd": 484,
+   "power_3y_usd_worst": 1514,
+   "cloud_3y_usd": 107,
+   "total_3y_usd": 18991,
+   "break_even_months": 18.2
+  },
+  {
+   "scenario": "Hybrid on 5 nodes, charter W1 turn cost",
+   "nodes": 5,
+   "cloud_usd_per_month": 629.96,
+   "basis": "compare with row 2",
+   "hardware_usd": 46000,
+   "power_3y_usd": 1209,
+   "power_3y_usd_worst": 3784,
+   "cloud_3y_usd": 22679,
+   "total_3y_usd": 69888,
+   "break_even_months": 37.9
+  }
+ ]
+}

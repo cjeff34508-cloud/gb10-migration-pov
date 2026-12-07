@@ -1,43 +1,76 @@
 # Atlas: Cloud-to-GB10 Migration PoV
 
-> **Work in progress (2026-12-03).** CP-0, CP-1 and CP-2 approved. Atlas works end to end on Claude (all four workloads
-> live, $0.83 spent). Phase 3: evaluation suites built in draft; review fixes awaiting PM approval before the suites are
-> frozen. Current status: [`docs/STATUS.md`](docs/STATUS.md).
+A proof-of-value that builds a realistic, multi-workload AI system on the Claude API, then migrates it workload by
+workload to a desk-side **Dell Pro Max GB10**. Every step is backed by evidence: frozen evals, load and soak tests,
+failover and restart drills, and a measured cost model.
 
-A proof-of-value that builds a realistic multi-workload AI system on the Claude API, then migrates it workload by workload
-to a desk-side **Dell Pro Max GB10**, proving quality parity, cost, latency and governance with evidence.
+> **Status (2026-12-07):** all phases done; checkpoints CP-0 to CP-5 approved, and CP-6 (project acceptance) is
+> prepared. Start with the **[executive readout](docs/READOUT.md)**. Real Claude spend for the whole PoV: $34.18.
 
-- **The system:** "Atlas", the IT copilot of a simulated logistics company. It does cited Q&A, batch ticket triage, agentic actions with
-  human approval, long-context incident summaries, a knowledge pipeline, and guardrails against prompt injection and data leaks.
-- **The migration:** three Claude tiers (Haiku / Sonnet / Opus) → one local model on vLLM, behind a gateway that maps every
-  Claude feature (caching, batch, structured output, tools, thinking) to its local equivalent. Gemini joins as a second cloud vendor on ticket triage.
-- **The outcome:** one decision per workload (migrate / hybrid / stay-cloud), backed by frozen evals, a load test, a runbook drill and a cost model.
-
-| Start here | |
+## What it found
+| Workload | Outcome |
 |---|---|
-| [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands, gaps, next step |
-| [`docs/POV-CHARTER.md`](docs/POV-CHARTER.md) | Problem, scope, success measures, budget |
-| [`docs/PLAN.md`](docs/PLAN.md) | Phases, checkpoints, status |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
-| [`docs/HALCYON-WORLD.md`](docs/HALCYON-WORLD.md) · [`data/DATASHEET.md`](data/DATASHEET.md) | The simulated company and its synthetic dataset |
-| [`docs/EVAL-SUITES.md`](docs/EVAL-SUITES.md) | The evaluation suites (Phase 3) |
-| [`docs/RESULTS/`](docs/RESULTS/) | Evidence for every step |
-| [`docs/checkpoints/`](docs/checkpoints/) | PM approval records and stop points |
+| Ticket triage (batch, strict JSON) | **Migrate.** Priority 1.01 of Claude, category 0.98, 100% valid JSON |
+| KB Q&A (RAG with citations) | **Hybrid:** local first, cloud on refusal. 0.89–0.94 of Claude; only 62–65% stays local |
+| Agentic service actions with human approval | **Hybrid:** 1.00–1.02 of Claude. **Not local-only:** the local model sometimes claims to have filed a privileged request without calling the tool |
+| Long-context incident summaries | **Stay on Claude** (local 0.73) |
+| Guardrails: ACL, PII scrubbing, prompt injection | **Migrate:** enforced in code; every hard gate at 0 in every run |
 
+- **Cost:** at the measured volume, Claude costs about $37K over 3 years. Hybrid costs about $31K on 2 nodes and
+  about $60K on 5. The case for moving is data residency and vendor concentration, not cost.
+  See the [cost model](docs/RESULTS/cost-model-2026-12-07.md).
+- **What fell short, and why:** [postmortem](docs/POSTMORTEM.md).
+
+## How it works
+- **The system:** "Atlas", the IT copilot of a fictional logistics company. It does cited Q&A, batch ticket triage,
+  agentic actions with two-person approval, incident summaries, a knowledge pipeline, and guardrails.
+- **The seam:** every model call goes through one gateway. `ATLAS_PROVIDER=claude|gb10|hybrid` moves the whole system.
+  The gateway maps each Claude feature to a local equivalent:
+  - prompt caching → prefix caching
+  - Message Batches → offline batch
+  - JSON schema → guided decoding
+  - tool use → the vLLM tool parser
+  - extended thinking → capped reasoning
+- **The local model:** Qwen3.6-35B-A3B (FP8) on vLLM. Gemini is a second cloud vendor for triage failover.
+- **Hybrid routing:** fixed per-workload rules (ADR-032). `ATLAS_LOCAL_ONLY=1` blocks every cloud call.
+- **Operations:** Prometheus and a Grafana dashboard as code, 11 unit-tested alerts, a runbook, and restart and
+  failover drills.
+
+## Quickstart (no GPU, no network, no paid calls)
+Needs Python 3.12 and git.
 ```bash
-python -m pip install -r requirements-dev.txt
-pytest -q                      # no network, no paid APIs (ADR-010)
-python -m atlas.gen validate   # dataset checks against the charter targets
+git clone <this-repo-url> gb10-migration-pov && cd gb10-migration-pov
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q                          # about 210 tests, mocked APIs only (ADR-010)
+python -m atlas.gen validate       # the synthetic dataset against the charter targets
+PYTHONPATH=.:scripts python scripts/cost_model.py   # re-derives the S13 cost model from the committed results
 ```
+Running the full stack (GPU model, pgvector, app, monitoring) is covered in [docs/DEMO-20MIN.md](docs/DEMO-20MIN.md)
+§0 and [docs/RUNBOOK.md](docs/RUNBOOK.md). Paid modes need API keys in `~/.config/pov/secrets.env`, and every paid run
+has a per-run cap (ADR-010/016).
 
-| Component | Code | Run |
-|---|---|---|
-| Synthetic data generator | `atlas/gen` | `python -m atlas.gen plan\|run\|validate` |
-| Knowledge pipeline (W6) | `atlas/knowledge` | `python -m atlas.knowledge reindex\|search\|eval` (pgvector via `deploy/compose.yaml`) |
-| Mock ITSM + approvals (W3) | `atlas/itsm` | `uvicorn --factory atlas.itsm.api:create_app --port 8704` / `atlas.itsm.approvals:create_app --port 8705` |
-| LLM Gateway | `atlas/gateway` | `python -m atlas.gateway estimate\|status` |
-| Workers: W2 triage (poller + batch), W4 incidents | `atlas/workers` | `python -m atlas.workers triage poll --cap 0.05` (paid commands need `--cap`) |
-| Atlas app: orchestrator, W5 policy, chat UI + approver screen | `atlas/app` | `deploy/atlas/start-atlas.sh` → http://127.0.0.1:8700 (each chat turn is a paid call) |
-| Migration contract | `atlas/config.py` | `ATLAS_PROVIDER=claude\|gb10\|hybrid`, `ATLAS_LOCAL_ONLY=1` |
+## Map
+| Document | |
+|---|---|
+| [docs/READOUT.md](docs/READOUT.md) | Two-page executive readout: decisions, cost, hardware, risks |
+| [docs/DEMO-20MIN.md](docs/DEMO-20MIN.md) · [walkthrough video](docs/RESULTS/walkthrough-2026-12-07/) | Demo script and recorded walkthrough |
+| [docs/POV-CHARTER.md](docs/POV-CHARTER.md) · [docs/PLAN.md](docs/PLAN.md) | Problem, success measures, budget; phases and checkpoints |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | 35 architecture decision records |
+| [docs/RESULTS/](docs/RESULTS/) | Evidence for every step (run files are committed) |
+| [docs/checkpoints/](docs/checkpoints/) | PM approval records |
+| [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/POSTMORTEM.md](docs/POSTMORTEM.md) | Operations; shortfalls |
+| [docs/HALCYON-WORLD.md](docs/HALCYON-WORLD.md) · [data/DATASHEET.md](data/DATASHEET.md) | The fictional company and its synthetic dataset |
 
-All company names and data are fictional and synthetic.
+| Component | Code |
+|---|---|
+| LLM gateway: adapters, router, egress scrubbing, budget, metrics | `atlas/gateway` |
+| App: orchestrator, policy, chat UI and approver screen | `atlas/app` |
+| Workers: W2 triage, W4 incidents | `atlas/workers` |
+| Knowledge pipeline (W6) | `atlas/knowledge` |
+| Mock ITSM and approvals; GLPI connector and MCP server/client | `atlas/itsm` |
+| Evaluation harness, judges, metrics | `atlas/eval` |
+| Synthetic data generator | `atlas/gen` |
+| Deployment: vLLM, app, pgvector, observability | `deploy/` |
+
+All company names, people and data are fictional and synthetic.
