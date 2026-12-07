@@ -1,5 +1,7 @@
 # Status: Phase 4 complete; options A (MCP) and B (GLPI) done; next: CP-4 (PM review)
 
+> **Paused 2026-12-06 evening (PM).** Resume from [checkpoints/STOP-RESUME-2026-12-06.md](checkpoints/STOP-RESUME-2026-12-06.md). Qwen, GLPI and Atlas stopped; pgvector running; GPU free.
+
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 
 > **Now:** CP-2 approved (tag `cp-2`). Phase 3.1 suites are built in draft. The PM's offline work (priority review,
