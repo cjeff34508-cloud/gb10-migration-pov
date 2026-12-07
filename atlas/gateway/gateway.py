@@ -224,14 +224,14 @@ class Gateway:
             if priced:
                 self.ledger.settle(vendor, held, billed, rid)  # refused/truncated/invalid replies are still billed
             if self.run:
-                self.run.settle(held, billed, self.outcome(e, req), label)
+                self.run.settle(held, billed, self.outcome(e, req), label, paid=priced)
             self._audit(rid, req, backend, model, f"error:{self.outcome(e, req)}", r, red=red, why=_why)
             raise
         r.usd = cost(model, r.usage) if priced else 0.0
         if priced and self.ledger.settle(vendor, held, r.usd, rid):
             self.warnings.append(f"{vendor} spend passed the warning threshold")
         if self.run:
-            self.run.settle(held, r.usd, "ok", label)
+            self.run.settle(held, r.usd, "ok", label, paid=priced)
         self._audit(rid, req, backend, model, "ok", r, red=red, why=_why)
         return r
 

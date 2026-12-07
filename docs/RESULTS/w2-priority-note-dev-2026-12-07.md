@@ -24,6 +24,6 @@ note that restates the existing priority rules fix that?
 - The note helps in both repeats, by about +14 points of accuracy, and doesn't hurt category.
 - It doesn't close the gap. The model still over-uses P3 by 2.5–3×, so the P3 default is reduced, not removed.
 
-**Not adopted. The PM decides:**
+**Update 2026-12-07: adopted by the PM at CP-5 as ADR-033 and confirmed on the test set ([report](w2-priority-note-test-2026-12-07.md)).** The options put to the PM were:
 - (a) Adopt it as ADR-033 (local-only note, like ADR-027), then confirm on the frozen test set (3 repeats, GB10, $0) and report before/after.
 - (b) Leave it out and record it in the postmortem as a partial fix.

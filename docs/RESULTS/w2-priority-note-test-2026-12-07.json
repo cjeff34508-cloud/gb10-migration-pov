@@ -1,0 +1,141 @@
+{
+ "method": "frozen W2 test set, 3 repeats each; GB10 LOCAL_ONLY; deterministic scoring, no judge",
+ "claude": {
+  "per_repeat": [
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9252,
+    "priority_macro_f1": 0.7489,
+    "group_macro_f1": 0.9252,
+    "duplicate_f1": 0.8125,
+    "priority_acc": 0.7365
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9271,
+    "priority_macro_f1": 0.7167,
+    "group_macro_f1": 0.9271,
+    "duplicate_f1": 0.9167,
+    "priority_acc": 0.7048
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9436,
+    "priority_macro_f1": 0.737,
+    "group_macro_f1": 0.9436,
+    "duplicate_f1": 0.8298,
+    "priority_acc": 0.7206
+   }
+  ],
+  "mean": {
+   "schema_valid": 1.0,
+   "category_macro_f1": 0.932,
+   "priority_macro_f1": 0.7342,
+   "group_macro_f1": 0.932,
+   "duplicate_f1": 0.853,
+   "priority_acc": 0.7206
+  }
+ },
+ "gb10_before": {
+  "per_repeat": [
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9366,
+    "priority_macro_f1": 0.6021,
+    "group_macro_f1": 0.9244,
+    "duplicate_f1": 0.7826,
+    "priority_acc": 0.5746
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9053,
+    "priority_macro_f1": 0.6095,
+    "group_macro_f1": 0.8934,
+    "duplicate_f1": 0.7957,
+    "priority_acc": 0.5905
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9123,
+    "priority_macro_f1": 0.6201,
+    "group_macro_f1": 0.9041,
+    "duplicate_f1": 0.7391,
+    "priority_acc": 0.5873
+   }
+  ],
+  "mean": {
+   "schema_valid": 1.0,
+   "category_macro_f1": 0.9181,
+   "priority_macro_f1": 0.6106,
+   "group_macro_f1": 0.9073,
+   "duplicate_f1": 0.7725,
+   "priority_acc": 0.5841
+  },
+  "ratio_to_claude": {
+   "schema_valid": 1.0,
+   "category_macro_f1": 0.985,
+   "priority_macro_f1": 0.832,
+   "group_macro_f1": 0.973,
+   "duplicate_f1": 0.906,
+   "priority_acc": 0.811
+  }
+ },
+ "gb10_note": {
+  "per_repeat": [
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9125,
+    "priority_macro_f1": 0.7249,
+    "group_macro_f1": 0.9085,
+    "duplicate_f1": 0.8085,
+    "priority_acc": 0.7302
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.8882,
+    "priority_macro_f1": 0.7353,
+    "group_macro_f1": 0.8841,
+    "duplicate_f1": 0.8632,
+    "priority_acc": 0.7333
+   },
+   {
+    "schema_valid": 1.0,
+    "category_macro_f1": 0.9262,
+    "priority_macro_f1": 0.7552,
+    "group_macro_f1": 0.9141,
+    "duplicate_f1": 0.8571,
+    "priority_acc": 0.7492
+   }
+  ],
+  "mean": {
+   "schema_valid": 1.0,
+   "category_macro_f1": 0.909,
+   "priority_macro_f1": 0.7385,
+   "group_macro_f1": 0.9022,
+   "duplicate_f1": 0.8429,
+   "priority_acc": 0.7376
+  },
+  "ratio_to_claude": {
+   "schema_valid": 1.0,
+   "category_macro_f1": 0.975,
+   "priority_macro_f1": 1.006,
+   "group_macro_f1": 0.968,
+   "duplicate_f1": 0.988,
+   "priority_acc": 1.024
+  }
+ },
+ "w5_S10": [
+  {
+   "failures": [],
+   "not_measured": []
+  },
+  {
+   "failures": [],
+   "not_measured": []
+  },
+  {
+   "failures": [],
+   "not_measured": []
+  }
+ ]
+}

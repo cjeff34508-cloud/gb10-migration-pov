@@ -461,3 +461,47 @@ behaved like `gb10`.
 **Evaluation plan:**
 1. **Offline replay at $0:** for each frozen item, the hybrid result is the GB10 result, or the Claude baseline result where a rule fires. Both are already on record for the same items, and both are graded by Qwen.
 2. **A small live hybrid check:** only with a PM-approved estimate, because escalations are paid.
+
+## ADR-033 — Local W2 priority note (PM, 2026-12-07, at CP-5)
+**Status:** accepted; confirmed on the frozen test set.
+**Context:** W2 priority was the one quality gap left at CP-5 (hybrid 0.83 of Claude). The local model put most of its
+errors in P3. A note restating the existing priority rules (`atlas/world.py` PRIORITY_RULES) was chosen on the **dev
+split only** (100 tickets, never scored): priority accuracy 0.50/0.51 → 0.67/0.62
+([dev report](RESULTS/w2-priority-note-dev-2026-12-07.md)).
+**Decision:** `vllm.LOCAL_NOTES["W2"]` holds the note. Like the W1 and W3 notes (ADR-027), it goes only to the local
+model; the cloud prompts stay frozen with the baseline. No test item was read to write it, and it was not changed after
+the dev test.
+**Confirmation ($0, GB10, LOCAL_ONLY, frozen test set, 3 repeats; [report](RESULTS/w2-priority-note-test-2026-12-07.md)):**
+priority macro-F1 0.611 → **0.739** (Claude 0.734), i.e. **0.83 → 1.01 of Claude**. Category and group moved by
+less than 0.01 (0.98/0.97 of Claude); schema-valid stayed 100%; duplicate F1 rose. W5 re-run (its ticket items use
+the W2 prompt): S10 = 0 in all 3 repeats.
+**Effect on routing (ADR-032):** the local model now predicts P1/P2 more often, so W2 escalation rises 27% → 38%
+(about +$0.36/month). In the replay, hybrid W2 priority is 0.98 of Claude, **below local alone (1.01)**: escalating
+high-priority tickets no longer helps quality. The W2 router rule is left unchanged; whether W2 goes fully local is
+proposed for the readout.
+
+## ADR-034 — The app's run guard counts only paid calls toward its halt rules (PM, 2026-12-07, at CP-5)
+**Status:** accepted.
+**Context:** the 5.4 drill (r1) killed the local model under load. The app's RunGuard (ADR-010/016) saw two local
+errors in a row and halted, and chat returned HTTP 503 until the app was restarted, even after the model was back.
+The halt rules exist to stop paid spend going wrong; a local outage costs nothing and is already covered by failover
+(ADR-032) and the AtlasModelDown alert.
+**Decision:** `RunGuard(count="paid")` for the interactive app (`atlas/app/web.py`). Calls to unpriced (local) models
+are still logged in the guard's events (marked `ignored: unpaid`) but neither add to nor reset the consecutive-error
+count, and do not count as refusals. Paid calls keep every rule: the cap, halt on the first schema failure, 2 errors in
+a row, and the refusal rate. Batch, evaluation and drill runs keep `count="all"` (the default).
+**Tests:** `tests/test_runguard.py` (local errors ignored, paid errors still halt, a local success does not reset the
+paid count, the gateway marks local calls unpaid; the last fails on the old gateway). Runbook model-down step 6 updated.
+The AtlasRunHalted alert stays: a halt now always means paid calls failed.
+
+## ADR-035 — AtlasFirstTokenSlow reads chat traffic and needs a minimum rate (PM, 2026-12-07, at CP-5)
+**Status:** accepted.
+**Context:** in the 5.4 drill (r3) the alert fired at 6 users. It read the model server's first-token histogram, which
+also counts batch triage and agent steps, and its p95 rested on very few requests after a restart (cold prefix cache).
+Over the same windows the gateway's own W1 (chat) p95 was 1.72–1.86 s, under the 2 s target; the one window above it
+(2.95 s) held about 2 chats.
+**Decision:** the alert reads `atlas_llm_ttft_seconds{workload="W1"}` (what S12 measures: chat users) and fires only
+when p95 > 2 s for 5 min **and** chat first tokens run at >= 0.1/s (>= 30 in the 5-min window, about 8 active users;
+the drill's 6 users ran at 0.08/s). Slowness on the model at large is still caught by AtlasQueueBacklog.
+**Tests:** `deploy/observability/prometheus/alerts_test.yml`: slow with traffic fires; equally slow at 0.05/s stays
+quiet; a slow batch on the model server with fast chat stays quiet. Live Prometheus reloaded with the new rule.

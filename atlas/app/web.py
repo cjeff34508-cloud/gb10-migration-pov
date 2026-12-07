@@ -242,5 +242,6 @@ def default_orchestrator() -> Orchestrator:
     run = None
     if os.environ.get("ATLAS_RUN_CAP_USD"):  # paid demo: per-run cap + halt-on-error for this app process (ADR-016)
         name = os.environ.get("ATLAS_RUN_NAME", "atlas-app")
-        run = RunGuard(name, float(os.environ["ATLAS_RUN_CAP_USD"]), refusals="rate")  # PM 2026-12-02
+        # refusals by rate (PM 2026-12-02); halt rules count paid calls only (ADR-034, PM 2026-12-07)
+        run = RunGuard(name, float(os.environ["ATLAS_RUN_CAP_USD"]), refusals="rate", count="paid")
     return Orchestrator(Gateway(run=run), retrieve, itsm, appr)

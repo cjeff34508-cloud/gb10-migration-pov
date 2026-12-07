@@ -48,9 +48,11 @@ To turn it off, restart without `ATLAS_LOCAL_ONLY`. The "LOCAL_ONLY switch" pane
 3. **If `docker run --gpus` fails with CUDA error 999 after a reboot:** regenerate the CDI spec with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`.
 4. **Restart:** `deploy/vllm/stop-model.sh; deploy/vllm/start-model.sh`. Ready in about 5–8 minutes; the drill time is in the 5.4 results.
 5. **Verify:** run `.venv/bin/python deploy/vllm/probe.py` and expect 7/7. If the first probe after a warm restart fails one check, run it once more (known: 6/7 then 7/7, postmortem item).
-6. **Restart the Atlas app if its run guard halted.** Check with `curl -s 127.0.0.1:8700/api/run`.
-   - **Why:** the guard halts after two model errors in a row. It's a cost control for paid runs (ADR-010), and a halted guard refuses every chat (HTTP 503) until the app restarts, even after the model is back. Found in the 2026-12-07 drill.
-   - **Restart:** run `deploy/atlas/stop-atlas.sh`, then `start-atlas.sh` with the same environment as before.
+6. **Check the Atlas app's run guard:** `curl -s 127.0.0.1:8700/api/run` should show `"halted": null`.
+   - Since ADR-034 (CP-5), the app's guard counts only paid (cloud) calls, so a local-model outage no longer halts it.
+     Before that, two local errors in a row halted it and chat returned HTTP 503 until a restart (2026-12-07 drill).
+   - **If it is halted anyway** (paid calls failed, e.g. during failover to a cloud that was also failing): read the
+     `halted` reason, fix the cause, then restart with `deploy/atlas/stop-atlas.sh` and `start-atlas.sh` in the same mode.
 7. **Confirm:**
    - a chat succeeds
    - the alert resolves in Grafana
@@ -66,7 +68,10 @@ To turn it off, restart without `ATLAS_LOCAL_ONLY`. The "LOCAL_ONLY switch" pane
    - in hybrid mode with cloud allowed, the API keys present
 
 ## slow
-**Alerts:** `AtlasFirstTokenSlow` (p95 first token > 2 s) or `AtlasQueueBacklog` (> 10 queued).
+**Alerts:** `AtlasFirstTokenSlow` (chat p95 first token > 2 s for 5 min, measured by the gateway on W1, and only
+with at least 0.1 chats/s; CP-5) or `AtlasQueueBacklog` (> 10 queued).
+- **Right after a model restart** the prefix cache is cold and the first chats are slower. The traffic condition keeps
+  a handful of slow chats from paging; if it fires, the slowness is real and sustained.
 - **Decode speed is the limit, not memory** (4.5 and ADR-031): one GB10 decodes about 130–220 tok/s in total.
 - **Check load:** look at "Requests running / waiting" and "Decode throughput".
 - **Sustained at normal load:** the box is undersized. This is the ADR-031 sizing case: add nodes behind a load balancer.
@@ -87,7 +92,7 @@ To turn it off, restart without `ATLAS_LOCAL_ONLY`. The "LOCAL_ONLY switch" pane
    - **`error` on vllm:** see model-down.
    - **`error` on claude/gemini:** vendor outage or quota. W2 fails over Claude → Gemini; W4 falls back to the box.
    - **`invalid` on vllm (W2 JSON):** check the ADR-026 serving flags are in effect (MTP off, xgrammar).
-   - **A run halted by its RunGuard (paid runs):** it stays halted until restarted. Read `GET /api/run`.
+   - **A run halted by its RunGuard:** it stays halted until restarted. Read `GET /api/run`. The app's guard counts only paid calls (ADR-034); batch and evaluation guards count every call.
 
 ## spend
 **Alerts:** `AtlasCloudSpendWarning` (≥ 80% of a cap) or `AtlasCloudSpendBurn` (> $1 in an hour; the hybrid plan is about $0.47 an hour).

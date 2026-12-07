@@ -1,0 +1,45 @@
+{
+ "w1": {
+  "items": 171,
+  "cloud": 63,
+  "rate": 0.3684,
+  "reasons": {
+   "w1_refusal": 63
+  },
+  "cloud_usd": 0.4844
+ },
+ "w2": {
+  "items": 315,
+  "cloud": 118,
+  "rate": 0.3746,
+  "reasons": {
+   "w2_high_priority": 118
+  },
+  "cloud_usd": 0.0225
+ },
+ "w3": {
+  "items": 37,
+  "cloud": 5,
+  "rate": 0.1351,
+  "reasons": {
+   "w3_no_action": 5
+  },
+  "cloud_usd": 0.0802
+ },
+ "w4": {
+  "items": 30,
+  "cloud": 30,
+  "rate": 1.0,
+  "cloud_usd": 6.8684
+ },
+ "w5": {
+  "items": 57,
+  "cloud": 3,
+  "rate": 0.0526,
+  "reasons": {
+   "w1_refusal": 1,
+   "w2_high_priority": 2
+  },
+  "cloud_usd": 0.006
+ }
+}

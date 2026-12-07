@@ -12,7 +12,10 @@ Limits (stated in the report):
   continue the local turn live; here an escalated item takes Claude's whole turn.
 - W5 chat items routed to W3 stay local; they record no tool list.
 
-Usage: PYTHONPATH=. python scripts/hybrid_replay.py [--date YYYY-MM-DD]
+ADR-033 re-run: `--w2 gb10-prio-r{} --tag -adr033` replays with the W2 priority note's runs and writes
+runs/hybrid-replay-adr033-r1..3 and hybrid-replay-adr033-<date>.json; the original replay is left untouched.
+
+Usage: PYTHONPATH=. python scripts/hybrid_replay.py [--date YYYY-MM-DD] [--w2 RUN_PATTERN] [--tag=SUFFIX]
 """
 
 from __future__ import annotations
@@ -42,6 +45,8 @@ def _rows(run_id: str, suite: str) -> dict[str, dict]:
 def _judge(run_id: str) -> dict[str, list[dict]]:
     p = harness.RUNS / run_id / "judge-qwen.jsonl"
     out: dict[str, list[dict]] = {}
+    if not p.exists():  # W2-only runs are scored without a judge
+        return out
     for x in p.read_text().splitlines():
         r = json.loads(x)
         out.setdefault(r["id"], []).append(r)
@@ -72,8 +77,8 @@ def reason(suite: str, row: dict) -> str | None:
     return None
 
 
-def replay(r: int) -> dict:
-    out_id = f"hybrid-replay-r{r}"
+def replay(r: int, tag: str = "") -> dict:
+    out_id = f"hybrid-replay{tag}-r{r}"
     d = harness.RUNS / out_id
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
@@ -119,13 +124,17 @@ def replay(r: int) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="2026-12-07")
+    ap.add_argument("--w2", default=LOCAL["w2"], help="local W2 run pattern, e.g. gb10-prio-r{}")
+    ap.add_argument("--tag", default="", help="suffix for output names, e.g. -adr033")
     a = ap.parse_args()
-    stats = {r: replay(r) for r in (1, 2, 3)}
+    LOCAL["w2"] = a.w2
+    stats = {r: replay(r, a.tag) for r in (1, 2, 3)}
     sides = {
         "claude": [CLOUD.format(r) for r in (1, 2, 3)],
-        "hybrid": [f"hybrid-replay-r{r}" for r in (1, 2, 3)],
+        "hybrid": [f"hybrid-replay{a.tag}-r{r}" for r in (1, 2, 3)],
     }
-    out: dict = {"method": "offline replay of stored results; Qwen grades both sides (ADR-032)", "escalation": stats}
+    out: dict = {"method": "offline replay of stored results; Qwen grades both sides (ADR-032)", "sources": dict(LOCAL)}
+    out["escalation"] = stats
     for side, rids in sides.items():
         out[side] = avg([flat(runner.summarize(x, "judge-qwen.jsonl", QWEN)) for x in rids])
     c, h = out["claude"], out["hybrid"]
@@ -146,7 +155,7 @@ def main() -> None:
     w4_each = statistics.mean(stats[r]["w4"]["cloud_usd"] / stats[r]["w4"]["items"] for r in (1, 2, 3))
     month["w4"] = {"rate": 1.0, "usd_per_escalation": round(w4_each, 4), "usd_per_month": round(w4_each * 13, 2)}
     out["cloud_usd_per_month"] = month | {"total": round(sum(v["usd_per_month"] for v in month.values()), 2)}
-    p = harness.RUNS.parent / f"hybrid-replay-{a.date}.json"
+    p = harness.RUNS.parent / f"hybrid-replay{a.tag}-{a.date}.json"
     p.write_text(json.dumps(out, indent=1, default=str))
     print(
         json.dumps(

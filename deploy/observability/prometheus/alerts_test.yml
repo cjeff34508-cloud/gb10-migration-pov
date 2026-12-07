@@ -32,24 +32,38 @@ tests:
           - exp_labels: {severity: critical, job: atlas, instance: "127.0.0.1:8700"}
             exp_annotations: {summary: "Atlas app on :8700 is not answering /metrics", runbook: "docs/RUNBOOK.md#app-down"}
 
-  - interval: 1m  # 100 requests a minute, all with first token between 2 and 5 s
+  - interval: 1m  # chat traffic, 30 W1 first tokens a minute (0.5/s), all between 2 and 5 s: fires
     input_series:
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="1"}', values: "0+0x15"}
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="2"}', values: "0+0x15"}
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="5"}', values: "0+100x15"}
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="+Inf"}', values: "0+100x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="1"}', values: "0+0x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="2"}', values: "0+0x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="5"}', values: "0+30x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="+Inf"}', values: "0+30x15"}
+      - {series: 'atlas_llm_ttft_seconds_count{workload="W1",backend="vllm"}', values: "0+30x15"}
     alert_rule_test:
       - eval_time: 12m
         alertname: AtlasFirstTokenSlow
         exp_alerts:
           - exp_labels: {severity: warning}
-            exp_annotations: {summary: "p95 time to first token above 2 s (S12) for 5 min", runbook: "docs/RUNBOOK.md#slow"}
+            exp_annotations: {summary: "Chat p95 time to first token above 2 s (S12) for 5 min, with at least 0.1 chats/s", runbook: "docs/RUNBOOK.md#slow"}
 
-  - interval: 1m  # healthy: everything under 1 s
+  - interval: 1m  # the CP-5 case: just as slow, but only 3 chats a minute (0.05/s, e.g. after a restart): quiet
     input_series:
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="1"}', values: "0+100x15"}
-      - {series: 'vllm:time_to_first_token_seconds_bucket{le="2"}', values: "0+100x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="2"}', values: "0+0x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="5"}', values: "0+3x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="+Inf"}', values: "0+3x15"}
+      - {series: 'atlas_llm_ttft_seconds_count{workload="W1",backend="vllm"}', values: "0+3x15"}
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: AtlasFirstTokenSlow
+        exp_alerts: []
+
+  - interval: 1m  # a slow batch on the model server does not page: only chat (W1) first tokens count
+    input_series:
+      - {series: 'vllm:time_to_first_token_seconds_bucket{le="2"}', values: "0+0x15"}
       - {series: 'vllm:time_to_first_token_seconds_bucket{le="+Inf"}', values: "0+100x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="1"}', values: "0+30x15"}
+      - {series: 'atlas_llm_ttft_seconds_bucket{workload="W1",backend="vllm",le="+Inf"}', values: "0+30x15"}
+      - {series: 'atlas_llm_ttft_seconds_count{workload="W1",backend="vllm"}', values: "0+30x15"}
     alert_rule_test:
       - eval_time: 12m
         alertname: AtlasFirstTokenSlow

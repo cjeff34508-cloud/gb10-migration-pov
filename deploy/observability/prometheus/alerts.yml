@@ -19,12 +19,18 @@ groups:
           summary: "Atlas app on :8700 is not answering /metrics"
           runbook: "docs/RUNBOOK.md#app-down"
 
+      # S12 is about chat users, so the alert reads the gateway's W1 first-token histogram, not the model server's
+      # (which also counts batch triage and agent steps). PM, CP-5 (2026-12-07): it may fire only with real traffic,
+      # >= 0.1 W1 first tokens/s (>= 30 in the 5-min window, about 8 active chat users), so a p95 over a handful of
+      # requests after a restart (cold prefix cache) cannot page anyone.
       - alert: AtlasFirstTokenSlow
-        expr: histogram_quantile(0.95, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[5m]))) > 2
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(atlas_llm_ttft_seconds_bucket{workload="W1"}[5m]))) > 2
+          and on() sum(rate(atlas_llm_ttft_seconds_count{workload="W1"}[5m])) >= 0.1
         for: 5m
         labels: {severity: warning}
         annotations:
-          summary: "p95 time to first token above 2 s (S12) for 5 min"
+          summary: "Chat p95 time to first token above 2 s (S12) for 5 min, with at least 0.1 chats/s"
           runbook: "docs/RUNBOOK.md#slow"
 
       - alert: AtlasQueueBacklog

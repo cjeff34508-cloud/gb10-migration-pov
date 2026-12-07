@@ -202,3 +202,51 @@ def test_rate_mode_halts_on_refusal_share_of_a_full_window(guarded):
 def test_refusal_policy_is_validated():
     with pytest.raises(ValueError):
         RunGuard("x", 1.0, refusals="never")
+
+
+# ---------- ADR-034: the interactive app counts only paid calls toward the halt rules ----------
+def test_paid_only_guard_ignores_local_errors_but_still_halts_on_paid_ones():
+    g = RunGuard("app", 1.0, refusals="rate", count="paid")
+    for _ in range(5):  # a local-model outage: many errors in a row, $0
+        g.settle(0.0, 0.0, "ConnectError", "W1:x", paid=False)
+    g.settle(0.0, 0.0, "SchemaInvalid", "W2:x", paid=False)
+    assert g.halted is None and g.errors_in_row == 0
+    assert sum(1 for e in g.events if e.get("ignored") == "unpaid") == 6
+    g.settle(0.01, 0.0, "APIStatusError", "W1:y")
+    g.settle(0.0, 0.0, "ok", "W1:z", paid=False)  # a local success does not reset the paid error count
+    g.settle(0.01, 0.0, "APIStatusError", "W1:y")
+    assert g.halted and "2 consecutive errors" in g.halted
+
+
+def test_default_guard_still_counts_every_call():
+    g = RunGuard("eval", 1.0)
+    g.settle(0.0, 0.0, "ConnectError", "W1:x", paid=False)
+    g.settle(0.0, 0.0, "ConnectError", "W1:x", paid=False)
+    assert g.halted and g.summary()["counts"] == "all"
+    with pytest.raises(ValueError):
+        RunGuard("x", 1.0, count="some")
+
+
+def test_gateway_marks_local_calls_unpaid(tmp_path):
+    from test_vllm import FakeServer
+
+    from atlas import config
+    from atlas.gateway import vllm
+    from atlas.gateway.costs import Audit, Ledger
+    from atlas.gateway.gateway import Gateway
+
+    def down(b):
+        raise ConnectionRefusedError("model down")
+
+    run = RunGuard("app", 1.0, refusals="rate", count="paid")
+    g = Gateway(
+        config.load({"ATLAS_PROVIDER": "gb10", "ATLAS_LOCAL_ONLY": "1"}),
+        adapters={"vllm": vllm.VLLMAdapter(transport=FakeServer(down), concurrency=1)},
+        ledger=Ledger(tmp_path / "spend.jsonl"),
+        audit=Audit(tmp_path / "audit.jsonl"),
+        run=run,
+    )
+    for _ in range(3):
+        with pytest.raises(Exception):  # noqa: B017
+            g.complete(w1())
+    assert run.halted is None and run.calls == 3

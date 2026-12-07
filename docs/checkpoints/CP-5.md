@@ -1,6 +1,6 @@
 # CP-5 — Production readiness (hybrid, observability, operations)
 
-**Status:** ⏳ **PREPARED, awaiting PM approval** (2026-12-07). Not tagged.
+**Status:** ✅ **APPROVED by the PM, 2026-12-07.** Tagged `cp-5`.
 
 ## Gate (PLAN §5)
 "The PM approves production readiness."
@@ -22,3 +22,16 @@
 |---|---|---|
 | Claude | **$34.18** (+$0.63 in Phase 5) | $50 |
 | Gemini | free tier | $10 |
+
+## PM decisions (2026-12-07)
+1. **CP-5 approved.**
+2. **W2 priority note adopted (ADR-033)**, then confirmed on the test set at $0. Priority went from 0.83 to **1.01 of
+   Claude**; S10 = 0 in 3/3 repeats ([report](../RESULTS/w2-priority-note-test-2026-12-07.md)). W2 priority is no
+   longer a gap. Finding for the readout: hybrid W2 (0.98) is now below local alone (1.01).
+3. **Run guard: yes (ADR-034).** The app's guard counts only paid calls. A local-model outage no longer halts chat.
+   The live app was restarted on the new code, and `/api/run` shows `"counts": "paid"`.
+4. **Alert tuning: yes (ADR-035).** AtlasFirstTokenSlow now reads the gateway's chat (W1) first-token histogram and
+   needs at least 0.1 chats/s. In the drill, the users' own p95 was 1.72–1.86 s, under target; the model-wide metric
+   that fired also counted batch and agent traffic. promtool tests pass; live Prometheus is reloaded.
+
+Tests: 209 passed, 4 skipped. Spend unchanged: Claude **$34.18** of $50; every run in this round was $0.

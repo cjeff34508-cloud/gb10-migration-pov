@@ -329,13 +329,14 @@ def test_schema_failure_after_retry_still_raises():
         )
 
 
-def test_local_notes_apply_only_to_w1_and_w3_on_the_gb10():
+def test_local_notes_apply_only_to_w1_w2_and_w3_on_the_gb10():
     sys_of = lambda w: vllm.build_body(LLMRequest(w, [{"role": "user", "content": "x"}], system="BASE"), M)[  # noqa: E731
         "messages"
     ][0]["content"]
     assert sys_of("W1").startswith("BASE\n\n") and "main source" in sys_of("W1")
     assert "call the tool in this turn" in sys_of("W3")
-    assert sys_of("W2") == "BASE" and sys_of("judge") == "BASE"
+    assert sys_of("W2").startswith("BASE\n\nNote on priority:")  # ADR-033
+    assert sys_of("W4") == "BASE" and sys_of("judge") == "BASE"
 
 
 def test_null_written_as_text_in_tool_arguments_is_read_as_null():

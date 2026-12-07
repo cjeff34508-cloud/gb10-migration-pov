@@ -10,6 +10,10 @@ The global Ledger cap ($50) protects the project; the RunGuard protects one appr
 - **Refusal policy** (PM, 2026-12-02): `refusals="first"` (default; batch and evaluation runs) halts on the first refusal.
   `refusals="rate"` (the interactive app) counts them instead and halts at >= 5 refusals in an hour or >= 20% of the
   last 20 calls, so one hostile message cannot stop the service for everyone. Cap and error rules are unchanged.
+- **Which calls count** (PM, 2026-12-07, ADR-034): `count="all"` (default; batch, evaluation and drill runs) applies
+  the halt rules to every call. `count="paid"` (the interactive app) applies them only to paid (cloud) calls: a
+  local-model outage costs nothing, is covered by failover and alerts, and must not leave chat halted until a
+  restart. Unpaid calls are still logged in `events`; they neither add to nor reset the error count.
 """
 
 from __future__ import annotations
@@ -38,9 +42,13 @@ class RunGuard:
         max_refusals_per_hour: int = 5,
         max_refusal_share: float = 0.2,
         window: int = 20,
+        count: str = "all",
     ):
         if refusals not in ("first", "rate"):
             raise ValueError("refusals must be 'first' or 'rate'")
+        if count not in ("all", "paid"):
+            raise ValueError("count must be 'all' or 'paid'")
+        self.count = count
         self.name, self.cap, self.max_errors = name, cap_usd, max_consecutive_errors
         self.refusals, self.max_per_hour, self.max_share = refusals, max_refusals_per_hour, max_refusal_share
         self.recent: deque[str] = deque(maxlen=window)
@@ -70,16 +78,21 @@ class RunGuard:
                 raise RunHalted(f"run {self.name} is halted: {self.halted}")
             self.held += worst_usd
 
-    def settle(self, worst_usd: float, usd: float, outcome: str, label: str = "") -> None:
-        """outcome: 'ok' or the exception class name (Refused, SchemaInvalid, Truncated, BadRequestError, ...)."""
+    def settle(self, worst_usd: float, usd: float, outcome: str, label: str = "", paid: bool = True) -> None:
+        """outcome: 'ok' or the exception class name (Refused, SchemaInvalid, Truncated, BadRequestError, ...).
+        paid: False for a call to an unpriced (local) model; with count="paid" it is logged but ignored by the halt rules."""
         with self.lock:
             self.held = max(0.0, self.held - worst_usd)
             self.spent = round(self.spent + usd, 6)
             self.calls += 1
             expected = self._expect > 0
+            ignored = self.count == "paid" and not paid
             self.events.append(
                 {"t": round(time.time(), 3), "label": label, "outcome": outcome, "usd": usd, "expected": expected}
+                | ({"ignored": "unpaid"} if ignored else {})
             )
+            if ignored:
+                return
             if not expected:
                 self.recent.append(outcome)
             if outcome == "ok":
@@ -127,6 +140,7 @@ class RunGuard:
             "calls": self.calls,
             "halted": self.halted,
             "refusal_policy": self.refusals,
+            "counts": self.count,
             "refusals_last_hour": len(self.refusal_times),
             "events": self.events,
         }
