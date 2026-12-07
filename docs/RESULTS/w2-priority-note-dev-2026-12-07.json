@@ -1,0 +1,79 @@
+{
+ "note": "Note on priority: P3 is only for ONE user who is blocked or degraded. A request, question, how-to or access request is P4, even when one person is waiting on it. If several users, a shift, a team or a site are affected, or the ticket is about shipping (labels, dispatch, loads), it is at least P2. Set the priority from these rules, not from how urgent the writer sounds.",
+ "base-r1": {
+  "priority_acc": 0.5,
+  "priority_f1": 0.5191,
+  "category_f1": 0.9136,
+  "group_f1": 0.9136,
+  "schema_valid": 1.0,
+  "predicted": {
+   "P1": 6,
+   "P2": 22,
+   "P3": 64,
+   "P4": 8
+  },
+  "top_errors": {
+   "P2->P3": 25,
+   "P4->P3": 20,
+   "P1->P2": 3,
+   "P2->P1": 2
+  }
+ },
+ "note-r1": {
+  "priority_acc": 0.67,
+  "priority_f1": 0.6762,
+  "category_f1": 0.9612,
+  "group_f1": 0.9612,
+  "schema_valid": 1.0,
+  "predicted": {
+   "P1": 4,
+   "P2": 35,
+   "P3": 47,
+   "P4": 14
+  },
+  "top_errors": {
+   "P2->P3": 15,
+   "P4->P3": 14,
+   "P1->P2": 3,
+   "P3->P2": 1
+  }
+ },
+ "base-r2": {
+  "priority_acc": 0.51,
+  "priority_f1": 0.5562,
+  "category_f1": 0.9136,
+  "group_f1": 0.9136,
+  "schema_valid": 1.0,
+  "predicted": {
+   "P1": 7,
+   "P2": 22,
+   "P3": 66,
+   "P4": 5
+  },
+  "top_errors": {
+   "P2->P3": 24,
+   "P4->P3": 23,
+   "P1->P2": 1,
+   "P2->P1": 1
+  }
+ },
+ "note-r2": {
+  "priority_acc": 0.62,
+  "priority_f1": 0.6481,
+  "category_f1": 0.924,
+  "group_f1": 0.924,
+  "schema_valid": 1.0,
+  "predicted": {
+   "P1": 6,
+   "P2": 28,
+   "P3": 54,
+   "P4": 12
+  },
+  "top_errors": {
+   "P2->P3": 19,
+   "P4->P3": 16,
+   "P1->P2": 2,
+   "P2->P1": 1
+  }
+ }
+}
