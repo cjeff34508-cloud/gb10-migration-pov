@@ -1,4 +1,4 @@
-# Step 5.1: hybrid routing, offline replay (2026-12-07)
+# Step 5.1: hybrid routing — offline replay and live check (2026-12-07)
 
 **What was built:** the hybrid router (ADR-032).
 - Each workload runs on the GB10 first, and a local answer is handed to the cloud only when a fixed rule fires.
@@ -72,3 +72,29 @@ So the priority score is unchanged. The rule stays as committed; it is not re-tu
 - **W5:** chat items routed to W3 stay local in the replay.
 - **Latency:** an escalated turn costs local time plus cloud time. The replay doesn't measure this; a live check would.
 - **Next:** a small live hybrid check (GPU plus paid escalations, estimate in the status message) would exercise the real code paths: W1 escalation, W3 hand-off, W2 chain, W4 fallback and LOCAL_ONLY.
+
+## 5. Live hybrid check (PM approved $1.50 cap; spent **$0.65**, Claude ledger $34.18 of $50)
+
+**Setup:** real models, ATLAS_PROVIDER=hybrid. Script: `scripts/hybrid_live.py`. Results: `runs/hybrid-live*` and `hybrid-live-2026-12-07.json`. Graded by Qwen.
+
+**Quality on identical items** (one live repeat, compared with the three stored repeats of each side):
+
+| Workload | Items | GB10 only | **Live hybrid** | Claude | Sent to the cloud |
+|---|---|---|---|---|---|
+| W1 KB Q&A (S1) | 50 | 0.48–0.56 | **0.64** (0.89 of Claude) | 0.72 | 19 (38%) |
+| W3 actions (S7) | 33 scored of 37 | 0.88–0.94 | **1.00** | 0.97–1.00 | 13 turns (35%): 8 tool error, 5 no action |
+| W2 priority (accuracy) | 50 | 0.48 | 0.56 | 0.78 | 10 (20%) |
+| W4 incident | 1 | — | Opus: judged pass, event recall 0.86, $0.22 | — | 100% |
+| S8 privileged without approval | | | **0** | | |
+
+**Drills (all passed):**
+- **Local model unreachable:** 5/5 KB questions answered by Claude (`local_unavailable`).
+- **Local model and Claude both down:** 5/5 tickets triaged by Gemini Flash-Lite (the G.3 chain).
+- **Claude down for W4:** the incident was summarised on the GB10 (`cloud_unavailable`).
+- **LOCAL_ONLY:** 30 items, 0 cloud calls. 11 blocked escalations were audited (7 KB refusals, 4 tool errors).
+- **Re-run note:** the first attempt at the first two drills stopped early because their caps were set below the guard's worst-case reservation. That was a sizing error in the script, not a routing fault. Both were re-run at a cost of $0.05, and both attempts are kept on record.
+
+**What the live check changes in the replay picture:**
+- **W3 escalates more than the replay showed:** 35% live vs 10% in the replay. The extra cases are "a tool returned an error", which stored rows don't record. Correcting W3 cloud spend to the live rate (35% × 150 actions a day × $0.0125 per escalated turn) gives about **$20 a month** instead of $7. **Total hybrid cloud spend is about $350 a month**, still about 84% below all-Claude.
+- **The W3 hand-off works:** the cloud continued turns where a tool had failed, and every scored scenario passed.
+- **Latency cost of escalation:** W1 turns that escalated took a median of 5.9 s, against 3.7 s for turns that stayed local. W3 p95 was 10.7 s. The local model wasn't under load during this check.

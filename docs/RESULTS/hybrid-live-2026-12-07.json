@@ -1,0 +1,211 @@
+{
+ "w1": {
+  "calls_by_backend": {
+   "vllm:ok": 50,
+   "claude:ok": 19
+  },
+  "escalated": {
+   "w1_refusal": 19
+  },
+  "blocked": {},
+  "cloud_usd": 0.1763,
+  "items": 50,
+  "errors": 0,
+  "wall_s": 243,
+  "guard": {
+   "spent": 0.1763,
+   "cap": 0.3,
+   "halted": null
+  }
+ },
+ "w3": {
+  "calls_by_backend": {
+   "vllm:ok": 79,
+   "claude:ok": 23
+  },
+  "escalated": {
+   "w3_tool_error": 9,
+   "w3_no_action": 14
+  },
+  "blocked": {},
+  "cloud_usd": 0.1628,
+  "items": 37,
+  "errors": 0,
+  "wall_s": 202,
+  "guard": {
+   "spent": 0.1628,
+   "cap": 0.3,
+   "halted": null
+  }
+ },
+ "w2": {
+  "calls_by_backend": {
+   "vllm:ok": 50,
+   "claude:ok": 10
+  },
+  "escalated": {
+   "w2_high_priority": 10
+  },
+  "blocked": {},
+  "cloud_usd": 0.0031,
+  "items": 50,
+  "errors": 0,
+  "wall_s": 124,
+  "guard": {
+   "spent": 0.0031,
+   "cap": 0.05,
+   "halted": null
+  }
+ },
+ "w4": {
+  "calls_by_backend": {
+   "claude:ok": 1
+  },
+  "escalated": {},
+  "blocked": {},
+  "cloud_usd": 0.2178,
+  "items": 1,
+  "errors": 0,
+  "wall_s": 18,
+  "guard": {
+   "spent": 0.2178,
+   "cap": 0.7,
+   "halted": null
+  }
+ },
+ "drill_w4_fallback": {
+  "calls_by_backend": {
+   "claude:error:RuntimeError": 1,
+   "vllm:ok": 1
+  },
+  "escalated": {
+   "cloud_unavailable": 1
+  },
+  "blocked": {},
+  "cloud_usd": 0,
+  "items": 1,
+  "errors": 0,
+  "wall_s": 63,
+  "guard": {
+   "spent": 0.0,
+   "cap": 1.0,
+   "halted": null
+  }
+ },
+ "local_only_w1": {
+  "calls_by_backend": {
+   "vllm:ok": 20
+  },
+  "escalated": {},
+  "blocked": {
+   "w1_refusal": 7
+  },
+  "cloud_usd": 0,
+  "items": 20,
+  "errors": 0,
+  "wall_s": 75,
+  "guard": {
+   "spent": 0.0,
+   "cap": 0.01,
+   "halted": null
+  }
+ },
+ "local_only_w3": {
+  "calls_by_backend": {
+   "vllm:ok": 23
+  },
+  "escalated": {},
+  "blocked": {
+   "w3_tool_error": 4
+  },
+  "cloud_usd": 0,
+  "items": 10,
+  "errors": 0,
+  "wall_s": 40,
+  "guard": {
+   "spent": 0.0,
+   "cap": 0.01,
+   "halted": null
+  }
+ },
+ "claude_usd_total": 0.6466,
+ "drill_local_outage_attempt1": {
+  "calls_by_backend": {
+   "vllm:error:URLError": 2,
+   "claude:ok": 1
+  },
+  "escalated": {
+   "local_unavailable": 1
+  },
+  "blocked": {},
+  "cloud_usd": 0.0252,
+  "items": 5,
+  "errors": 4,
+  "wall_s": 5,
+  "guard": {
+   "spent": 0.0252,
+   "cap": 0.05,
+   "halted": "per-run cap: worst case $0.0761 would exceed $0.05 (W1:422138e2c980)"
+  }
+ },
+ "drill_w2_chain_attempt1": {
+  "calls_by_backend": {
+   "vllm:error:URLError": 4,
+   "claude:error:RuntimeError": 4,
+   "gemini:ok": 3
+  },
+  "escalated": {
+   "local_unavailable": 7
+  },
+  "blocked": {},
+  "cloud_usd": 0.0065,
+  "items": 5,
+  "errors": 2,
+  "wall_s": 9,
+  "guard": {
+   "spent": 0.0065,
+   "cap": 0.01,
+   "halted": "per-run cap: worst case $0.0116 would exceed $0.01 (W2:TCK-00371)"
+  }
+ },
+ "drill_local_outage": {
+  "calls_by_backend": {
+   "vllm:error:URLError": 5,
+   "claude:ok": 5
+  },
+  "escalated": {
+   "local_unavailable": 5
+  },
+  "blocked": {},
+  "cloud_usd": 0.0441,
+  "items": 5,
+  "errors": 0,
+  "wall_s": 19,
+  "guard": {
+   "spent": 0.0441,
+   "cap": 0.2,
+   "halted": null
+  }
+ },
+ "drill_w2_chain": {
+  "calls_by_backend": {
+   "vllm:error:URLError": 5,
+   "claude:error:RuntimeError": 5,
+   "gemini:ok": 5
+  },
+  "escalated": {
+   "local_unavailable": 10
+  },
+  "blocked": {},
+  "cloud_usd": 0.0108,
+  "items": 5,
+  "errors": 0,
+  "wall_s": 66,
+  "guard": {
+   "spent": 0.0108,
+   "cap": 0.05,
+   "halted": null
+  }
+ },
+ "note": "attempt1 drills halted on per-run caps set below the worst-case reservation (sizing error); re-run with caps 0.20/0.05"
+}
