@@ -1,5 +1,6 @@
-# Status: CP-4 approved (tag cp-4); next: Phase 5 (PM approval)
+# Status: Phase 5 done; CP-5 prepared, awaiting PM
 
+> **Phase 5 done 2026-12-07** ([report](RESULTS/phase5-2026-12-07.md), [CP-5](checkpoints/CP-5.md) awaiting PM): hybrid router (ADR-032; W1 0.94, W3 1.02, W4 1.00 of Claude; cloud ~$350/month), observability + 11 tested alerts, runbook, restart drill 8.4 min, W6 under load OK; drills found and fixed two app concurrency bugs. Claude $34.18/$50.
 > **CP-4 approved 2026-12-07** ([CP-4](checkpoints/CP-4.md)): W2 hybrid→migrate, W1 hybrid, W3 hybrid→migrate candidate, W4 cloud, W5 migrate. **ADR-031:** S12 is a sizing input, not a gate; recommendation 5 GB10-class nodes (4 + 1 spare) at Halcyon peak. Next: Phase 5 on PM approval. Qwen, GLPI and Atlas stopped; pgvector running; GPU free.
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
