@@ -1,0 +1,13 @@
+# Every alert goes to the local sink (logs/alerts.jsonl). A real deployment would add the service desk's on-call
+# channel here; the PoV keeps everything on the box.
+route:
+  receiver: sink
+  group_by: [alertname, workload, vendor]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+receivers:
+  - name: sink
+    webhook_configs:
+      - url: http://127.0.0.1:9095/alerts
+        send_resolved: true

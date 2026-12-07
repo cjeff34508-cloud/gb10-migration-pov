@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 from atlas import config
 from atlas.app import policy, prompts
-from atlas.gateway import router
+from atlas.gateway import metrics, router
 from atlas.gateway.costs import PRICES, cost
 from atlas.gateway.gateway import Gateway
 from atlas.gateway.types import LLMRequest, StopError
@@ -114,6 +114,7 @@ class Orchestrator:
             s.transcript.append({"role": "user", "content": text})
             s.transcript.append({"role": "assistant", "content": turn.text})
         turn.latency_ms = round((time.monotonic() - t0) * 1000, 1)
+        metrics.record_turn(turn.workload, turn.error, turn.latency_ms / 1000)
         return turn
 
     # ---- W1 ----

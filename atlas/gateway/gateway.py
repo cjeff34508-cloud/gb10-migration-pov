@@ -9,7 +9,7 @@ import json
 import uuid
 
 from atlas import config
-from atlas.gateway import egress, router, schemacheck
+from atlas.gateway import egress, metrics, router, schemacheck
 from atlas.gateway.costs import PRICES, VENDOR, Audit, BudgetExceeded, Ledger, cost, worst_case
 from atlas.gateway.runguard import RunGuard, RunHalted
 from atlas.gateway.types import LLMRequest, LLMResponse, SchemaInvalid, StopError, Truncated
@@ -116,7 +116,10 @@ class Gateway:
                 stop=r.stop_reason,
                 tool_calls=[c["name"] for c in r.tool_calls],
             )
+            if r.ttft_ms is not None:
+                rec["ttft_ms"] = r.ttft_ms
         self.audit.write(rec)
+        metrics.record_call(rec)
 
     @staticmethod
     def check_output(req: LLMRequest, r: LLMResponse) -> None:
@@ -149,6 +152,7 @@ class Gateway:
         if self.settings.provider is not config.Provider.HYBRID:
             return None  # gb10 and claude modes never escalate
         if not self.can_escalate() or not chain:
+            metrics.record_blocked(req.workload, reason)
             self.audit.write(
                 {
                     "event": "escalation_blocked",

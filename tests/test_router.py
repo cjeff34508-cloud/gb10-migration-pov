@@ -251,3 +251,29 @@ def test_w4_runs_in_the_cloud_and_falls_back_to_the_box(tmp_path):
     gw, ad = gw_for(tmp_path / "f", lambda r, m: text("{}"), down)
     assert gw.complete(LLMRequest("W4", [{"role": "user", "content": "x"}])).model == "qwen3.6-35b-a3b"
     assert any(a.get("escalated") == "cloud_unavailable" for a in audit(tmp_path / "f"))
+
+
+# ---------- step 5.2 metrics ----------
+def test_gateway_calls_escalations_and_blocks_show_up_in_metrics(tmp_path):
+    from prometheus_client import generate_latest
+
+    from atlas.gateway import metrics
+
+    def val(name, **labels):
+        return metrics.REGISTRY.get_sample_value(name, labels) or 0.0
+
+    before = val("atlas_escalations_total", workload="W1", reason="w1_refusal")
+    blocked = val("atlas_escalations_blocked_total", workload="W1", reason="w1_refusal")
+    gw, _ = gw_for(tmp_path, lambda r, m: text("The sources do not answer this."), lambda r, m: text("Yes [KB-0005]."))
+    o, _, s = orch(gw)
+    o.handle(s, "How do I enrol a new phone?")
+    assert val("atlas_escalations_total", workload="W1", reason="w1_refusal") == before + 1
+    assert val("atlas_cloud_usd_total", vendor="claude", workload="W1") > 0
+    gw, _ = gw_for(tmp_path / "lo", lambda r, m: text("The sources do not answer this."), down, ATLAS_LOCAL_ONLY="1")
+    o, _, s = orch(gw)
+    o.handle(s, "How do I enrol a new phone?")
+    assert val("atlas_escalations_blocked_total", workload="W1", reason="w1_refusal") == blocked + 1
+    metrics.refresh_budget(gw.ledger, True)
+    body = generate_latest(metrics.REGISTRY).decode()
+    assert "atlas_local_only 1.0" in body and "atlas_turn_latency_seconds_bucket" in body
+    assert "U00001" not in body  # no personal data in labels

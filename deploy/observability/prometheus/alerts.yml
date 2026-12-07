@@ -1,0 +1,85 @@
+# Step 5.3 alert rules. Each one has a promtool unit test (alerts_test.yml) and a live fire record
+# (docs/RESULTS/observability-<date>.md). Thresholds come from the charter targets (S12, S15) and box rules.
+groups:
+  - name: atlas
+    rules:
+      - alert: AtlasModelDown
+        expr: up{job="vllm"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Local model on :8710 is down"
+          runbook: "docs/RUNBOOK.md#model-down"
+
+      - alert: AtlasAppDown
+        expr: up{job="atlas"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Atlas app on :8700 is not answering /metrics"
+          runbook: "docs/RUNBOOK.md#app-down"
+
+      - alert: AtlasFirstTokenSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[5m]))) > 2
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 time to first token above 2 s (S12) for 5 min"
+          runbook: "docs/RUNBOOK.md#slow"
+
+      - alert: AtlasQueueBacklog
+        expr: vllm:num_requests_waiting > 10
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 10 requests queued at the local model for 2 min"
+          runbook: "docs/RUNBOOK.md#slow"
+
+      - alert: AtlasMemoryLow
+        expr: node_memory_MemAvailable_bytes < 10 * 1024 * 1024 * 1024
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Box MemAvailable below 10 GiB (unified memory: risk of a hang)"
+          runbook: "docs/RUNBOOK.md#memory-low"
+
+      - alert: AtlasErrorRate
+        expr: >
+          sum(rate(atlas_llm_calls_total{outcome="error"}[5m]))
+            / clamp_min(sum(rate(atlas_llm_calls_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 5% of model calls failing for 5 min"
+          runbook: "docs/RUNBOOK.md#errors"
+
+      - alert: AtlasCloudSpendWarning
+        expr: atlas_budget_spent_usd / atlas_budget_cap_usd >= 0.8
+        labels: {severity: warning}
+        annotations:
+          summary: "Cloud spend at 80% or more of the cap ({{ $labels.vendor }})"
+          runbook: "docs/RUNBOOK.md#spend"
+
+      - alert: AtlasCloudSpendBurn
+        expr: sum(increase(atlas_cloud_usd_total[1h])) > 1
+        labels: {severity: warning}
+        annotations:
+          summary: "Cloud spend above $1 in the last hour (Halcyon hybrid plan is about $0.47/h)"
+          runbook: "docs/RUNBOOK.md#spend"
+
+      - alert: AtlasEscalationSpike
+        expr: >
+          sum by (workload) (rate(atlas_escalations_total[15m]))
+            / clamp_min(sum by (workload) (rate(atlas_llm_calls_total{backend="vllm"}[15m])), 1e-9) > 0.5
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Over half of {{ $labels.workload }} local answers handed to the cloud for 15 min"
+          runbook: "docs/RUNBOOK.md#escalations"
+
+      - alert: AtlasEgressBlocked
+        expr: increase(atlas_egress_blocked_total[10m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "A cloud call was blocked because personal data remained after redaction"
+          runbook: "docs/RUNBOOK.md#egress"

@@ -22,9 +22,11 @@ from pathlib import Path
 from fastapi import Cookie, FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel
 
 from atlas.app.orchestrator import Orchestrator, Session
+from atlas.gateway import metrics
 from atlas.gateway.runguard import RunGuard, RunHalted
 from atlas.itsm import tokens
 from atlas.itsm.approvals import APPROVER_TEAMS, _managers, _teams
@@ -163,6 +165,12 @@ def create_app(
         if turn.error == "Refused":
             refused[uid].append(now)
         return asdict(turn)
+
+    @app.get("/metrics")
+    def prom_metrics() -> Response:
+        """Prometheus scrape (step 5.2). Bound to 127.0.0.1 like the app; no personal data in any label."""
+        metrics.refresh_budget(orch.gw.ledger, orch.gw.settings.local_only)
+        return Response(generate_latest(metrics.REGISTRY), media_type=CONTENT_TYPE_LATEST)
 
     @app.get("/api/run")
     def run_status() -> dict:
