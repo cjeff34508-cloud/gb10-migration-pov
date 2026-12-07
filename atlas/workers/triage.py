@@ -16,7 +16,9 @@ import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from atlas import config
 from atlas import world as W
+from atlas.gateway import router
 from atlas.gateway.gateway import Gateway
 from atlas.gateway.types import LLMRequest, LLMResponse, StopError
 from atlas.itsm.db import HALCYON, ROOT
@@ -212,6 +214,29 @@ def _save(path: Path, st: dict) -> None:
     path.write_text(json.dumps(st, indent=1))
 
 
+def triage_one(gw: Gateway, req: LLMRequest) -> LLMResponse:
+    """One ticket. Hybrid (ADR-032): an invalid local result, or a local P1/P2, gets a cloud read; the cloud result
+    replaces the local one (its cost includes the local call). Outside hybrid mode this is gw.complete()."""
+    try:
+        r = gw.complete(req)
+    except StopError:
+        r2 = gw.escalate(req, "w2_invalid")
+        if r2 is None:
+            raise
+        return r2
+    return confirm(gw, req, r)
+
+
+def confirm(gw: Gateway, req: LLMRequest, r: LLMResponse) -> LLMResponse:
+    reason = None if r.escalated else router.w2_needs_cloud(r.data)
+    if reason:
+        r2 = gw.escalate(req, reason)
+        if r2 is not None:
+            r2.usd = round(r2.usd + r.usd, 6)
+            return r2
+    return r
+
+
 def _system(itsm) -> tuple[str, dict]:
     return triage_system(itsm.get("/incidents", params={"status": "open"}).json()), triage_schema()
 
@@ -227,7 +252,7 @@ def poll_once(gw: Gateway, itsm, state: Path = STATE, now: str | None = None) ->
         system, schema = _system(itsm)
     for t in todo:
         try:
-            r = gw.complete(request(t, system, schema))
+            r = triage_one(gw, request(t, system, schema))
         except StopError as e:  # refused / invalid / truncated: billed, never written
             itsm.patch(
                 f"/tickets/{t['id']}",
@@ -278,7 +303,18 @@ def collect(gw: Gateway, itsm, batch_id: str, state: Path = STATE) -> dict:
     if "results" not in out:
         return {"status": out["status"]}
     counts = {"triaged": 0, "needs_human": 0, "failed": 0}
-    for cid, res in out["results"].items():
+    results = dict(out["results"])
+    if gw.settings.provider is config.Provider.HYBRID:  # ADR-032: cloud read for P1/P2 and invalid batch items
+        system, schema = _system(itsm)
+        for cid, res in results.items():
+            data = res.data if isinstance(res, LLMResponse) else None
+            reason = router.w2_needs_cloud(data)
+            if reason:
+                req = request(itsm.get(f"/tickets/{cid}").json(), system, schema, custom_id=cid)
+                r2 = gw.escalate(req, reason)
+                if r2 is not None:
+                    results[cid] = r2
+    for cid, res in results.items():
         if isinstance(res, LLMResponse):
             counts[apply(itsm, cid, res.data, res.model)] += 1
         else:

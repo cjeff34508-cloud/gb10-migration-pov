@@ -74,7 +74,9 @@ class Settings:
             if self.local_only:
                 raise ConfigError("ATLAS_PROVIDER=claude contradicts ATLAS_LOCAL_ONLY=1")
             return "claude", self.claude_models[workload]
-        return "vllm", GB10_MODEL  # gb10 and hybrid both start local
+        if self.provider is Provider.HYBRID and workload is Workload.INCIDENT and not self.local_only:
+            return "claude", self.claude_models[workload]  # W4 stays in the cloud (CP-4, ADR-032)
+        return "vllm", GB10_MODEL  # gb10 always, hybrid for W1-W3; escalation is atlas.gateway.router
 
 
 def _flag(value: str | None) -> bool:

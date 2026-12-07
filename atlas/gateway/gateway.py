@@ -9,9 +9,9 @@ import json
 import uuid
 
 from atlas import config
-from atlas.gateway import egress, schemacheck
-from atlas.gateway.costs import PRICES, VENDOR, Audit, Ledger, cost, worst_case
-from atlas.gateway.runguard import RunGuard
+from atlas.gateway import egress, router, schemacheck
+from atlas.gateway.costs import PRICES, VENDOR, Audit, BudgetExceeded, Ledger, cost, worst_case
+from atlas.gateway.runguard import RunGuard, RunHalted
 from atlas.gateway.types import LLMRequest, LLMResponse, SchemaInvalid, StopError, Truncated
 
 W2_VENDOR_MODELS = {"claude-haiku-5-5", "gemini-3.5-flash-lite", "gemini-3.8-flash"}  # bake-off (PLAN §6)
@@ -90,7 +90,7 @@ class Gateway:
             return egress.scrub(req)
         return req, None
 
-    def _audit(self, rid, req, backend, model, outcome, r: LLMResponse | None = None, batch=False, red=None):
+    def _audit(self, rid, req, backend, model, outcome, r: LLMResponse | None = None, batch=False, red=None, why=None):
         rec = {
             "id": rid,
             "workload": req.workload,
@@ -105,6 +105,8 @@ class Gateway:
         }
         if red is not None:
             rec["egress"] = red.summary()
+        if why:
+            rec["escalated"] = why
         if r:
             rec.update(
                 served_model=r.model,
@@ -135,8 +137,59 @@ class Gateway:
             return "SchemaInvalid"  # truncated structured output is a schema failure (halts a run)
         return type(e).__name__
 
-    def complete(self, req: LLMRequest) -> LLMResponse:
-        backend, model = self.route(req)
+    # ---- hybrid routing (step 5.1, ADR-032) ----
+    def can_escalate(self) -> bool:
+        return self.settings.provider is config.Provider.HYBRID and not self.settings.local_only
+
+    def escalate(self, req: LLMRequest, reason: str) -> LLMResponse | None:
+        """Serve `req` from the cloud chain for its workload. Returns None (the caller keeps the local result) when
+        escalation is blocked (not hybrid, or LOCAL_ONLY), over budget, or every cloud model failed. Each attempt and
+        each block is audited with the reason. Refusals and invalid output also return None: never shown as answers."""
+        chain = router.CLOUD_CHAIN.get(req.workload, [])
+        if self.settings.provider is not config.Provider.HYBRID:
+            return None  # gb10 and claude modes never escalate
+        if not self.can_escalate() or not chain:
+            self.audit.write(
+                {
+                    "event": "escalation_blocked",
+                    "workload": req.workload,
+                    "reason": reason,
+                    "local_only": self.settings.local_only,
+                }
+            )
+            return None
+        for model in chain:
+            try:
+                r = self.complete(req, _route=(VENDOR[model], model), _why=reason)
+                r.escalated = reason
+                return r
+            except (BudgetExceeded, RunHalted):
+                return None  # degrade to the local answer; never spend past a cap
+            except Exception:  # noqa: BLE001 - audited by complete(); try the next vendor in the chain
+                continue
+        return None
+
+    def complete(self, req: LLMRequest, _route: tuple[str, str] | None = None, _why: str | None = None) -> LLMResponse:
+        """One call. In hybrid mode an unreachable local model fails over to the cloud chain, and a failed cloud-first
+        call (W4) falls back to the box. Replies that must not be used (StopError) and cap stops are never retried."""
+        try:
+            return self._complete(req, _route, _why)
+        except (StopError, BudgetExceeded, RunHalted, config.ConfigError):
+            raise
+        except Exception:
+            if _route is not None or self.settings.provider is not config.Provider.HYBRID:
+                raise
+            backend, _ = self.route(req)
+            if backend == "vllm":
+                r = self.escalate(req, "local_unavailable")
+                if r is not None:
+                    return r
+            else:  # cloud-first workload (W4): fall back to the box
+                return self._complete(req, ("vllm", config.GB10_MODEL), "cloud_unavailable")
+            raise
+
+    def _complete(self, req: LLMRequest, _route: tuple[str, str] | None, _why: str | None) -> LLMResponse:
+        backend, model = _route or self.route(req)
         rid = uuid.uuid4().hex[:12]
         vendor = VENDOR.get(model, backend)
         priced = model in PRICES
@@ -145,7 +198,7 @@ class Gateway:
         try:
             sent, red = self._egress(backend, req)
         except egress.EgressBlocked:
-            self._audit(rid, req, backend, model, "error:EgressBlocked")
+            self._audit(rid, req, backend, model, "error:EgressBlocked", why=_why)
             raise
         if self.run:
             self.run.admit(held, label)  # per-run cap / halted run: raises RunHalted before any network call
@@ -168,14 +221,14 @@ class Gateway:
                 self.ledger.settle(vendor, held, billed, rid)  # refused/truncated/invalid replies are still billed
             if self.run:
                 self.run.settle(held, billed, self.outcome(e, req), label)
-            self._audit(rid, req, backend, model, f"error:{self.outcome(e, req)}", r, red=red)
+            self._audit(rid, req, backend, model, f"error:{self.outcome(e, req)}", r, red=red, why=_why)
             raise
         r.usd = cost(model, r.usage) if priced else 0.0
         if priced and self.ledger.settle(vendor, held, r.usd, rid):
             self.warnings.append(f"{vendor} spend passed the warning threshold")
         if self.run:
             self.run.settle(held, r.usd, "ok", label)
-        self._audit(rid, req, backend, model, "ok", r, red=red)
+        self._audit(rid, req, backend, model, "ok", r, red=red, why=_why)
         return r
 
     # ---- batch (Claude Message Batches) ----

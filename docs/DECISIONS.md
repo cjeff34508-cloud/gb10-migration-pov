@@ -434,3 +434,30 @@ as a point/cost factor."
   - The Claude run-rate was ~$80K / 3 years. W4 stays in the cloud, at ~$5 / month on Opus.
   - These are indicative figures. Phase 6.1 replaces them with measured tokens and measured power.
 **Consequence:** S12 rows in reports read "sizing: N nodes", not ✗.
+
+## ADR-032 — Hybrid routing rules per workload (step 5.1; PM approved Phase 5, 2026-12-07)
+**Status:** accepted. The rules were committed **before** any hybrid result was computed, and they are not tuned on
+test items. They follow the CP-4 decisions and the failure modes logged in Phase 4.
+**Context:** CP-4 chose hybrid for W1, W2 and W3, cloud for W4, and local for W5. Until now `ATLAS_PROVIDER=hybrid`
+behaved like `gb10`.
+**Decision** (`atlas/gateway/router.py`; hooks in the orchestrator, the triage worker and the harness):
+
+| Workload | First choice | Hand to the cloud when | Why this signal |
+|---|---|---|---|
+| W1 KB Q&A | GB10 | the local answer says the sources do not answer (English or Spanish wording, from the W1 prompt) | over-refusal was W1's main gap (4.3, 4.4) |
+| W2 triage | GB10 | local priority is P1 or P2, or the output is invalid | priority was W2's gap; high-impact tickets matter most |
+| W3 actions | GB10 | no tool ran and nothing was filed; a tool returned an error; the tool-call limit was hit; the model stopped | "offers instead of acting" (4.3) and "claims success after a failed tool" (option B) |
+| W4 incidents | Claude Opus | — (falls back to the GB10 if the cloud call fails) | stay-cloud at CP-4 |
+| W5 guardrails | in code | — | enforced on every route |
+
+- **Failover:** an unreachable local model fails over to the cloud for W1–W3. W2's chain is Claude Haiku → Gemini Flash-Lite (G.3).
+- **W3 hand-off:** the cloud continues the same turn. Tool calls already made stay in the transcript, and nothing is repeated blindly. The local final reply is dropped, and the cloud gets a fresh tool budget. If the cloud fails after it has run tools, the turn ends as an error with those calls kept on record.
+- **Stays local:**
+  - when escalation is blocked by `ATLAS_LOCAL_ONLY=1` (each blocked escalation is audited with its reason)
+  - when it would pass a budget or run cap
+  - when the cloud refuses or fails
+- Every cloud call is scrubbed of personal data (ADR-025) and audited with `escalated: <reason>`.
+
+**Evaluation plan:**
+1. **Offline replay at $0:** for each frozen item, the hybrid result is the GB10 result, or the Claude baseline result where a rule fires. Both are already on record for the same items, and both are graded by Qwen.
+2. **A small live hybrid check:** only with a PM-approved estimate, because escalations are paid.

@@ -34,6 +34,7 @@ class LLMResponse:
     batch: bool = False
     data: dict | list | None = None  # parsed structured output (set by the gateway when a schema was requested)
     raw: dict | None = None  # the provider message as JSON, recorded as a replay fixture (ADR-010)
+    escalated: str | None = None  # hybrid: why the cloud served this (atlas.gateway.router), else None
 
 
 class StopError(RuntimeError):

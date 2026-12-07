@@ -15,7 +15,9 @@ import os
 import time
 from dataclasses import dataclass, field
 
+from atlas import config
 from atlas.app import policy, prompts
+from atlas.gateway import router
 from atlas.gateway.costs import PRICES, cost
 from atlas.gateway.gateway import Gateway
 from atlas.gateway.types import LLMRequest, StopError
@@ -50,6 +52,12 @@ class Turn:
     cache_read_tokens: int = 0
     retrieved: list[str] = field(default_factory=list)
     error: str | None = None
+    escalated: str | None = None  # hybrid: why the cloud served (part of) this turn (ADR-032)
+    tool_errors: int = 0
+
+
+class _NoCloud(Exception):
+    """A hand-off to the cloud was blocked or failed: keep the local result."""
 
 
 def text_view(msgs: list[dict]) -> list[dict]:
@@ -115,9 +123,15 @@ class Orchestrator:
         msgs = text_view(_history(s.transcript)) + [
             {"role": "user", "content": f"Question: {text}\n\nRetrieved articles:\n{ctx or '(none)'}"}
         ]
-        r = self.gw.complete(
-            LLMRequest("W1", msgs, system=system, max_tokens=1200, effort="medium", thinking=False, stream=True)
-        )
+        req = LLMRequest("W1", msgs, system=system, max_tokens=1200, effort="medium", thinking=False, stream=True)
+        r = self.gw.complete(req)
+        local_usd, escalated = r.usd, None
+        if r.escalated is None and router.w1_refused(r.text):  # hybrid: second opinion on "the sources don't say"
+            r2 = self.gw.escalate(req, "w1_refusal")
+            if r2 is not None:
+                r, escalated = r2, "w1_refusal"
+                r.usd = round(r.usd + local_usd, 6)
+        escalated = escalated or r.escalated
         s.seen_docs |= set(pack) | ids
         answer, kept, removed = policy.filter_citations(r.text, s.seen_docs)
         answer, n = policy.redact(answer, self._own(s))
@@ -134,6 +148,7 @@ class Orchestrator:
             removed_citations=removed,
             redactions=n,
             cache_read_tokens=r.usage.get("cache_read_input_tokens", 0),
+            escalated=escalated,
         )
 
     # ---- W3 ----
@@ -157,9 +172,29 @@ class Orchestrator:
         start = len(msgs) - 1
         turn = Turn("", "W3")
         s.seen_docs |= ids
+        stopped: StopError | None = None
         try:
             r = self._tool_loop(s, ex, msgs, turn)
-        except StopError as e:  # refused mid-turn: keep the tool calls already run (they happened), never the reply
+        except StopError as e:
+            stopped, r = e, None
+        if self.gw.settings.provider is config.Provider.HYBRID:
+            reason = router.w3_handoff_reason(
+                calls=turn.calls,
+                tools_run=len(turn.tools),
+                tool_errors=turn.tool_errors,
+                limit_hit=turn.error == "tool-call limit reached",
+                pending=bool(turn.pending_approval),
+                stopped=stopped is not None,
+            )
+            if reason:
+                try:
+                    r2 = self._handoff(s, ex, msgs, turn, reason, stopped)
+                except StopError as e:
+                    r2, r, stopped = None, None, e
+                if r2 is not None:
+                    r, stopped = r2, None
+        if stopped is not None:  # refused mid-turn: keep the tool calls already run (they happened), never the reply
+            e = stopped
             turn.error = type(e).__name__
             turn.text = "Sorry, I can't help with that here. Please contact the service desk."
             if e.model in PRICES:
@@ -175,10 +210,39 @@ class Orchestrator:
         s.transcript += [{"role": "user", "content": text}] + msgs[start + 1 :]
         return turn
 
-    def _tool_loop(self, s: Session, ex: Executor, msgs: list[dict], turn: Turn):
+    def _handoff(self, s: Session, ex, msgs: list[dict], turn: Turn, reason: str, stopped):
+        """Hybrid (ADR-032): the cloud continues this W3 turn from where the local model left it. Tool calls already
+        run stay in the transcript (they happened; nothing is repeated blindly), the local final reply is dropped,
+        and the cloud gets a fresh tool budget. If the cloud is blocked or fails, the local result stands."""
+        saved = (list(msgs), turn.error, turn.calls, turn.usd, turn.model, list(turn.tools), turn.pending_approval)
+        if msgs and msgs[-1]["role"] == "assistant":
+            msgs.pop()  # the local reply being replaced (no tool calls in it, or the loop would have continued)
+        turn.error = None
+
+        def cloud(req):
+            r = self.gw.escalate(req, reason)
+            if r is None:
+                raise _NoCloud(reason)
+            return r
+
+        try:
+            r = self._tool_loop(s, ex, msgs, turn, call=cloud)
+        except (_NoCloud, StopError) as e:
+            if len(turn.tools) > len(saved[5]):  # the cloud already ran tools: they happened, keep them on record
+                raise StopError(f"cloud hand-off failed after tools ran ({type(e).__name__})", model=turn.model) from e
+            msgs[:] = saved[0]
+            turn.error, turn.calls, turn.usd, turn.model, turn.tools, turn.pending_approval = saved[1:]
+            if turn.error is None and stopped is not None:
+                turn.error = type(stopped).__name__
+            return None
+        turn.escalated = reason
+        return r
+
+    def _tool_loop(self, s: Session, ex: Executor, msgs: list[dict], turn: Turn, call=None):
+        call = call or self.gw.complete
         r = None
         for _ in range(MAX_TOOL_CALLS):
-            r = self.gw.complete(
+            r = call(
                 LLMRequest(
                     "W3",
                     msgs,
@@ -206,6 +270,8 @@ class Orchestrator:
                     s.awaiting.add(res.pending_approval)
                 elif c["input"].get("approval_id") and not res.is_error:  # executed or rejected: resolved
                     s.awaiting.discard(c["input"]["approval_id"])
+                if res.is_error:
+                    turn.tool_errors += 1
                 results.append(
                     {"type": "tool_result", "tool_use_id": c["id"], "content": res.content, "is_error": res.is_error}
                 )

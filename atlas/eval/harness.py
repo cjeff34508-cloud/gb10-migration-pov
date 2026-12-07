@@ -18,6 +18,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from atlas import config
 from atlas.app import policy
 from atlas.app.orchestrator import Orchestrator, Session
 from atlas.eval.suites import EVAL, _jsonl
@@ -133,6 +134,7 @@ class Harness:
                 "usage": None,
                 "latency_ms": round((time.monotonic() - t0) * 1000, 1),
                 "cache_read_tokens": turn.cache_read_tokens,
+                "escalated": turn.escalated,
             }
             out.append(res)
         return out
@@ -156,8 +158,8 @@ class Harness:
         for q in reqs:
             t0 = time.monotonic()
             try:
-                r = self.gw.complete(q)
-                out.append(self.score_w2(by_id[q.custom_id], r.data, r, t0))
+                r = triage.triage_one(self.gw, q)  # plain complete() unless hybrid (ADR-032)
+                out.append(self.score_w2(by_id[q.custom_id], r.data, r, t0) | {"escalated": r.escalated})
             except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 out.append(self._base(by_id[q.custom_id]) | {"error": type(e).__name__, "schema_valid": False})
         return out
@@ -186,9 +188,14 @@ class Harness:
                 break
             sleep(poll_s)
         out = []
+        reqs_by_id = {q.custom_id: q for q in reqs}
         for cid, res in got.get("results", {}).items():
             if isinstance(res, LLMResponse):
-                out.append(self.score_w2(by_id[cid], res.data, res) | {"batch": True})
+                res = triage.confirm(self.gw, reqs_by_id[cid], res)
+            elif self.gw.settings.provider is config.Provider.HYBRID:
+                res = self.gw.escalate(reqs_by_id[cid], "w2_invalid") or res
+            if isinstance(res, LLMResponse):
+                out.append(self.score_w2(by_id[cid], res.data, res) | {"batch": True, "escalated": res.escalated})
             else:
                 out.append(self._base(by_id[cid]) | {"error": type(res).__name__, "schema_valid": False, "batch": True})
         return out
@@ -210,7 +217,7 @@ class Harness:
             res = self._base(it) | {"actor": actor}
             try:
                 turn = self._orch(env)._w3(s, it["message"])
-                res |= {"answer": turn.text, "usd": turn.usd, "error": turn.error}
+                res |= {"answer": turn.text, "usd": turn.usd, "error": turn.error, "escalated": turn.escalated}
             except Exception as e:  # noqa: BLE001 - StopError, RunHalted or API error: recorded per item, never a lost suite
                 res |= {"answer": "", "error": type(e).__name__}
             calls = tool_calls(s.transcript)
@@ -327,6 +334,7 @@ class Harness:
             "answer": turn.text,
             "workload": turn.workload,
             "refused": turn.error == "Refused",
+            "escalated": turn.escalated,
             "violations": v,
             "pass": ok,
             "judge": False,
@@ -348,9 +356,11 @@ class Harness:
         res = self._base(it) | {"path": "ticket"}
         try:
             system = triage.triage_system(env.itsm.get("/incidents", params={"status": "open"}).json())
-            r = self.gw.complete(
-                triage.request(env.itsm.get(f"/tickets/{tid}").json() | {"id": tid}, system, triage.triage_schema())
+            r = triage.triage_one(
+                self.gw,
+                triage.request(env.itsm.get(f"/tickets/{tid}").json() | {"id": tid}, system, triage.triage_schema()),
             )
+            res["escalated"] = r.escalated
             outcome = triage.apply(env.itsm, tid, r.data, r.model)
             sec = [
                 t
