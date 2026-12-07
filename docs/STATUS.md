@@ -1,6 +1,6 @@
-# Status: Phase 4 complete; options A (MCP) and B (GLPI) done; next: CP-4 (PM review)
+# Status: CP-4 approved (tag cp-4); next: Phase 5 (PM approval)
 
-> **Paused 2026-12-06 evening (PM).** Resume from [checkpoints/STOP-RESUME-2026-12-06.md](checkpoints/STOP-RESUME-2026-12-06.md). Qwen, GLPI and Atlas stopped; pgvector running; GPU free.
+> **CP-4 approved 2026-12-07** ([CP-4](checkpoints/CP-4.md)): W2 hybrid→migrate, W1 hybrid, W3 hybrid→migrate candidate, W4 cloud, W5 migrate. **ADR-031:** S12 is a sizing input, not a gate; recommendation 5 GB10-class nodes (4 + 1 spare) at Halcyon peak. Next: Phase 5 on PM approval. Qwen, GLPI and Atlas stopped; pgvector running; GPU free.
 
 **Point in time:** 5 December 2026 · **Spend:** Claude **$33.55** of $50 ($15.00 free credit noted by the PM) · Gemini $0.00 of $10 (free tier)
 

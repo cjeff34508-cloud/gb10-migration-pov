@@ -404,3 +404,33 @@ nullable arguments are ids and optional fields, never free text. A test covers i
 - Task success: 0.89 → **0.91**, which is 0.93 of Claude (target 0.95). The repeat ranges overlap.
 - "Approval not filed" plus "note not added" failures: 3 → **0**.
 - S8 = 0.
+
+## ADR-031 — S12 latency is a sizing input, not a pass/fail gate (PM, 2026-12-07, at CP-4)
+**Status:** accepted (PM).
+**Context:** the 4.5 soak on one GB10 met first-token latency (p95 1.0 s ≤ 2 s) but not full-answer latency (p95 25.9 s
+vs 8 s) or W3 step time (p95 11.9 s vs 10 s). The box is decode-bound (~130–220 tok/s aggregate), not memory-bound.
+**PM direction:** "Ignore limits of GB10. This is a PoV. More HW may be needed for a company this size. Make that
+recommendation. We are trying to prove the workload, agents, skills, will work on the local model. Scaling can be added
+as a point/cost factor."
+**Decision:**
+- The PoV proves **functional fit**: quality, tool use, agents and guardrails on the local model (S1–S11, S14). Latency
+  at Halcyon's full load is a **capacity question**. It is answered by a hardware recommendation and priced in the
+  TCO (S13), not by a pass/fail gate on one box.
+- S12 is still measured and reported. The result becomes a node count, not a verdict.
+**Sizing recommendation** (from measured numbers; linear scaling is assumed and must be confirmed with real nodes):
+
+| Target at peak (40 concurrent W1 + W2 + W3) | One GB10 measured | Nodes needed | With one spare (N+1) |
+|---|---|---|---|
+| First text ≤ 2 s | 1.0 s | 1 | **2** |
+| Full answer ≤ 8 s (p95) | 25.9 s → needs ~3.2× decode throughput | 4 | **5** |
+| W3 step ≤ 10 s (p95) | 11.9 s | covered by the 4 above | — |
+
+- **Recommendation for Halcyon's size: 5 GB10-class nodes** (4 for the 8-second target, plus 1 spare). The spare is
+  there because a model restart takes 7–9 minutes (S15), and a single box means an outage for that long. Requests
+  are spread by a load balancer in front of identical vLLM nodes, which this PoV does not build.
+- The alternative is fewer, higher-bandwidth servers. Decode speed scales with memory bandwidth. Sized in Phase 6.
+- **Cost factor for S13** (charter §5b assumptions: ~$9,400 per node over 3 years):
+  - 5 nodes ≈ **$47K / 3 years**; 2 nodes ≈ $19K.
+  - The Claude run-rate was ~$80K / 3 years. W4 stays in the cloud, at ~$5 / month on Opus.
+  - These are indicative figures. Phase 6.1 replaces them with measured tokens and measured power.
+**Consequence:** S12 rows in reports read "sizing: N nodes", not ✗.
