@@ -4,3 +4,6 @@ psycopg[binary]==3.2.13
 anthropic==2.16.0
 fastapi==0.123.5
 httpx==0.28.1
+mcp==1.30.0
+prometheus_client==0.26.0
+uvicorn==0.38.0

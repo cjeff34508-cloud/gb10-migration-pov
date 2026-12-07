@@ -37,7 +37,12 @@
 
 ## Verification
 - `pytest -q`: 209 passed, 4 skipped; ruff clean.
-- Fresh clone as `pov`, following the README quickstart: see the commit message for the result.
+- **Fresh clone as `pov`, following the README quickstart** (2026-12-07, at 85f85b0, then the fix):
+  - **The first attempt failed:** 9 test modules couldn't import, because `requirements-dev.txt` lacked `mcp`,
+    `prometheus_client` and `uvicorn` (added to the runtime in Phases 4–5). **CI installs the same file, so CI has
+    likely been failing since the MCP option (ADR-028).** Not checked: there is no `gh` access as `pov`.
+  - **After adding the three pins:** the fresh clone gives 209 passed, 4 skipped; ruff clean; `atlas.gen validate` OK;
+    `cost_model.py` reproduces the committed figures. The clone was deleted afterwards.
 
 ## Spend at CP-6 (prepared)
 | | Spent | Cap |

@@ -45,3 +45,4 @@ next steps has been run.
 | 23 | **The live-check script sized two drill caps below the guard's worst-case reservation.** Both drills were re-run, and both attempts are on record. | hybrid-replay §5 | Compute caps from the guard's own estimate |
 | 24 | **A W5 baseline run crashed on a halt after a correct refusal.** Its results were lost and its $0.017 kept. | baseline-budget.json | Fixed (refusals resume); keep partial rows on any halt |
 | 25 | **Full re-index takes 28.2 min on CPU** against a 30-min target: a thin margin. | w6-pipeline | GPU embedding in a maintenance window (28 s), under the one-model rule |
+| 26 | **Dev requirements drifted from the runtime.** `mcp`, `prometheus_client` and `uvicorn` were missing, so a fresh clone (and likely CI) failed from Phase 4 on. Every local run used a venv that already had them. Found by the 6.4 fresh-clone test and fixed. | CP-6 | Check CI status at each checkpoint; one requirements source |
