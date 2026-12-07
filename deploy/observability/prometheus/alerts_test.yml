@@ -137,3 +137,16 @@ tests:
         exp_alerts:
           - exp_labels: {severity: critical}
             exp_annotations: {summary: "A cloud call was blocked because personal data remained after redaction", runbook: "docs/RUNBOOK.md#egress"}
+
+  - interval: 1m  # found in the 2026-12-07 drill: a halted guard refused every chat and no alert noticed
+    input_series:
+      - {series: 'atlas_turns_total{workload="any",result="halted"}', values: "0 0 3 9 15"}
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: AtlasRunHalted
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: AtlasRunHalted
+        exp_alerts:
+          - exp_labels: {severity: critical, workload: any, result: halted}
+            exp_annotations: {summary: "Atlas run guard is halted: chats are refused (HTTP 503) until the app restarts", runbook: "docs/RUNBOOK.md#model-down"}

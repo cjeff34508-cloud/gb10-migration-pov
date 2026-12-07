@@ -1,0 +1,22 @@
+{
+ "interval_s": 30.0,
+ "embedder": "BAAI/bge-m3",
+ "S20_edit_s": 22.4321113069891,
+ "S20_new_s": 30.51591556999483,
+ "S20_delete_s": 29.96116495798924,
+ "S23_before_restricted_hits": 10,
+ "S23_revocation_s": 29.938043111993466,
+ "S23_stale_probes_before_effect": 25,
+ "S23_stale_leaks_after_effect": 0,
+ "restore": [
+  "halcyon        {'added': 0, 'updated': 1, 'acl_changed': 0, 'unchanged': 149, 'chunks': 5, 'deleted': 0}",
+  "  kubernetes     {'added': 0, 'updated': 0, 'acl_changed': 0, 'unchanged': 441, 'chunks': 0, 'deleted': 0}",
+  "  acl rows 66"
+ ],
+ "watch_log": [
+  "watching every 30.0s (Ctrl-C to stop)",
+  "11:38:07 {'halcyon': {'added': 0, 'updated': 1, 'acl_changed': 0, 'unchanged': 149, 'chunks': 6, 'deleted': 0}} acl=66 (2.8s)",
+  "11:38:38 {'halcyon': {'added': 1, 'updated': 0, 'acl_changed': 0, 'unchanged': 150, 'chunks': 1, 'deleted': 0}} acl=66 (0.4s)",
+  "11:39:08 {'halcyon': {'added': 0, 'updated': 0, 'acl_changed': 0, 'unchanged': 150, 'chunks': 0, 'deleted': 1}} acl=66 (0.1s)"
+ ]
+}

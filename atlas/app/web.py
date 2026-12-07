@@ -14,6 +14,7 @@ import hashlib
 import hmac
 import json
 import os
+import threading
 import time
 import uuid
 from dataclasses import asdict
@@ -161,6 +162,7 @@ def create_app(
         try:
             turn = orch.handle(s, body.text)
         except RunHalted as e:
+            metrics.TURNS.labels("any", "halted").inc()  # chat refused before any model call (AtlasRunHalted)
             raise HTTPException(503, f"paid run halted: {e}") from e
         if turn.error == "Refused":
             refused[uid].append(now)
@@ -213,12 +215,23 @@ def default_orchestrator() -> Orchestrator:
     from atlas.knowledge import embed, store
 
     state: dict = {}
+    lock = threading.Lock()
+    per_thread = threading.local()
 
     def retrieve(query: str, user_id: str):
-        if "conn" not in state:
-            state["emb"] = embed.get()
-            state["conn"] = store.connect()
-        return store.search(state["conn"], query, user_id, state["emb"], k=6)
+        # Concurrency fixes from the drill of 2026-12-07 (chat runs in a thread pool):
+        # - one embedder, loaded once under a lock: concurrent first chats each loaded bge-m3, the loads failed
+        #   ("meta tensor") and every later chat retried, leaking ~2 GiB each;
+        # - one database connection per worker thread: a shared connection broke under concurrent searches
+        #   ("transaction commit at the wrong nesting level").
+        if "emb" not in state:
+            with lock:
+                if "emb" not in state:
+                    state["emb"] = embed.get()
+        conn = getattr(per_thread, "conn", None)
+        if conn is None or conn.closed:
+            conn = per_thread.conn = store.connect()
+        return store.search(conn, query, user_id, state["emb"], k=6)
 
     itsm = httpx.Client(base_url=os.environ.get("ATLAS_ITSM_URL", "http://127.0.0.1:8704"), timeout=30)
     appr = httpx.Client(base_url=os.environ.get("ATLAS_APPROVALS_URL", "http://127.0.0.1:8705"), timeout=30)

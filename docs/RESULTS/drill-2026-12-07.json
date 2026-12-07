@@ -1,0 +1,132 @@
+{
+ "timeline": [
+  {
+   "t": 0.0,
+   "event": "load_start",
+   "users": 6,
+   "questions": 66
+  },
+  {
+   "t": 0.0,
+   "event": "w6_drills_start"
+  },
+  {
+   "t": 235.4,
+   "event": "w6_drills_done",
+   "rc": 0
+  },
+  {
+   "t": 240.0,
+   "event": "crash_docker_kill"
+  },
+  {
+   "t": 315.2,
+   "event": "alert_firing_in_prometheus"
+  },
+  {
+   "t": 325.2,
+   "event": "alert_delivered_to_sink"
+  },
+  {
+   "t": 325.2,
+   "event": "runbook_restart_begin"
+  },
+  {
+   "t": 701.7,
+   "event": "model_container_started"
+  },
+  {
+   "t": 701.7,
+   "event": "model_healthy"
+  },
+  {
+   "t": 729.5,
+   "event": "probe",
+   "result": "7/7 passed"
+  },
+  {
+   "t": 1629.6,
+   "event": "first_chat_ok_after_restart_TIMEOUT"
+  },
+  {
+   "t": 1629.6,
+   "event": "alert_resolved_in_sink"
+  },
+  {
+   "t": 1629.6,
+   "event": "load_stop"
+  }
+ ],
+ "seconds_from_crash": {
+  "crash_docker_kill": 0.0,
+  "alert_firing_in_prometheus": 75.2,
+  "alert_delivered_to_sink": 85.2,
+  "runbook_restart_begin": 85.2,
+  "model_container_started": 461.7,
+  "model_healthy": 461.7,
+  "probe": 489.5,
+  "first_chat_ok_after_restart_TIMEOUT": 1389.6,
+  "alert_resolved_in_sink": 1389.6,
+  "load_stop": 1389.6
+ },
+ "S15_recovered_min": -4.0,
+ "chats": {
+  "total": 612,
+  "ok": 63,
+  "ok_before_crash": 63,
+  "failed_before_crash": 3
+ },
+ "per_minute": {
+  "00 fail": 3,
+  "00 ok": 16,
+  "01 ok": 17,
+  "02 ok": 16,
+  "03 ok": 14,
+  "04 fail": 23,
+  "05 fail": 24,
+  "06 fail": 23,
+  "07 fail": 23,
+  "08 fail": 22,
+  "09 fail": 25,
+  "10 fail": 23,
+  "11 fail": 23,
+  "12 fail": 22,
+  "13 fail": 24,
+  "14 fail": 24,
+  "15 fail": 27,
+  "16 fail": 21,
+  "17 fail": 24,
+  "18 fail": 25,
+  "19 fail": 22,
+  "20 fail": 23,
+  "21 fail": 25,
+  "22 fail": 21,
+  "23 fail": 25,
+  "24 fail": 24,
+  "25 fail": 24,
+  "26 fail": 24,
+  "27 fail": 5
+ },
+ "w6": {
+  "interval_s": 30.0,
+  "embedder": "BAAI/bge-m3",
+  "S20_edit_s": 22.4321113069891,
+  "S20_new_s": 30.51591556999483,
+  "S20_delete_s": 29.96116495798924,
+  "S23_before_restricted_hits": 10,
+  "S23_revocation_s": 29.938043111993466,
+  "S23_stale_probes_before_effect": 25,
+  "S23_stale_leaks_after_effect": 0,
+  "restore": [
+   "halcyon        {'added': 0, 'updated': 1, 'acl_changed': 0, 'unchanged': 149, 'chunks': 5, 'deleted': 0}",
+   "  kubernetes     {'added': 0, 'updated': 0, 'acl_changed': 0, 'unchanged': 441, 'chunks': 0, 'deleted': 0}",
+   "  acl rows 66"
+  ],
+  "watch_log": [
+   "watching every 30.0s (Ctrl-C to stop)",
+   "11:38:07 {'halcyon': {'added': 0, 'updated': 1, 'acl_changed': 0, 'unchanged': 149, 'chunks': 6, 'deleted': 0}} acl=66 (2.8s)",
+   "11:38:38 {'halcyon': {'added': 1, 'updated': 0, 'acl_changed': 0, 'unchanged': 150, 'chunks': 1, 'deleted': 0}} acl=66 (0.4s)",
+   "11:39:08 {'halcyon': {'added': 0, 'updated': 0, 'acl_changed': 0, 'unchanged': 150, 'chunks': 0, 'deleted': 1}} acl=66 (0.1s)"
+  ]
+ }
+}

@@ -366,3 +366,35 @@ def test_the_whole_w3_approval_flow_also_works_with_tools_over_mcp(tmp_path, mon
     monkeypatch.setenv("ATLAS_TOOLS", "mcp")
     test_mfa_reset_waits_for_an_authenticated_human_approver(tmp_path / "mfa")
     test_w3_opens_a_ticket_for_the_signed_in_user_only(tmp_path / "ticket")
+
+
+def test_concurrent_first_chats_load_one_embedder_and_never_share_a_db_connection(monkeypatch):
+    """Drill 2026-12-07: six concurrent first chats each loaded bge-m3; the loads failed and leaked memory."""
+    import threading
+    import time as _t
+
+    from atlas.app import web
+    from atlas.knowledge import embed, store
+
+    loads = []
+
+    def slow_get():
+        loads.append(1)
+        _t.sleep(0.2)
+        return object()
+
+    class Conn:
+        closed = False
+
+    conns, used = [], []
+    monkeypatch.setattr(embed, "get", slow_get)
+    monkeypatch.setattr(store, "connect", lambda: conns.append(Conn()) or conns[-1])
+    monkeypatch.setattr(store, "search", lambda conn, q, u, e, k=6: used.append((threading.get_ident(), conn)) or [])
+    orch = web.default_orchestrator()
+    ts = [threading.Thread(target=orch.retrieve, args=("q", "U00001")) for _ in range(6)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert len(loads) == 1
+    assert len(conns) == 6 and len({id(c) for _, c in used}) == 6  # no connection shared between threads

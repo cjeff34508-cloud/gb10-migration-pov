@@ -48,7 +48,13 @@ To turn it off, restart without `ATLAS_LOCAL_ONLY`. The "LOCAL_ONLY switch" pane
 3. **If `docker run --gpus` fails with CUDA error 999 after a reboot:** regenerate the CDI spec with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`.
 4. **Restart:** `deploy/vllm/stop-model.sh; deploy/vllm/start-model.sh`. Ready in about 5–8 minutes; the drill time is in the 5.4 results.
 5. **Verify:** run `.venv/bin/python deploy/vllm/probe.py` and expect 7/7. If the first probe after a warm restart fails one check, run it once more (known: 6/7 then 7/7, postmortem item).
-6. **Confirm:** the alert resolves in Grafana and `logs/alerts.jsonl` has a `resolved` line.
+6. **Restart the Atlas app if its run guard halted.** Check with `curl -s 127.0.0.1:8700/api/run`.
+   - **Why:** the guard halts after two model errors in a row. It's a cost control for paid runs (ADR-010), and a halted guard refuses every chat (HTTP 503) until the app restarts, even after the model is back. Found in the 2026-12-07 drill.
+   - **Restart:** run `deploy/atlas/stop-atlas.sh`, then `start-atlas.sh` with the same environment as before.
+7. **Confirm:**
+   - a chat succeeds
+   - the alert resolves in Grafana
+   - `logs/alerts.jsonl` has a `resolved` line
 
 ## app-down
 **Alert:** `AtlasAppDown`.

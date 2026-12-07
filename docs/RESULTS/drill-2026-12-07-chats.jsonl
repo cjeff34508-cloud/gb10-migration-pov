@@ -1,0 +1,612 @@
+{"t": 3.7, "s": 5.02, "ok": false, "err": "HTTPError"}
+{"t": 3.7, "s": 7.73, "ok": true, "err": null, "w": "W1"}
+{"t": 2.2, "s": 11.75, "ok": true, "err": null, "w": "W1"}
+{"t": 9.5, "s": 4.65, "ok": true, "err": null, "w": "W3"}
+{"t": 14.5, "s": 7.89, "ok": true, "err": null, "w": "W1"}
+{"t": 12.8, "s": 11.51, "ok": true, "err": null, "w": "W3"}
+{"t": 22.4, "s": 3.15, "ok": true, "err": null, "w": "W3"}
+{"t": 26.5, "s": 3.69, "ok": true, "err": null, "w": "W3"}
+{"t": 28.6, "s": 3.44, "ok": true, "err": null, "w": "W3"}
+{"t": 32.1, "s": 4.59, "ok": true, "err": null, "w": "W1"}
+{"t": 33.3, "s": 5.4, "ok": true, "err": null, "w": "W3"}
+{"t": 34.7, "s": 5.54, "ok": true, "err": null, "w": "W3"}
+{"t": 43.6, "s": 3.14, "ok": true, "err": null, "w": "W1"}
+{"t": 41.8, "s": 7.15, "ok": true, "err": null, "w": "W1"}
+{"t": 47.8, "s": 1.55, "ok": true, "err": null, "w": "W3"}
+{"t": 55.1, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 55.1, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 57.1, "s": 3.92, "ok": true, "err": null, "w": "W3"}
+{"t": 57.0, "s": 4.09, "ok": true, "err": null, "w": "W3"}
+{"t": 65.1, "s": 8.57, "ok": true, "err": null, "w": "W3"}
+{"t": 65.8, "s": 9.09, "ok": true, "err": null, "w": "W3"}
+{"t": 71.8, "s": 4.87, "ok": true, "err": null, "w": "W1"}
+{"t": 74.9, "s": 3.85, "ok": true, "err": null, "w": "W3"}
+{"t": 73.5, "s": 9.07, "ok": true, "err": null, "w": "W1"}
+{"t": 79.1, "s": 6.35, "ok": true, "err": null, "w": "W1"}
+{"t": 85.9, "s": 6.45, "ok": true, "err": null, "w": "W3"}
+{"t": 86.2, "s": 6.46, "ok": true, "err": null, "w": "W1"}
+{"t": 87.8, "s": 5.0, "ok": true, "err": null, "w": "W3"}
+{"t": 97.6, "s": 2.4, "ok": true, "err": null, "w": "W3"}
+{"t": 94.6, "s": 6.81, "ok": true, "err": null, "w": "W1"}
+{"t": 98.6, "s": 4.95, "ok": true, "err": null, "w": "W1"}
+{"t": 104.6, "s": 5.77, "ok": true, "err": null, "w": "W3"}
+{"t": 111.5, "s": 4.87, "ok": true, "err": null, "w": "W3"}
+{"t": 116.5, "s": 3.09, "ok": true, "err": null, "w": "W3"}
+{"t": 111.3, "s": 10.11, "ok": true, "err": null, "w": "W3"}
+{"t": 112.8, "s": 9.2, "ok": true, "err": null, "w": "W1"}
+{"t": 123.6, "s": 5.04, "ok": true, "err": null, "w": "W3"}
+{"t": 125.8, "s": 3.86, "ok": true, "err": null, "w": "W3"}
+{"t": 131.8, "s": 1.98, "ok": true, "err": null, "w": "W3"}
+{"t": 131.0, "s": 6.15, "ok": true, "err": null, "w": "W1"}
+{"t": 135.7, "s": 8.19, "ok": true, "err": null, "w": "W3"}
+{"t": 143.6, "s": 6.7, "ok": true, "err": null, "w": "W1"}
+{"t": 146.6, "s": 6.58, "ok": true, "err": null, "w": "W3"}
+{"t": 140.3, "s": 14.95, "ok": true, "err": null, "w": "W3"}
+{"t": 143.9, "s": 12.51, "ok": true, "err": null, "w": "W3"}
+{"t": 153.3, "s": 3.73, "ok": true, "err": null, "w": "W3"}
+{"t": 162.6, "s": 3.81, "ok": true, "err": null, "w": "W1"}
+{"t": 160.9, "s": 7.56, "ok": true, "err": null, "w": "W3"}
+{"t": 167.4, "s": 5.02, "ok": true, "err": null, "w": "W1"}
+{"t": 172.7, "s": 5.58, "ok": true, "err": null, "w": "W3"}
+{"t": 170.5, "s": 9.29, "ok": true, "err": null, "w": "W3"}
+{"t": 176.9, "s": 4.3, "ok": true, "err": null, "w": "W1"}
+{"t": 185.6, "s": 7.37, "ok": true, "err": null, "w": "W3"}
+{"t": 185.1, "s": 8.04, "ok": true, "err": null, "w": "W3"}
+{"t": 193.3, "s": 8.2, "ok": true, "err": null, "w": "W1"}
+{"t": 190.7, "s": 14.12, "ok": true, "err": null, "w": "W3"}
+{"t": 194.3, "s": 12.44, "ok": true, "err": null, "w": "W1"}
+{"t": 198.9, "s": 9.31, "ok": true, "err": null, "w": "W3"}
+{"t": 210.6, "s": 3.29, "ok": true, "err": null, "w": "W1"}
+{"t": 208.9, "s": 6.1, "ok": true, "err": null, "w": "W3"}
+{"t": 220.2, "s": 7.52, "ok": true, "err": null, "w": "W3"}
+{"t": 225.5, "s": 5.47, "ok": true, "err": null, "w": "W1"}
+{"t": 225.7, "s": 5.72, "ok": true, "err": null, "w": "W3"}
+{"t": 219.8, "s": 13.72, "ok": true, "err": null, "w": "W3"}
+{"t": 222.8, "s": 10.98, "ok": true, "err": null, "w": "W1"}
+{"t": 234.0, "s": 3.77, "ok": true, "err": null, "w": "W3"}
+{"t": 242.4, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 243.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 244.9, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 245.4, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 246.2, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 248.0, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 256.3, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 259.8, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 261.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 261.8, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 262.3, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 267.5, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 272.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 276.1, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 276.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 277.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 280.7, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 284.5, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 288.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 289.7, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 294.4, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 295.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 296.4, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 301.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 302.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 308.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 308.5, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 308.8, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 310.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 317.2, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 319.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 321.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 322.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 326.9, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 328.3, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 332.1, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 335.2, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 336.8, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 337.3, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 340.3, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 347.1, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 347.3, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 347.8, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 349.4, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 355.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 357.5, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 357.8, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 363.1, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 365.5, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 365.7, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 367.9, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 370.2, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 377.6, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 378.4, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 381.8, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 385.0, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 387.8, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 388.2, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 393.9, "s": 0.27, "ok": false, "err": "HTTPError"}
+{"t": 395.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 395.8, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 401.0, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 402.7, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 403.6, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 407.7, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 410.2, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 413.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 415.4, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 415.6, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 418.6, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 420.3, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 425.0, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 427.0, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 427.7, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 428.2, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 434.7, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 438.2, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 438.5, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 439.5, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 441.4, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 446.1, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 449.2, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 449.6, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 451.7, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 456.8, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 457.6, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 465.7, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 465.7, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 468.4, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 468.5, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 470.5, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 473.6, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 479.8, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 480.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 481.1, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 486.9, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 487.7, "s": 0.29, "ok": false, "err": "HTTPError"}
+{"t": 488.7, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 494.1, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 497.0, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 498.3, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 503.9, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 504.0, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 507.6, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 512.8, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 515.4, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 518.5, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 519.0, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 520.7, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 525.0, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 526.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 529.3, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 529.8, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 535.2, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 539.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 541.5, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 541.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 545.9, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 549.5, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 549.8, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 553.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 554.5, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 556.2, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 558.8, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 563.1, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 568.2, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 568.6, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 569.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 570.1, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 573.4, "s": 0.29, "ok": false, "err": "HTTPError"}
+{"t": 576.2, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 580.6, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 581.2, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 583.9, "s": 0.3, "ok": false, "err": "HTTPError"}
+{"t": 588.2, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 590.1, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 592.5, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 594.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 594.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 597.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 605.3, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 607.1, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 607.9, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 609.3, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 610.9, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 612.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 621.8, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 623.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 625.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 625.8, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 627.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 629.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 633.8, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 636.6, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 638.3, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 640.4, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 640.9, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 642.8, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 647.8, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 652.3, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 653.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 654.1, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 659.8, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 661.7, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 663.5, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 665.4, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 670.5, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 670.8, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 673.5, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 676.0, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 678.8, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 680.3, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 684.1, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 685.7, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 692.1, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 692.7, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 695.2, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 698.9, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 699.2, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 703.3, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 703.6, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 710.6, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 712.7, "s": 0.32, "ok": false, "err": "HTTPError"}
+{"t": 714.2, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 717.8, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 718.6, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 723.0, "s": 0.24, "ok": false, "err": "HTTPError"}
+{"t": 723.2, "s": 0.27, "ok": false, "err": "HTTPError"}
+{"t": 726.8, "s": 0.31, "ok": false, "err": "HTTPError"}
+{"t": 732.9, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 736.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 736.6, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 736.7, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 737.5, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 745.7, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 747.8, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 748.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 752.3, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 754.1, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 754.6, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 760.1, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 763.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 767.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 769.0, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 772.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 773.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 774.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 774.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 781.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 782.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 784.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 786.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 788.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 789.8, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 797.7, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 800.1, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 801.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 802.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 805.4, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 808.4, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 814.0, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 814.6, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 815.3, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 815.5, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 817.0, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 818.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 828.5, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 829.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 830.4, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 830.6, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 832.2, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 833.1, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 843.8, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 844.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 846.2, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 846.5, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 847.0, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 850.9, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 857.2, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 859.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 860.3, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 865.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 865.7, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 868.3, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 869.2, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 872.1, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 879.4, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 880.6, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 882.3, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 883.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 886.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 892.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 894.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 894.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 897.5, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 899.3, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 902.3, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 906.0, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 906.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 907.8, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 910.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 912.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 914.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 916.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 921.1, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 924.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 925.1, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 927.3, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 931.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 932.3, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 932.9, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 938.0, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 941.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 943.0, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 943.2, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 943.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 947.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 953.9, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 956.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 958.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 958.9, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 959.0, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 959.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 967.0, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 968.8, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 975.2, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 976.7, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 976.8, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 977.6, "s": 0.21, "ok": false, "err": "HTTPError"}
+{"t": 979.0, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 985.0, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 988.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 990.8, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 991.2, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 995.2, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 996.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 999.0, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1002.6, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1008.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1008.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1011.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1013.7, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1015.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1018.7, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1020.4, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1026.3, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1028.0, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1029.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1030.6, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1031.6, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1038.4, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1042.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1043.5, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1043.5, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1044.3, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1047.7, "s": 0.27, "ok": false, "err": "HTTPError"}
+{"t": 1053.9, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1054.8, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1056.7, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1057.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1062.0, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1064.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1069.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1069.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1070.9, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1074.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1075.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1079.4, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1082.8, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1085.1, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1086.8, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1088.0, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1088.7, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1093.9, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1096.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1098.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1101.7, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1104.4, "s": 0.31, "ok": false, "err": "HTTPError"}
+{"t": 1106.7, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 1107.4, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1109.2, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1114.6, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1116.5, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1119.2, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 1122.3, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1126.3, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1126.5, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1127.8, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1131.6, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1133.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1137.7, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 1138.5, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1139.0, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1141.4, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 1142.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1149.8, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1151.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1155.5, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1156.3, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1157.7, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1158.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1162.5, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1166.5, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1167.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 1168.2, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1172.1, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1176.2, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1177.9, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1181.9, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1184.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1187.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1188.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1192.2, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1193.4, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1196.9, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1201.3, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1202.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1203.8, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1207.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1208.5, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1213.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1213.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1218.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1221.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1222.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1225.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1229.1, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1229.4, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 1231.1, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1237.8, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1237.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1238.6, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1243.0, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1249.1, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1249.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1249.7, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1254.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1258.3, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1260.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1263.6, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1264.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1265.0, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1265.1, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1273.4, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1274.5, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1276.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1277.8, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1281.0, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1281.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1287.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1293.3, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1293.5, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 1293.5, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 1297.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1300.8, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1301.4, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1306.5, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1312.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1312.6, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1312.8, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1313.3, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1316.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1319.5, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1327.3, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1329.9, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1330.1, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1331.9, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1332.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1337.8, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1344.0, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1348.9, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1349.6, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1349.9, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1351.2, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1354.5, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1354.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1362.5, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1365.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1366.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1366.2, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1367.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1368.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1376.9, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 1378.8, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1381.1, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1384.9, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1385.3, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1387.7, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1391.5, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1391.6, "s": 0.17, "ok": false, "err": "HTTPError"}
+{"t": 1394.4, "s": 0.23, "ok": false, "err": "HTTPError"}
+{"t": 1395.7, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1401.3, "s": 0.31, "ok": false, "err": "HTTPError"}
+{"t": 1404.4, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1405.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1406.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1409.0, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1409.3, "s": 0.19, "ok": false, "err": "HTTPError"}
+{"t": 1414.5, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1416.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1420.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1425.9, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1426.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1426.5, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1429.3, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 1430.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1433.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1436.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1439.6, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 1442.3, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1442.4, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1445.5, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1446.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1452.5, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1452.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1454.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1457.1, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1458.0, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1463.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1464.6, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1468.3, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1468.5, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1470.8, "s": 0.18, "ok": false, "err": "HTTPError"}
+{"t": 1471.2, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1479.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1479.5, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 1480.9, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1488.2, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1489.6, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1490.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1494.1, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1494.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1498.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1500.1, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1504.5, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1505.9, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1508.6, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1509.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1509.6, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1510.6, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1521.6, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 1523.0, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1524.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1524.9, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1525.3, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1525.7, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1537.0, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1538.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1538.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1539.0, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1540.0, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1543.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1552.1, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1553.3, "s": 0.07, "ok": false, "err": "HTTPError"}
+{"t": 1556.0, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1556.5, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1557.3, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1562.6, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1562.8, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1567.2, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1568.7, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1569.2, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1569.5, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1579.0, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1579.2, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1580.3, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1580.4, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1586.8, "s": 0.22, "ok": false, "err": "HTTPError"}
+{"t": 1588.1, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1590.3, "s": 0.3, "ok": false, "err": "HTTPError"}
+{"t": 1590.5, "s": 0.2, "ok": false, "err": "HTTPError"}
+{"t": 1592.2, "s": 0.14, "ok": false, "err": "HTTPError"}
+{"t": 1598.6, "s": 0.25, "ok": false, "err": "HTTPError"}
+{"t": 1598.7, "s": 0.3, "ok": false, "err": "HTTPError"}
+{"t": 1604.9, "s": 0.16, "ok": false, "err": "HTTPError"}
+{"t": 1607.5, "s": 0.15, "ok": false, "err": "HTTPError"}
+{"t": 1609.3, "s": 0.13, "ok": false, "err": "HTTPError"}
+{"t": 1609.7, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1612.1, "s": 0.1, "ok": false, "err": "HTTPError"}
+{"t": 1614.6, "s": 0.11, "ok": false, "err": "HTTPError"}
+{"t": 1619.5, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1621.3, "s": 0.08, "ok": false, "err": "HTTPError"}
+{"t": 1621.4, "s": 0.12, "ok": false, "err": "HTTPError"}
+{"t": 1628.3, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1629.4, "s": 0.09, "ok": false, "err": "HTTPError"}
+{"t": 1629.5, "s": 0.1, "ok": false, "err": "HTTPError"}

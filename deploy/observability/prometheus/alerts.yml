@@ -83,3 +83,10 @@ groups:
         annotations:
           summary: "A cloud call was blocked because personal data remained after redaction"
           runbook: "docs/RUNBOOK.md#egress"
+
+      - alert: AtlasRunHalted
+        expr: increase(atlas_turns_total{result="halted"}[5m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Atlas run guard is halted: chats are refused (HTTP 503) until the app restarts"
+          runbook: "docs/RUNBOOK.md#model-down"

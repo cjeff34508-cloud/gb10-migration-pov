@@ -122,6 +122,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steady", type=int, default=240)
     ap.add_argument("--users", type=int, default=6)
+    ap.add_argument("--skip-w6", action="store_true", help="crash/recovery only (the W6 drills already ran)")
+    ap.add_argument("--tag", default="", help="suffix for the result files, e.g. -r2")
     a = ap.parse_args()
     demo = json.loads(urllib.request.urlopen(APP + "/api/demo-users", timeout=10).read())
     ids = [u["id"] for u in demo][: a.users]  # all six demo users (approvers chat too)
@@ -131,10 +133,11 @@ def main() -> None:
     for t in threads:
         t.start()
     # step 5.5 under load
-    ev("w6_drills_start")
     w6_out = ROOT / "docs" / "RESULTS" / "w6-drills-under-load-2026-12-07.json"
-    rc = sh(f"{sys.executable} scripts/measure_w6.py --interval 30 --out {w6_out}")
-    ev("w6_drills_done", rc=rc)
+    if not a.skip_w6:
+        ev("w6_drills_start")
+        rc = sh(f"{sys.executable} scripts/measure_w6.py --interval 30 --out {w6_out}")
+        ev("w6_drills_done", rc=rc)
     remaining = a.steady - (time.time() - T0)
     if remaining > 0:
         time.sleep(remaining)
@@ -157,6 +160,11 @@ def main() -> None:
         ).stdout
         passed = probe.strip().splitlines()[-1]
     ev("probe", result=passed)
+    run = json.loads(urllib.request.urlopen(APP + "/api/run", timeout=10).read())
+    if run.get("halted"):  # runbook step 6 (added after the first drill, 2026-12-07)
+        ev("app_guard_halted", why=run["halted"])
+        sh("deploy/atlas/stop-atlas.sh >/dev/null; deploy/atlas/start-atlas.sh >/dev/null")
+        ev("app_restarted")
     wait_for(
         lambda: any(c["ok"] and c["t"] > time.time() - T0 - 60 for c in chats[-20:]), "first_chat_ok_after_restart"
     )
@@ -183,8 +191,8 @@ def main() -> None:
         "per_minute": {f"{m:02d} {k}": n for (m, k), n in sorted(per_min.items())},
         "w6": json.loads(w6_out.read_text()) if w6_out.exists() else None,
     }
-    (ROOT / "docs" / "RESULTS" / "drill-2026-12-07.json").write_text(json.dumps(out, indent=1))
-    (ROOT / "docs" / "RESULTS" / "drill-2026-12-07-chats.jsonl").write_text(
+    (ROOT / "docs" / "RESULTS" / f"drill-2026-12-07{a.tag}.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "docs" / "RESULTS" / f"drill-2026-12-07{a.tag}-chats.jsonl").write_text(
         "".join(json.dumps(c) + "\n" for c in chats)
     )
     print(json.dumps({k: out[k] for k in ("seconds_from_crash", "S15_recovered_min", "chats")}, indent=1))
