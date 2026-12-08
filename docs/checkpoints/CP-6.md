@@ -37,7 +37,7 @@
 
 ## Verification
 - `pytest -q`: 209 passed, 4 skipped; ruff clean.
-- **Fresh clone as `pov`, following the README quickstart** (2026-12-07, at 85f85b0, then the fix):
+- **Fresh clone as `pov`, following the README quickstart** (2026-12-07, at 27b933f, then the fix):
   - **The first attempt failed:** 9 test modules couldn't import, because `requirements-dev.txt` lacked `mcp`,
     `prometheus_client` and `uvicorn` (added to the runtime in Phases 4–5). **CI installs the same file, so CI has
     likely been failing since the MCP option (ADR-028).** Not checked: there is no `gh` access as `pov`.

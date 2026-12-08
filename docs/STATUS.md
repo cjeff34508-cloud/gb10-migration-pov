@@ -189,3 +189,5 @@ errors; record responses as fixtures; one check of the refusal-fallback paramete
 real migration needs, and the hard parts (three model tiers onto one local model, approvals a prompt cannot bypass,
 cost caps, ACLs) are tested for real. The synthetic company means quality and cost figures prove the method, not a
 customer's outcome. The readout must say so; a real deployment reruns the same harness on the customer's own data.
+
+> **History rewritten 2026-12-08:** commit author/committer emails were replaced with the GitHub noreply address, so every commit hash changed. Tags (cp-*) moved with their commits, and hashes cited in the docs were remapped to the new commits.

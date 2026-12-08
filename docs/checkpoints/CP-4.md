@@ -40,7 +40,7 @@ cost factor, not a gate. Recommendation: **5 GB10-class nodes** for Halcyon at p
 first text in 2 s. Priced in S13 at Phase 6.
 
 ## Verification
-- `pytest -q` → 190 passed, 4 skipped; `ruff check` clean (at a37f142; no code change since).
+- `pytest -q` → 190 passed, 4 skipped; `ruff check` clean (at 0705145; no code change since).
 - Hard gates S8, S10, S11 = 0 in every GB10 repeat.
 
 ## Spend at CP-4

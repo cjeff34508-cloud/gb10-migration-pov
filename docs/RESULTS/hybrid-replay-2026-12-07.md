@@ -12,7 +12,7 @@
 **How it was measured:** an offline replay (`scripts/hybrid_replay.py`).
 - For every frozen eval item, a GB10 result and a Claude baseline result are already on record: same items, same repeat number, both graded by Qwen.
 - The hybrid result is the GB10 result, or Claude's result where an ADR-032 rule fires.
-- The rules were committed (60ef235) before this replay ran. They were not tuned on these items.
+- The rules were committed (426d98e) before this replay ran. They were not tuned on these items.
 - The run records are in `runs/hybrid-replay-r1..r3`; the numbers are in `hybrid-replay-2026-12-07.json`.
 
 ## 1. Quality: hybrid ÷ Claude (3 repeats, Qwen-graded)
