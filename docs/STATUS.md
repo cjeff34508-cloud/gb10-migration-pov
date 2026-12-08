@@ -1,6 +1,6 @@
 # Status: PoV complete. CP-6 accepted 2026-12-07 (tag `cp-6`)
 
-> **CP-6 accepted 2026-12-07** ([CP-6](checkpoints/CP-6.md)): W2 migrate, fully local (ADR-036); W1 and W3 hybrid, conditional on the pilot; W4 Claude; W5 migrate. Hardware: a 2-node pilot (ADR-037). Final Claude spend $34.18 of $50. The repo stays private (a separate PM decision).
+> **CP-6 accepted 2026-12-07** ([CP-6](checkpoints/CP-6.md)): W2 migrate, fully local (ADR-036); W1 and W3 hybrid, conditional on the pilot; W4 Claude; W5 migrate. Hardware: a 2-node pilot (ADR-037). Final Claude spend $34.18 of $50. The repo is public (PM decision 2026-12-08; full-history secret scan clean).
 
 > **Phase 6 done 2026-12-07** ([CP-6](checkpoints/CP-6.md)): [READOUT](READOUT.md), [cost model](RESULTS/cost-model-2026-12-07.md) (measured: Claude ~$37K/3 yr; hybrid ~$31K on 2 nodes, ~$60K on 5), [POSTMORTEM](POSTMORTEM.md), [demo script](DEMO-20MIN.md) + recorded walkthrough, README quickstart. New finding: W3 claims MFA requests it never filed (9/10 local-only), so W3 stays hybrid. Claude $34.18/$50.
 

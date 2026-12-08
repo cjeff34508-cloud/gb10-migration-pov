@@ -1,0 +1,4 @@
+# False positives: LLM-judge rationale quoting the keyboard shortcut Ctrl+Shift+Esc (not a credential).
+6b8475aae26ee3b680d808c3569009fa255be99a:docs/RESULTS/runs/baseline-r2/judge.jsonl:generic-api-key:143
+6b8475aae26ee3b680d808c3569009fa255be99a:docs/RESULTS/runs/baseline-r3/judge.jsonl:generic-api-key:143
+029c142290925af9ee83fa838d758868b5905f29:docs/RESULTS/runs/baseline-r1/judge.jsonl:generic-api-key:146

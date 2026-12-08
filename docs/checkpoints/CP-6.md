@@ -57,7 +57,9 @@
 2. **W2 high-priority escalation removed (ADR-036).** Replay: W2 escalation 0%, and hybrid W2 = local (priority 1.01
    of Claude). Tests pass (209 passed, 4 skipped).
 3. **Hardware: 2-node pilot (ADR-037).** 5 nodes become the scale-up step if the 8-second target is needed.
-4. **Not decided:** the demo dry-run mode (the default is $0 local-only; the paid hybrid segment still needs approval)
-   and the public repo (it stays private).
+4. **Not decided:** the demo dry-run mode (the default is $0 local-only; the paid hybrid segment still needs approval).
+5. **Public repo (PM, 2026-12-08): public.** Pre-publication check: a full-history gitleaks scan found 3 hits, all
+   false positives (judge text quoting "Ctrl+Shift+Esc"), now listed in `.gitleaksignore`; no provider key pattern
+   occurs in any commit.
 
 Spend at close: Claude **$34.18** of $50; Gemini free tier; GB10 $0.
